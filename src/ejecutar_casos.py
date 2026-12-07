@@ -146,7 +146,11 @@ def fila_variante(nombre, res):
                             f"{_conj([res['mejor_individual']['nodo']])} f = {res['mejor_individual']['f']}; "
                             f"se devuelve {_conj(res['seleccion'])} ({res['eleccion']}) f = {res['f']}"
                             + (f" (óptimo {so['f_opt']})" if so else "")
-                            + f"; costo {res['costo_seleccion']:g} de L = {res['L']:g}",
+                            + f"; costo {res['costo_seleccion']:g} de L = {res['L']:g}; regla 1: "
+                            f"{res['regla1']['probados']} intercambios que caben probados, "
+                            f"{len(res['regla1']['aceptados'])} aceptados"
+                            + "".join(f" (sale {a['sale']}, entra {a['entra']}: f {a['f_antes']} -> {a['f_despues']})"
+                                      for a in res["regla1"]["aceptados"]),
                 "utilidad": f"{res['utilidad_total']:.6f}", "t_total_s": f"{res['tiempo_total_s']:.6f}",
                 "restricciones_ok": res["restricciones_ok"]}
     if nombre == "rondas":

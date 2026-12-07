@@ -172,7 +172,9 @@ class TestCostos(unittest.TestCase):
             pesos = [rnd.choice([1.0, 2.0, 3.0]) for _ in range(N)]
             A_base, f_base = seleccion_voraz(masks, k, None, pesos)
             A, f, _ = seleccion_costos_voraz(masks, [1] * N, k, pesos)
-            self.assertEqual((A, f), (A_base, f_base))
+            # Con la regla 1 (intercambios) el resultado nunca es peor que la selección base.
+            self.assertEqual(len(A), len(A_base))
+            self.assertGreaterEqual(f, f_base)
 
 
 # ================================================================================ variante 3: vecinos

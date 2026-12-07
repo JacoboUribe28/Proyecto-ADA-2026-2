@@ -65,8 +65,15 @@ def voraz_por_razon(
     inicial: Sequence[int] = (),
     candidatos: Optional[Sequence[int]] = None,
     traza: Optional[List[PasoCostos]] = None,
+    intercambio: bool = False,
+    registro: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[int], int, float, int]:
     """Voraz por razón con descarte (procedimiento Greedy de Khuller, Moss y Naor).
+
+    Con ``intercambio=True`` (regla 1 de la sustentación individual), al terminar se mejora el
+    conjunto armado: se prueba sacar un nodo y meter otro que quepa en L; si f sube, se acepta el
+    mejor de esos cambios y se repite hasta que ningún intercambio suba f. Si se da ``registro``, ahí
+    quedan cuántos intercambios se probaron y cuáles se aceptaron.
 
     En cada iteración toma, entre los candidatos que quedan, el de mayor razón Delta_j / c_j (empate:
     mayor peso_j / c_j y luego menor índice). Si cabe en lo que queda de L, lo agrega; si no, lo
@@ -126,6 +133,58 @@ def voraz_por_razon(
                     "candidatos": vistos,
                 }
             )
+    if intercambio:  # Regla 1: con el conjunto ya armado, sacar uno y meter otro que quepa.
+        fuera = [j for j in base if costos[j] <= L + EPS]  # candidatos (los que caben solos)
+        probados, aceptados = 0, []
+        while True:
+            f_actual = cubierto.bit_count()
+            cambio: Optional[Tuple[Tuple[int, float, int, int], int, int, float]] = None
+            for sale in A:
+                resto = 0  # cobertura del conjunto sin el nodo que sale
+                for j in A:
+                    if j != sale:
+                        resto |= masks[j]
+                for entra in fuera:
+                    if entra in A:
+                        continue
+                    costo_nuevo = gastado - costos[sale] + costos[entra]
+                    if costo_nuevo > L + EPS:  # el que entra debe caber
+                        continue
+                    f_nuevo = (resto | masks[entra]).bit_count()
+                    probados += 1
+                    if f_nuevo > f_actual:
+                        orden = (f_nuevo, -costo_nuevo, -sale, -entra)
+                        if cambio is None or orden > cambio[0]:
+                            cambio = (orden, sale, entra, costo_nuevo)
+            if cambio is None:  # ningún intercambio sube f: termina
+                break
+            orden_c, sale, entra, costo_nuevo = cambio
+            f_nuevo = orden_c[0]
+            aceptados.append({"sale": sale, "entra": entra, "f_antes": f_actual, "f_despues": f_nuevo})
+            A[A.index(sale)] = entra
+            cubierto = 0
+            for j in A:
+                cubierto |= masks[j]
+            gastado = costo_nuevo
+            iteracion += 1
+            if traza is not None:
+                traza.append(
+                    {
+                        "iteracion": iteracion,
+                        "nodo": entra,
+                        "sale": sale,
+                        "ganancia": f_nuevo - f_actual,
+                        "costo": costos[entra],
+                        "razon": (f_nuevo - f_actual) / costos[entra],
+                        "decision": "intercambio",
+                        "nuevas": 0,
+                        "costo_acumulado": gastado,
+                        "f_acumulada": f_nuevo,
+                        "candidatos": {},
+                    }
+                )
+        if registro is not None:
+            registro.update({"probados": probados, "aceptados": aceptados})
     return A, cubierto.bit_count(), gastado, evaluaciones
 
 
@@ -169,7 +228,10 @@ def seleccion_costos_voraz(
     N = len(masks)
     peso = pesos if pesos is not None else [0.0] * N
     cands = candidatos_factibles(costos, L)
-    A_g, f_g, c_g, ev = voraz_por_razon(masks, costos, L, pesos, candidatos=cands, traza=traza)
+    regla1: Dict[str, Any] = {}
+    A_g, f_g, c_g, ev = voraz_por_razon(
+        masks, costos, L, pesos, candidatos=cands, traza=traza, intercambio=True, registro=regla1
+    )
     mejor_j, mejor_clave = -1, None
     for j in cands:  # N' evaluaciones más
         clave = (masks[j].bit_count(), peso[j] / costos[j], -j)
@@ -185,6 +247,7 @@ def seleccion_costos_voraz(
         "eleccion": "mejor individual" if usa_individual else "voraz por razón",
         "candidatos": len(cands),
         "evaluaciones": ev,
+        "regla1": regla1,
     }
     return A, (f_j if usa_individual else f_g), info
 

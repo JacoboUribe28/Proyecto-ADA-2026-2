@@ -156,6 +156,13 @@ def resolver_costos(d: Mapping[str, Any]) -> Dict[str, Any]:
         "mejor_individual": {"nodo": ids[mi["nodo"]] if mi["nodo"] >= 0 else None, "f": mi["f"], "costo": mi["costo"]},
         "eleccion": info["eleccion"],
         "evaluaciones": info["evaluaciones"],
+        "regla1": {
+            "probados": info["regla1"].get("probados", 0),
+            "aceptados": [
+                {"sale": ids[a["sale"]], "entra": ids[a["entra"]], "f_antes": a["f_antes"], "f_despues": a["f_despues"]}
+                for a in info["regla1"].get("aceptados", [])
+            ],
+        },
         "referencias": referencias,
         "razon_contra_optimo": (f / referencias["exacto"]["f"] if referencias["exacto"]["f"] else 1.0)
         if "exacto" in referencias else None,
@@ -166,7 +173,7 @@ def resolver_costos(d: Mapping[str, Any]) -> Dict[str, Any]:
                 "ganancia": p["ganancia"],
                 "costo": p["costo"],
                 "razon": p["razon"],
-                "decision": p["decision"],
+                "decision": p["decision"] + (f" (sale {ids[p['sale']]})" if "sale" in p else ""),
                 "costo_acumulado": p["costo_acumulado"],
                 "f_acumulada": p["f_acumulada"],
                 "candidatos": {ids[j]: {"ganancia": g, "razon": r} for j, (g, r) in p["candidatos"].items()},
@@ -370,7 +377,8 @@ def a_markdown(nombre: str, res: Mapping[str, Any]) -> str:
         L += ["", f"- Voraz por razón: {', '.join(vr['A'])} con f = {vr['f']} y costo {_n(vr['costo'])}.",
               f"- Mejor nodo individual: {mi['nodo']} con f = {mi['f']} (costo {_n(mi['costo'])}).",
               f"- Se entrega ({res['eleccion']}): **{', '.join(e['A'])}**, f = {e['f']}, costo {_n(e['costo'])}.",
-              f"- Evaluaciones: {res['evaluaciones']} = N'(N'+1)/2 + N' con N' = {res['candidatos']}.", ""]
+              f"- Evaluaciones: {res['evaluaciones']} = N'(N'+1)/2 + N' con N' = {res['candidatos']}.",
+              f"- Regla 1 (sacar un nodo y meter otro que quepa): {_regla1(res['regla1'])}.", ""]
         r = res["referencias"]
         L += ["## Referencias", ""]
         if "exacto" in r:
@@ -434,6 +442,12 @@ def a_markdown(nombre: str, res: Mapping[str, Any]) -> str:
     return "\n".join(L) + "\n"
 
 
+def _regla1(r: Mapping[str, Any]) -> str:
+    txt = f"{r['probados']} intercambios que caben probados, {len(r['aceptados'])} aceptados"
+    return txt + "".join(f" (sale {a['sale']}, entra {a['entra']}: f {a['f_antes']} -> {a['f_despues']})"
+                         for a in r["aceptados"])
+
+
 def _rep(x: Mapping[str, int]) -> str:
     return "{" + ", ".join(f"{k}: {v}" for k, v in x.items()) + "}"
 
@@ -449,7 +463,7 @@ def resumen_linea(nombre: str, res: Mapping[str, Any]) -> str:
                 f"(costo {_n(vr['costo'])}); "
                 f"mejor individual {{{mi['nodo']}}} f = {mi['f']}; se devuelve {res['eleccion']}: "
                 f"{{{', '.join(e['A'])}}} f = {e['f']}, costo {_n(e['costo'])}"
-                + (f"; óptimo f = {ex['f']}" if ex else ""))
+                + (f"; óptimo f = {ex['f']}" if ex else "") + f"; regla 1: {_regla1(res['regla1'])}")
     if var == "rondas_con_fallas":
         p = res["politicas"]
         return (f"{nombre}: rondas -> uniforme {_n(p['uniforme']['utilidad_total'])} (plan {p['uniforme']['plan']}), "

@@ -1,0 +1,1 @@
+g2_variante_1: costos -> voraz por razón {N03, N13, N23, N33, N43, N04, N14, N24, N34} f = 56 (costo 48); mejor individual {N10} f = 9; se devuelve voraz por razón: {N03, N13, N23, N33, N43, N04, N14, N24, N34} f = 56, costo 48; regla 1: 220 intercambios que caben probados, 0 aceptados  [3/3 chequeos]

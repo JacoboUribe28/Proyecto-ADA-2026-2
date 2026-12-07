@@ -1,0 +1,91 @@
+{
+  "version_codigo": "3.0.0",
+  "nombre": "control_costos",
+  "formato": "profesora",
+  "N": 3,
+  "k": 1,
+  "B": 6,
+  "utilidad_individual": "w_i * ln(1 + x)",
+  "origen_categorias": "dadas en el archivo de entrada",
+  "desempate_seleccion": "mayor ganancia de la primera unidad u_i(1) - u_i(0); luego, menor posición",
+  "seleccion": [
+    "N2"
+  ],
+  "f_voraz": 10,
+  "categorias_universo": 13,
+  "reparto": {
+    "N2": 6
+  },
+  "utilidad_total": 15.567281192442506,
+  "tiempo_seleccion_s": 2.365000000281725e-06,
+  "tiempo_reparto_s": 4.5780000021977685e-06,
+  "tiempo_total_s": 6.9430000024794936e-06,
+  "repeticiones": 5,
+  "seleccion_optima": {
+    "f_opt": 10,
+    "A_opt": [
+      "N2"
+    ],
+    "evaluaciones": 3,
+    "tiempo_s": 1.4344000000221513e-05,
+    "razon_voraz_opt": 1.0,
+    "cota_1_menos_1_sobre_e": 0.6321205588285577,
+    "cumple_cota": true
+  },
+  "verificacion": {
+    "|A| = k": {
+      "cumple": true,
+      "detalle": "|A| = 1, k = 1"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) de la traza = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "10 vs 10"
+    },
+    "ganancias de la selección no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "garantía f(voraz) >= (1 - 1/e) f(óptimo)": {
+      "cumple": true,
+      "detalle": "10 >= 6.3212"
+    },
+    "x_i entero >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "x_i = 0 si el nodo no participa": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "suma de x_i <= B": {
+      "cumple": true,
+      "detalle": "suma = 6, B = 6"
+    },
+    "utilidad recalculada coincide": {
+      "cumple": true,
+      "detalle": "15.567281 vs 15.567281"
+    },
+    "ganancias del reparto no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la concavidad"
+    },
+    "ninguna transferencia de una unidad mejora el reparto": {
+      "cumple": true,
+      "detalle": "mejor cambio = 0.00e+00"
+    },
+    "no sobra presupuesto que algún nodo aproveche": {
+      "cumple": true,
+      "detalle": "sobran 0 unidades"
+    }
+  },
+  "restricciones_ok": true,
+  "reparto_optimo_dp": {
+    "utilidad_dp": 15.567281192442506,
+    "diferencia": 0.0,
+    "voraz_es_optimo": true
+  }
+}

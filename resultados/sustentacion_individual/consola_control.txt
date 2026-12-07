@@ -1,0 +1,4 @@
+Proyecto ADA 2026-2 v3.0.0 · Jacobo Uribe Montoya (36921)
+  control_costos: N=3 k=1 B=6 | f(A)=10 | utilidad=15.5673 | 0.007 ms | cumple
+    variante costos: voraz por razón {N1, N3} f = 3; mejor individual {N2} f = 10; se devuelve {N2} (mejor individual) f = 10 (óptimo 10); costo 10 de L = 10; regla 1: 0 intercambios que caben probados, 0 aceptados | utilidad=15.5673 | 0.016 ms | cumple
+Resultados en resultados/sustentacion_individual

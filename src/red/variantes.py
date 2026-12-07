@@ -201,6 +201,13 @@ def resolver_costos(
         },
         "eleccion": info_m["eleccion"],
         "evaluaciones": info_m["evaluaciones"],
+        "regla1": {
+            "probados": info_m["regla1"].get("probados", 0),
+            "aceptados": [
+                {"sale": ids[a["sale"]], "entra": ids[a["entra"]], "f_antes": a["f_antes"], "f_despues": a["f_despues"]}
+                for a in info_m["regla1"].get("aceptados", [])
+            ],
+        },
         "seleccion": [ids[i] for i in A],
         "f": f_A,
         "costo_seleccion": sum(c[i] for i in A),
