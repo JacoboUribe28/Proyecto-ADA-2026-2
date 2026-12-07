@@ -1,10 +1,14 @@
 {
   "version": "3.0.0",
   "archivo": "casos/segunda_entrega/g2/variante_1.json",
-  "tiempo_ms": 1.5363589999992655,
+  "tiempo_ms": 1.8642870000462608,
   "chequeos": [
     {
       "chequeo": "el grupo entregado cabe en W",
+      "cumple": true
+    },
+    {
+      "chequeo": "se devuelve el mejor entre el voraz por razón y el mejor individual",
       "cumple": true
     },
     {
@@ -53,6 +57,15 @@
     "eleccion": "voraz por razón",
     "evaluaciones": 65,
     "referencias": {
+      "voraz_ignorando_costos": {
+        "A": [
+          "N05",
+          "N01",
+          "N08",
+          "N02"
+        ],
+        "f": 12
+      },
       "exacto": {
         "A": [
           "N01",
@@ -84,15 +97,6 @@
           "evaluaciones": 2839,
           "tam": 3
         }
-      },
-      "voraz_ignorando_costos": {
-        "A": [
-          "N05",
-          "N01",
-          "N08",
-          "N02"
-        ],
-        "f": 12
       }
     },
     "razon_contra_optimo": 1.0,

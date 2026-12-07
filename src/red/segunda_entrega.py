@@ -21,6 +21,8 @@ from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
 from .costos import (
     candidatos_factibles,
+    cota_grupos_factibles,
+    evaluaciones_enumeracion,
     seleccion_costos_enumeracion,
     seleccion_costos_exacta,
     seleccion_costos_voraz,
@@ -34,6 +36,7 @@ from .vecinos import (
     ConBonoLineal,
     conjunto_independiente_voraz,
     construir_adyacencia,
+    numero_repartos_hasta,
     repartir_aditivo_voraz,
     repartir_competencia_exacto,
     repartir_competencia_heuristica,
@@ -43,6 +46,12 @@ from .vecinos import (
 )
 
 TOL = 1e-9
+# Límites de las referencias exactas (las mismas cotas de red/variantes.py). Con 50 nodos el exacto
+# de costos o la enumeración de repartos de la competencia tardarían horas; por encima del límite la
+# referencia se omite y se dice en la salida. Los algoritmos entregados se ejecutan siempre.
+LIM_EXACTO_COSTOS = 2_000_000  # cota de grupos factibles
+LIM_ENUMERACION = 3_000_000  # evaluaciones de la enumeración parcial
+LIM_EXACTO_VECINOS = 400_000  # repartos con suma <= B
 
 
 # ===================================================================================== lectura
@@ -123,10 +132,16 @@ def resolver_costos(d: Mapping[str, Any]) -> Dict[str, Any]:
     W = float(d["parametros"]["presupuesto_participacion_W"])
     traza: List[Dict[str, Any]] = []
     A, f, info = seleccion_costos_voraz(masks, costos, W, traza=traza)
-    A_ex, f_ex, hojas = seleccion_costos_exacta(masks, costos, W)
-    A_en, f_en, ev_en = seleccion_costos_enumeracion(masks, costos, W)
     A_ic, f_ic = voraz_ignorando_costos(masks, costos, W)
     mi = info["mejor_individual"]
+    referencias: Dict[str, Any] = {"voraz_ignorando_costos": {"A": _nombres(A_ic, ids), "f": f_ic}}
+    if cota_grupos_factibles(costos, W) <= LIM_EXACTO_COSTOS:
+        A_ex, f_ex, hojas = seleccion_costos_exacta(masks, costos, W)
+        referencias["exacto"] = {"A": _nombres(A_ex, ids), "f": f_ex, "costo": sum(costos[i] for i in A_ex),
+                                 "hojas": hojas}
+    if evaluaciones_enumeracion(len(candidatos_factibles(costos, W))) <= LIM_ENUMERACION:
+        A_en, f_en, ev_en = seleccion_costos_enumeracion(masks, costos, W)
+        referencias["enumeracion_parcial"] = {"A": _nombres(A_en, ids), "f": f_en, "evaluaciones": ev_en}
     return {
         "variante": "costos_participacion",
         "W": W,
@@ -141,12 +156,9 @@ def resolver_costos(d: Mapping[str, Any]) -> Dict[str, Any]:
         "mejor_individual": {"nodo": ids[mi["nodo"]] if mi["nodo"] >= 0 else None, "f": mi["f"], "costo": mi["costo"]},
         "eleccion": info["eleccion"],
         "evaluaciones": info["evaluaciones"],
-        "referencias": {
-            "exacto": {"A": _nombres(A_ex, ids), "f": f_ex, "costo": sum(costos[i] for i in A_ex), "hojas": hojas},
-            "enumeracion_parcial": {"A": _nombres(A_en, ids), "f": f_en, "evaluaciones": ev_en},
-            "voraz_ignorando_costos": {"A": _nombres(A_ic, ids), "f": f_ic},
-        },
-        "razon_contra_optimo": f / f_ex if f_ex else 1.0,
+        "referencias": referencias,
+        "razon_contra_optimo": (f / referencias["exacto"]["f"] if referencias["exacto"]["f"] else 1.0)
+        if "exacto" in referencias else None,
         "traza": [
             {
                 "iteracion": p["iteracion"],
@@ -284,7 +296,11 @@ def resolver_competencia(sub: Mapping[str, Any]) -> Dict[str, Any]:
     traza: List[Dict[str, Any]] = []
     x_v, U_v, info_v = repartir_competencia_voraz(utils, B, ady, gamma, caps, traza)
     x_h, U_h, info_h = repartir_competencia_heuristica(utils, B, ady, gamma, caps)
-    x_e, U_e, hojas = repartir_competencia_exacto(utils, B, ady, gamma, caps)
+    n_repartos = numero_repartos_hasta(B, len(ids))
+    optimo: Dict[str, Any] = {"repartos_posibles": n_repartos}
+    if n_repartos <= LIM_EXACTO_VECINOS:
+        x_e, U_e, hojas = repartir_competencia_exacto(utils, B, ady, gamma, caps)
+        optimo.update({"reparto": _reparto(x_e, ids), "utilidad": U_e, "repartos_revisados": hojas})
     indep, pot = conjunto_independiente_voraz(utils, B, ady, caps)
     _, y = utilidad_competencia(utils, x_h, ady, gamma)
     return {
@@ -307,7 +323,7 @@ def resolver_competencia(sub: Mapping[str, Any]) -> Dict[str, Any]:
             "potenciales": {ids[i]: p for i, p in enumerate(pot)},
             "presupuesto_efectivo": {ids[i]: yi for i, yi in enumerate(y) if yi},
         },
-        "optimo": {"reparto": _reparto(x_e, ids), "utilidad": U_e, "repartos_revisados": hojas},
+        "optimo": optimo,
         "traza_voraz": [
             {"unidad": p["unidad"], "nodo": ids[p["nodo"]], "ganancia": p["ganancia"],
              "propia": p["propia"], "vecinos": p["vecinos"]}
@@ -356,13 +372,21 @@ def a_markdown(nombre: str, res: Mapping[str, Any]) -> str:
               f"- Se entrega ({res['eleccion']}): **{', '.join(e['A'])}**, f = {e['f']}, costo {_n(e['costo'])}.",
               f"- Evaluaciones: {res['evaluaciones']} = N'(N'+1)/2 + N' con N' = {res['candidatos']}.", ""]
         r = res["referencias"]
-        L += ["## Referencias", "",
-              f"- Exacto: {', '.join(r['exacto']['A'])}, f = {r['exacto']['f']}, costo {_n(r['exacto']['costo'])}"
-              f" ({r['exacto']['hojas']} grupos factibles).",
-              f"- Enumeración parcial (1 - 1/e): f = {r['enumeracion_parcial']['f']}.",
-              f"- Voraz que ignora los costos: {', '.join(r['voraz_ignorando_costos']['A'])}, "
-              f"f = {r['voraz_ignorando_costos']['f']}.",
-              f"- Razón entregado / óptimo: {res['razon_contra_optimo']:.3f} (garantía: >= 0.316)."]
+        L += ["## Referencias", ""]
+        if "exacto" in r:
+            x = r["exacto"]
+            L.append(f"- Exacto: {', '.join(x['A'])}, f = {x['f']}, costo {_n(x['costo'])}"
+                     f" ({x['hojas']} grupos factibles).")
+        else:
+            L.append("- Exacto: se omite (demasiados grupos factibles para este tamaño).")
+        if "enumeracion_parcial" in r:
+            L.append(f"- Enumeración parcial (1 - 1/e): f = {r['enumeracion_parcial']['f']}.")
+        else:
+            L.append("- Enumeración parcial: se omite por tamaño.")
+        L.append(f"- Voraz que ignora los costos: {', '.join(r['voraz_ignorando_costos']['A'])}, "
+                 f"f = {r['voraz_ignorando_costos']['f']}.")
+        if res["razon_contra_optimo"] is not None:
+            L.append(f"- Razón entregado / óptimo: {res['razon_contra_optimo']:.3f} (garantía: >= 0.316).")
     elif var == "rondas_con_fallas":
         L += [f"T = {res['T']} rondas, k = {res['k']}, B = {res['B_total']} para todas las rondas.", ""]
         for t, c in enumerate(res["caidos_por_ronda"], 1):
@@ -404,9 +428,14 @@ def a_markdown(nombre: str, res: Mapping[str, Any]) -> str:
                   f"reparto {hh['reparto_independiente']}.",
                   "- Candidatos: " + ", ".join(f"{k} {_n(v)}" for k, v in hh["candidatos"].items()) + ".",
                   f"- Heurística ({hh['eleccion']}): {hh['reparto']} con {_n(hh['utilidad'])}.",
-                  f"- Óptimo (enumeración de {c['optimo']['repartos_revisados']} repartos): {c['optimo']['reparto']} "
-                  f"con {_n(c['optimo']['utilidad'])}."]
+                  (f"- Óptimo (enumeración de {c['optimo']['repartos_revisados']} repartos): {c['optimo']['reparto']} "
+                   f"con {_n(c['optimo']['utilidad'])}." if "utilidad" in c["optimo"] else
+                   f"- Óptimo: se omite ({c['optimo']['repartos_posibles']} repartos posibles son demasiados).")]
     return "\n".join(L) + "\n"
+
+
+def _rep(x: Mapping[str, int]) -> str:
+    return "{" + ", ".join(f"{k}: {v}" for k, v in x.items()) + "}"
 
 
 def resumen_linea(nombre: str, res: Mapping[str, Any]) -> str:
@@ -414,20 +443,27 @@ def resumen_linea(nombre: str, res: Mapping[str, Any]) -> str:
     var = res["variante"]
     if var == "costos_participacion":
         e = res["entregado"]
-        return (f"{nombre}: costos -> {', '.join(e['A'])} (f = {e['f']}, costo {_n(e['costo'])}, {res['eleccion']}); "
-                f"óptimo f = {res['referencias']['exacto']['f']}")
+        vr, mi = res["voraz_por_razon"], res["mejor_individual"]
+        ex = res["referencias"].get("exacto")
+        return (f"{nombre}: costos -> voraz por razón {{{', '.join(vr['A'])}}} f = {vr['f']} "
+                f"(costo {_n(vr['costo'])}); "
+                f"mejor individual {{{mi['nodo']}}} f = {mi['f']}; se devuelve {res['eleccion']}: "
+                f"{{{', '.join(e['A'])}}} f = {e['f']}, costo {_n(e['costo'])}"
+                + (f"; óptimo f = {ex['f']}" if ex else ""))
     if var == "rondas_con_fallas":
         p = res["politicas"]
-        return (f"{nombre}: rondas -> uniforme {_n(p['uniforme']['utilidad_total'])}, "
-                f"concentrado {_n(p['concentrado']['utilidad_total'])}; gana {res['gana']}")
+        return (f"{nombre}: rondas -> uniforme {_n(p['uniforme']['utilidad_total'])} (plan {p['uniforme']['plan']}), "
+                f"concentrado {_n(p['concentrado']['utilidad_total'])} (plan {p['concentrado']['plan']}); "
+                f"mismas fallas; gana {res['gana']}")
     partes = []
     if "aditivo" in res:
         a = res["aditivo"]
         partes.append(f"aditivo voraz {_n(a['voraz']['utilidad'])} (DP {_n(a['optimo_dp']['utilidad'])})")
     if "competencia" in res:
         c = res["competencia"]
-        partes.append(f"competencia voraz {_n(c['voraz']['utilidad'])}, heurística {_n(c['heuristica']['utilidad'])}, "
-                      f"óptimo {_n(c['optimo']['utilidad'])}")
+        opt = f", óptimo {_n(c['optimo']['utilidad'])}" if "utilidad" in c["optimo"] else ""
+        partes.append(f"competencia voraz {_rep(c['voraz']['reparto'])} = {_n(c['voraz']['utilidad'])}, "
+                      f"heurística {_rep(c['heuristica']['reparto'])} = {_n(c['heuristica']['utilidad'])}{opt}")
     return f"{nombre}: grafo -> " + "; ".join(partes)
 
 
@@ -436,10 +472,13 @@ def verificar(res: Mapping[str, Any]) -> List[Tuple[str, bool]]:
     ch: List[Tuple[str, bool]] = []
     var = res["variante"]
     if var == "costos_participacion":
-        e, ex = res["entregado"], res["referencias"]["exacto"]
+        e, ex = res["entregado"], res["referencias"].get("exacto")
         ch.append(("el grupo entregado cabe en W", e["costo"] <= res["W"] + TOL))
-        ch.append(("f entregado <= f óptimo", e["f"] <= ex["f"]))
-        ch.append(("garantía 1/2 (1 - 1/e)", e["f"] >= 0.5 * (1 - 1 / 2.718281828459045) * ex["f"] - TOL))
+        ch.append(("se devuelve el mejor entre el voraz por razón y el mejor individual",
+                   e["f"] == max(res["voraz_por_razon"]["f"], res["mejor_individual"]["f"])))
+        if ex is not None:
+            ch.append(("f entregado <= f óptimo", e["f"] <= ex["f"]))
+            ch.append(("garantía 1/2 (1 - 1/e)", e["f"] >= 0.5 * (1 - 1 / 2.718281828459045) * ex["f"] - TOL))
         ch.append(("evaluaciones = N'(N'+1)/2 + N'",
                    res["evaluaciones"] == res["candidatos"] * (res["candidatos"] + 1) // 2 + res["candidatos"]))
     elif var == "rondas_con_fallas":
@@ -461,5 +500,6 @@ def verificar(res: Mapping[str, Any]) -> List[Tuple[str, bool]]:
             c = res["competencia"]
             uh = c["heuristica"]["utilidad"]
             ch.append(("competencia: heurística >= voraz", uh >= c["voraz"]["utilidad"] - TOL))
-            ch.append(("competencia: heurística <= óptimo", uh <= c["optimo"]["utilidad"] + TOL))
+            if "utilidad" in c["optimo"]:
+                ch.append(("competencia: heurística <= óptimo", uh <= c["optimo"]["utilidad"] + TOL))
     return ch

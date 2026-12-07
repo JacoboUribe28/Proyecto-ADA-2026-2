@@ -43,4 +43,4 @@ Unidades del voraz: N10 (+12: propia 12, vecinos 0), N10 (+4: propia 4, vecinos 
 - cumple: competencia: heurística >= voraz
 - cumple: competencia: heurística <= óptimo
 
-Tiempo: 1.272 ms. Versión 3.0.0.
+Tiempo: 1.591 ms. Versión 3.0.0.

@@ -187,12 +187,13 @@ python src/segunda_entrega.py otra_carpeta/ --salida resultados_prueba   # archi
 ```
 
 ```
-g2_variante_1: costos -> N01, N08, N05, N02 (f = 12, costo 12, voraz por razón); óptimo f = 12  [4/4 chequeos]
-g2_variante_2: rondas -> uniforme 344, concentrado 326; gana uniforme  [8/8 chequeos]
-g2_variante_3: grafo -> aditivo voraz 118 (DP 118); competencia voraz 16, heurística 18, óptimo 18  [4/4 chequeos]
+g2_variante_1: costos -> voraz por razón {N01, N08, N05, N02} f = 12 (costo 12); mejor individual {N05} f = 4; se devuelve voraz por razón: {N01, N08, N05, N02} f = 12, costo 12; óptimo f = 12  [5/5 chequeos]
+g2_variante_2: rondas -> uniforme 344 (plan [5, 5, 5]), concentrado 326 (plan [7, 5, 3]); mismas fallas; gana uniforme  [8/8 chequeos]
+g2_variante_3: grafo -> aditivo voraz 118 (DP 118); competencia voraz {N10: 2} = 16, heurística {N09: 2} = 18, óptimo 18  [4/4 chequeos]
 ```
 
-La traza paso a paso queda en `resultados/segunda_entrega/<archivo>/traza.md`. Si por error se le pasa uno de estos archivos a `ejecutar_casos.py`, el mensaje indica el comando correcto.
+La traza paso a paso queda en `resultados/segunda_entrega/<archivo>/traza.md`. Con archivos grandes (por ejemplo, 50 nodos) los exactos de referencia se omiten cuando no caben en el tiempo (exacto de costos con más de 2 000 000 de grupos factibles, enumeración parcial con más de 3 000 000 de evaluaciones, exacto de la competencia con más de 400 000 repartos) y la salida lo dice; los algoritmos entregados corren siempre. Si por error se le pasa uno de estos archivos a `ejecutar_casos.py`, el mensaje indica el comando correcto.
+
 ## 7. Escribir un caso propio
 
 ```json

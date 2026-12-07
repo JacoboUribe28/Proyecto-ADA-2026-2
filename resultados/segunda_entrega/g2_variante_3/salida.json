@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "archivo": "casos/segunda_entrega/g2/variante_3.json",
-  "tiempo_ms": 1.2718720000179928,
+  "tiempo_ms": 1.5907399999832705,
   "chequeos": [
     {
       "chequeo": "aditivo: voraz = DP",
@@ -236,6 +236,7 @@
         }
       },
       "optimo": {
+        "repartos_posibles": 66,
         "reparto": {
           "N09": 2
         },

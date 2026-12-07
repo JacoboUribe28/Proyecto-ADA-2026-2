@@ -39,4 +39,4 @@ Total: utilidad 326, gastado 15, sin gastar al final 0.
 - cumple: concentrado: nadie supera su presupuesto total
 - cumple: concentrado: ningún caído participa
 
-Tiempo: 0.517 ms. Versión 3.0.0.
+Tiempo: 0.619 ms. Versión 3.0.0.

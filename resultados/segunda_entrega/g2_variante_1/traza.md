@@ -32,8 +32,9 @@ Costos de participación, W = 12, 12 elementos.
 ## Chequeos
 
 - cumple: el grupo entregado cabe en W
+- cumple: se devuelve el mejor entre el voraz por razón y el mejor individual
 - cumple: f entregado <= f óptimo
 - cumple: garantía 1/2 (1 - 1/e)
 - cumple: evaluaciones = N'(N'+1)/2 + N'
 
-Tiempo: 1.536 ms. Versión 3.0.0.
+Tiempo: 1.864 ms. Versión 3.0.0.

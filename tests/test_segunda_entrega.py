@@ -53,6 +53,13 @@ class TestDatosDePrueba(unittest.TestCase):
         self.assertEqual(r["referencias"]["exacto"]["f"], 12)
         self.assertEqual(r["evaluaciones"], 65)
         self.assertTrue(all(v for _, v in verificar(r)))
+        # Con 50 nodos baratos y W grande, el exacto y la enumeración se omiten (no se cuelga).
+        d1 = cargar("variante_1.json")
+        d1["nodos"] = [dict(n, id=f"M{i}{n['id']}") for i in range(5) for n in d1["nodos"]]
+        d1["parametros"]["presupuesto_participacion_W"] = 60
+        r = resolver(d1)
+        self.assertNotIn("exacto", r["referencias"])
+        self.assertTrue(all(v for _, v in verificar(r)))
 
     def test_variante_2_rondas(self):
         r = resolver(cargar("variante_2.json"))
@@ -77,6 +84,12 @@ class TestDatosDePrueba(unittest.TestCase):
         self.assertEqual(co["optimo"]["utilidad"], 18)
         self.assertEqual(co["heuristica"]["eleccion"], "conjunto independiente")
         self.assertTrue(all(v for _, v in verificar(r)))
+        # Con B = 28 hay C(38, 10) repartos: la heurística corre y el exacto se omite.
+        d = cargar("variante_3.json")
+        d["competencia"]["parametros"]["presupuesto_ruido_B"] = 28
+        co = resolver(d)["competencia"]
+        self.assertNotIn("utilidad", co["optimo"])
+        self.assertGreaterEqual(co["heuristica"]["utilidad"], co["voraz"]["utilidad"])
 
 
 class TestAditivoConH(unittest.TestCase):
@@ -101,7 +114,7 @@ class TestLineaDeComandos(unittest.TestCase):
             p = subprocess.run([sys.executable, os.path.join(RAIZ, "src", "segunda_entrega.py"), CARPETA,
                                 "--salida", tmp], capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-            self.assertIn("uniforme 344, concentrado 326", p.stdout)
+            self.assertIn("uniforme 344 (plan [5, 5, 5]), concentrado 326 (plan [7, 5, 3])", p.stdout)
             for caso in ("g2_variante_1", "g2_variante_2", "g2_variante_3"):
                 self.assertTrue(os.path.exists(os.path.join(tmp, caso, "traza.md")))
 

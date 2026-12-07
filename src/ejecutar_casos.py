@@ -121,20 +121,41 @@ def _corto(items, maximo=10):
     return " ".join(items) if len(items) <= maximo else " ".join(items[:maximo]) + f" … ({len(items)} nodos)"
 
 
+def _conj(nodos):
+    """{N1, N3}: un subconjunto para la línea de resumen."""
+    return "{" + ", ".join(str(n) for n in nodos) + "}"
+
+
+def _rep(reparto):
+    """(A=0, B=2): un reparto para la línea de resumen."""
+    return "(" + ", ".join(f"{n}={x}" for n, x in reparto.items()) + ")"
+
+
+def _rondas(pol):
+    """Los elegidos de cada ronda, en orden: {R1, R3} -> {R1, R2} -> ..."""
+    return " -> ".join(_conj(r["seleccion"]) for r in pol["rondas"])
+
+
 def fila_variante(nombre, res):
     """Fila del resumen para una variante: lo esencial de cada una y si cumple."""
     if nombre == "costos":
         so = res.get("seleccion_optima")
         return {"caso": res["nombre"], "variante": nombre, "decision": _corto(res["seleccion"]),
-                "objetivo": f"f = {res['f']}" + (f" (óptimo {so['f_opt']})" if so else "")
-                            + f"; costo {res['costo_seleccion']:g} de L = {res['L']:g}; {res['eleccion']}",
+                "objetivo": f"voraz por razón {_conj(res['voraz_por_razon']['seleccion'])} "
+                            f"f = {res['voraz_por_razon']['f']}; mejor individual "
+                            f"{_conj([res['mejor_individual']['nodo']])} f = {res['mejor_individual']['f']}; "
+                            f"se devuelve {_conj(res['seleccion'])} ({res['eleccion']}) f = {res['f']}"
+                            + (f" (óptimo {so['f_opt']})" if so else "")
+                            + f"; costo {res['costo_seleccion']:g} de L = {res['L']:g}",
                 "utilidad": f"{res['utilidad_total']:.6f}", "t_total_s": f"{res['tiempo_total_s']:.6f}",
                 "restricciones_ok": res["restricciones_ok"]}
     if nombre == "rondas":
         c = res["comparacion"]["mismas_fallas"]
         return {"caso": res["nombre"], "variante": nombre,
                 "decision": f"T = {res['T']}, q = {res['q']}, B = {res['B_total']}",
-                "objetivo": f"uniforme {c['utilidad_uniforme']:.4f} vs concentrado {c['utilidad_concentrado']:.4f}"
+                "objetivo": f"semilla {res['semilla_fallas']}; uniforme "
+                            f"{_rondas(res['politicas']['uniforme'])} = {c['utilidad_uniforme']:.4f} vs concentrado "
+                            f"{_rondas(res['politicas']['concentrado'])} = {c['utilidad_concentrado']:.4f}"
                             f" (gana {c['gana']}); sin gastar {c['sin_gastar_uniforme']} / "
                             f"{c['sin_gastar_concentrado']}",
                 "utilidad": f"{max(c['utilidad_uniforme'], c['utilidad_concentrado']):.6f}",
@@ -145,8 +166,9 @@ def fila_variante(nombre, res):
             "decision": "competencia: " + _corto(f"{n}={u}" for n, u in co["heuristica"]["reparto"].items()),
             "objetivo": f"gamma = {res['gamma']}; aditivo {ad['voraz']['utilidad']:.4f}"
                         + (f" (óptimo {ad['optimo']['utilidad']:.4f})" if ad["optimo"] else "")
-                        + f"; competencia voraz {co['voraz']['utilidad']:.4f}, heurística "
-                          f"{co['heuristica']['utilidad']:.4f}" + (f", óptimo {ex['utilidad']:.4f}" if ex else ""),
+                        + f"; competencia voraz {_rep(co['voraz']['reparto'])} = {co['voraz']['utilidad']:.4f}, "
+                          f"heurística {_rep(co['heuristica']['reparto'])} = {co['heuristica']['utilidad']:.4f}"
+                        + (f", óptimo {_rep(ex['reparto'])} = {ex['utilidad']:.4f}" if ex else ""),
             "utilidad": f"{co['heuristica']['utilidad']:.6f}", "t_total_s": f"{res['tiempo_total_s']:.6f}",
             "restricciones_ok": res["restricciones_ok"]}
 

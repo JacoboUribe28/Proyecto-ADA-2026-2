@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "archivo": "casos/segunda_entrega/g2/variante_2.json",
-  "tiempo_ms": 0.5171760000166614,
+  "tiempo_ms": 0.6188090000023294,
   "chequeos": [
     {
       "chequeo": "uniforme: gastado + sin gastar = B",
