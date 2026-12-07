@@ -1,0 +1,83 @@
+{
+  "nombre": "control_vecinos",
+  "descripcion": "Control de la guía (G2, variante 3): dos nodos A y B unidos por una arista, γ = 1, B = 2, uA = (0, 6, 7) y uB = (0, 5, 9). Competencia: el voraz de la Parte 1 da (2, 0) con utilidad 7 (primera unidad a A: 6 contra 5; segunda a A: +1 contra -6, porque una unidad en B anula la de A); el óptimo es (0, 2) con utilidad 9 y la heurística propuesta llega a 9 con el conjunto independiente {B}. Caso aditivo con los mismos datos: el voraz da (1, 1) con 13, que es el óptimo.",
+  "variantes": [
+    "vecinos"
+  ],
+  "k": 2,
+  "B": 2,
+  "efecto_vecinos_gamma": 1,
+  "aristas": [
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "nodos": [
+    {
+      "id": "A",
+      "cobertura": [
+        0
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "cobertura": [
+        1
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          5,
+          4
+        ]
+      }
+    }
+  ],
+  "control_esperado": {
+    "vecinos": {
+      "competencia": {
+        "voraz": {
+          "reparto": {
+            "A": 2,
+            "B": 0
+          },
+          "utilidad": 7
+        },
+        "optimo": {
+          "reparto": {
+            "A": 0,
+            "B": 2
+          },
+          "utilidad": 9
+        },
+        "heuristica": {
+          "reparto": {
+            "A": 0,
+            "B": 2
+          },
+          "utilidad": 9
+        }
+      },
+      "aditivo": {
+        "voraz": {
+          "reparto": {
+            "A": 1,
+            "B": 1
+          },
+          "utilidad": 13
+        },
+        "optimo": {
+          "utilidad": 13
+        }
+      }
+    }
+  }
+}

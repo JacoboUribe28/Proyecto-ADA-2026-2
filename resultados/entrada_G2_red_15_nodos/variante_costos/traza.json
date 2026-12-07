@@ -1,0 +1,970 @@
+{
+  "version": "3.0.0",
+  "caso": "entrada_G2_red_15_nodos",
+  "variante": "costos",
+  "voraz_por_razon": [
+    {
+      "iteracion": 1,
+      "candidato": "N04",
+      "ganancia": 7,
+      "costo": 1,
+      "razon": 7.0,
+      "decision": "agregado",
+      "costo_acumulado": 1,
+      "f_acumulada": 7,
+      "categorias_nuevas": [
+        "K01",
+        "K02",
+        "K06",
+        "K09",
+        "K12",
+        "K13",
+        "K14"
+      ],
+      "candidatos": {
+        "N01": {
+          "ganancia": 3,
+          "razon": 0.6
+        },
+        "N02": {
+          "ganancia": 3,
+          "razon": 0.75
+        },
+        "N03": {
+          "ganancia": 6,
+          "razon": 2.0
+        },
+        "N04": {
+          "ganancia": 7,
+          "razon": 7.0
+        },
+        "N05": {
+          "ganancia": 5,
+          "razon": 2.5
+        },
+        "N06": {
+          "ganancia": 7,
+          "razon": 1.75
+        },
+        "N07": {
+          "ganancia": 4,
+          "razon": 2.0
+        },
+        "N08": {
+          "ganancia": 4,
+          "razon": 1.3333333333333333
+        },
+        "N09": {
+          "ganancia": 6,
+          "razon": 6.0
+        },
+        "N10": {
+          "ganancia": 6,
+          "razon": 2.0
+        },
+        "N11": {
+          "ganancia": 3,
+          "razon": 3.0
+        },
+        "N12": {
+          "ganancia": 4,
+          "razon": 0.8
+        },
+        "N13": {
+          "ganancia": 7,
+          "razon": 1.4
+        },
+        "N14": {
+          "ganancia": 7,
+          "razon": 1.75
+        },
+        "N15": {
+          "ganancia": 7,
+          "razon": 1.75
+        }
+      }
+    },
+    {
+      "iteracion": 2,
+      "candidato": "N09",
+      "ganancia": 3,
+      "costo": 1,
+      "razon": 3.0,
+      "decision": "agregado",
+      "costo_acumulado": 2,
+      "f_acumulada": 10,
+      "categorias_nuevas": [
+        "K03",
+        "K15",
+        "K20"
+      ],
+      "candidatos": {
+        "N01": {
+          "ganancia": 1,
+          "razon": 0.2
+        },
+        "N02": {
+          "ganancia": 2,
+          "razon": 0.5
+        },
+        "N03": {
+          "ganancia": 5,
+          "razon": 1.6666666666666667
+        },
+        "N05": {
+          "ganancia": 3,
+          "razon": 1.5
+        },
+        "N06": {
+          "ganancia": 3,
+          "razon": 0.75
+        },
+        "N07": {
+          "ganancia": 3,
+          "razon": 1.5
+        },
+        "N08": {
+          "ganancia": 2,
+          "razon": 0.6666666666666666
+        },
+        "N09": {
+          "ganancia": 3,
+          "razon": 3.0
+        },
+        "N10": {
+          "ganancia": 3,
+          "razon": 1.0
+        },
+        "N11": {
+          "ganancia": 3,
+          "razon": 3.0
+        },
+        "N12": {
+          "ganancia": 2,
+          "razon": 0.4
+        },
+        "N13": {
+          "ganancia": 6,
+          "razon": 1.2
+        },
+        "N14": {
+          "ganancia": 5,
+          "razon": 1.25
+        },
+        "N15": {
+          "ganancia": 6,
+          "razon": 1.5
+        }
+      }
+    },
+    {
+      "iteracion": 3,
+      "candidato": "N11",
+      "ganancia": 2,
+      "costo": 1,
+      "razon": 2.0,
+      "decision": "agregado",
+      "costo_acumulado": 3,
+      "f_acumulada": 12,
+      "categorias_nuevas": [
+        "K10",
+        "K18"
+      ],
+      "candidatos": {
+        "N01": {
+          "ganancia": 1,
+          "razon": 0.2
+        },
+        "N02": {
+          "ganancia": 2,
+          "razon": 0.5
+        },
+        "N03": {
+          "ganancia": 4,
+          "razon": 1.3333333333333333
+        },
+        "N05": {
+          "ganancia": 2,
+          "razon": 1.0
+        },
+        "N06": {
+          "ganancia": 2,
+          "razon": 0.5
+        },
+        "N07": {
+          "ganancia": 1,
+          "razon": 0.5
+        },
+        "N08": {
+          "ganancia": 2,
+          "razon": 0.6666666666666666
+        },
+        "N10": {
+          "ganancia": 2,
+          "razon": 0.6666666666666666
+        },
+        "N11": {
+          "ganancia": 2,
+          "razon": 2.0
+        },
+        "N12": {
+          "ganancia": 2,
+          "razon": 0.4
+        },
+        "N13": {
+          "ganancia": 4,
+          "razon": 0.8
+        },
+        "N14": {
+          "ganancia": 4,
+          "razon": 1.0
+        },
+        "N15": {
+          "ganancia": 5,
+          "razon": 1.25
+        }
+      }
+    },
+    {
+      "iteracion": 4,
+      "candidato": "N03",
+      "ganancia": 4,
+      "costo": 3,
+      "razon": 1.3333333333333333,
+      "decision": "agregado",
+      "costo_acumulado": 6,
+      "f_acumulada": 16,
+      "categorias_nuevas": [
+        "K05",
+        "K11",
+        "K17",
+        "K19"
+      ],
+      "candidatos": {
+        "N01": {
+          "ganancia": 1,
+          "razon": 0.2
+        },
+        "N02": {
+          "ganancia": 2,
+          "razon": 0.5
+        },
+        "N03": {
+          "ganancia": 4,
+          "razon": 1.3333333333333333
+        },
+        "N05": {
+          "ganancia": 1,
+          "razon": 0.5
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N07": {
+          "ganancia": 1,
+          "razon": 0.5
+        },
+        "N08": {
+          "ganancia": 2,
+          "razon": 0.6666666666666666
+        },
+        "N10": {
+          "ganancia": 1,
+          "razon": 0.3333333333333333
+        },
+        "N12": {
+          "ganancia": 2,
+          "razon": 0.4
+        },
+        "N13": {
+          "ganancia": 3,
+          "razon": 0.6
+        },
+        "N14": {
+          "ganancia": 4,
+          "razon": 1.0
+        },
+        "N15": {
+          "ganancia": 4,
+          "razon": 1.0
+        }
+      }
+    },
+    {
+      "iteracion": 5,
+      "candidato": "N14",
+      "ganancia": 2,
+      "costo": 4,
+      "razon": 0.5,
+      "decision": "agregado",
+      "costo_acumulado": 10,
+      "f_acumulada": 18,
+      "categorias_nuevas": [
+        "K04",
+        "K07"
+      ],
+      "candidatos": {
+        "N01": {
+          "ganancia": 1,
+          "razon": 0.2
+        },
+        "N02": {
+          "ganancia": 1,
+          "razon": 0.25
+        },
+        "N05": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N07": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N08": {
+          "ganancia": 1,
+          "razon": 0.3333333333333333
+        },
+        "N10": {
+          "ganancia": 1,
+          "razon": 0.3333333333333333
+        },
+        "N12": {
+          "ganancia": 1,
+          "razon": 0.2
+        },
+        "N13": {
+          "ganancia": 2,
+          "razon": 0.4
+        },
+        "N14": {
+          "ganancia": 2,
+          "razon": 0.5
+        },
+        "N15": {
+          "ganancia": 2,
+          "razon": 0.5
+        }
+      }
+    },
+    {
+      "iteracion": 6,
+      "candidato": "N15",
+      "ganancia": 2,
+      "costo": 4,
+      "razon": 0.5,
+      "decision": "agregado",
+      "costo_acumulado": 14,
+      "f_acumulada": 20,
+      "categorias_nuevas": [
+        "K08",
+        "K16"
+      ],
+      "candidatos": {
+        "N01": {
+          "ganancia": 1,
+          "razon": 0.2
+        },
+        "N02": {
+          "ganancia": 1,
+          "razon": 0.25
+        },
+        "N05": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N07": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N08": {
+          "ganancia": 1,
+          "razon": 0.3333333333333333
+        },
+        "N10": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 2,
+          "razon": 0.4
+        },
+        "N15": {
+          "ganancia": 2,
+          "razon": 0.5
+        }
+      }
+    },
+    {
+      "iteracion": 7,
+      "candidato": "N07",
+      "ganancia": 0,
+      "costo": 2,
+      "razon": 0.0,
+      "decision": "agregado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N02": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N05": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N07": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N08": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N10": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 8,
+      "candidato": "N10",
+      "ganancia": 0,
+      "costo": 3,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N02": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N05": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N08": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N10": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 9,
+      "candidato": "N05",
+      "ganancia": 0,
+      "costo": 2,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N02": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N05": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N08": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 10,
+      "candidato": "N08",
+      "ganancia": 0,
+      "costo": 3,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N02": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N08": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 11,
+      "candidato": "N06",
+      "ganancia": 0,
+      "costo": 4,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N02": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N06": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 12,
+      "candidato": "N02",
+      "ganancia": 0,
+      "costo": 4,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N02": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 13,
+      "candidato": "N12",
+      "ganancia": 0,
+      "costo": 5,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N12": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 14,
+      "candidato": "N01",
+      "ganancia": 0,
+      "costo": 5,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N01": {
+          "ganancia": 0,
+          "razon": 0.0
+        },
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    },
+    {
+      "iteracion": 15,
+      "candidato": "N13",
+      "ganancia": 0,
+      "costo": 5,
+      "razon": 0.0,
+      "decision": "descartado",
+      "costo_acumulado": 16,
+      "f_acumulada": 20,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N13": {
+          "ganancia": 0,
+          "razon": 0.0
+        }
+      }
+    }
+  ],
+  "mejor_individual": {
+    "nodo": "N04",
+    "f": 7,
+    "costo": 1
+  },
+  "entregado": {
+    "seleccion": [
+      "N04",
+      "N09",
+      "N11",
+      "N03",
+      "N14",
+      "N15",
+      "N07"
+    ],
+    "f": 20,
+    "eleccion": "voraz por razón"
+  },
+  "reparto": [
+    {
+      "unidad": 1,
+      "nodo": "N04",
+      "ganancia": 8.317766166719343,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 2,
+      "nodo": "N14",
+      "ganancia": 7.000786523655447,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 3,
+      "nodo": "N09",
+      "ganancia": 6.8621570875434585,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 4,
+      "nodo": "N15",
+      "ganancia": 6.58489821531948,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 5,
+      "nodo": "N03",
+      "ganancia": 6.307639343095502,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 6,
+      "nodo": "N07",
+      "ganancia": 6.169009906983513,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 7,
+      "nodo": "N11",
+      "ganancia": 5.267918572255584,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 8,
+      "nodo": "N04",
+      "ganancia": 4.865581297297972,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 9,
+      "nodo": "N14",
+      "ganancia": 4.095197591892459,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 10,
+      "nodo": "N09",
+      "ganancia": 4.014104570270827,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 11,
+      "nodo": "N15",
+      "ganancia": 3.8519185270275607,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 12,
+      "nodo": "N03",
+      "ganancia": 3.6897324837842946,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 13,
+      "nodo": "N07",
+      "ganancia": 3.608639462162662,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 14,
+      "nodo": "N04",
+      "ganancia": 3.452184869421372,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 15,
+      "nodo": "N11",
+      "ganancia": 3.081534821622048,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 16,
+      "nodo": "N14",
+      "ganancia": 2.905588931762988,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 17,
+      "nodo": "N09",
+      "ganancia": 2.8480525172726323,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 18,
+      "nodo": "N15",
+      "ganancia": 2.7329796882919197,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 19,
+      "nodo": "N04",
+      "ganancia": 2.6777226157705165,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 20,
+      "nodo": "N03",
+      "ganancia": 2.617906859311207,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 21,
+      "nodo": "N07",
+      "ganancia": 2.560370444820851,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 22,
+      "nodo": "N14",
+      "ganancia": 2.253749868273518,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 23,
+      "nodo": "N09",
+      "ganancia": 2.209121158010676,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 24,
+      "nodo": "N04",
+      "ganancia": 2.187858681527456,
+      "unidades_del_nodo": 5
+    },
+    {
+      "unidad": 25,
+      "nodo": "N11",
+      "ganancia": 2.1863837506335355,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 26,
+      "nodo": "N15",
+      "ganancia": 2.1198637374849922,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 27,
+      "nodo": "N03",
+      "ganancia": 2.0306063169593083,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 28,
+      "nodo": "N07",
+      "ganancia": 1.9859776066964665,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 29,
+      "nodo": "N04",
+      "ganancia": 1.8498081579270993,
+      "unidades_del_nodo": 6
+    },
+    {
+      "unidad": 30,
+      "nodo": "N14",
+      "ganancia": 1.8414477236189422,
+      "unidades_del_nodo": 5
+    }
+  ],
+  "verificacion": {
+    "costo de A <= L": {
+      "cumple": true,
+      "detalle": "costo = 16, L = 16"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) reportada = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "20 vs 20"
+    },
+    "razones del voraz no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "entregado = mejor entre voraz por razón e individual": {
+      "cumple": true,
+      "detalle": "max(20, 7) = 20"
+    },
+    "evaluaciones = N'(N'+1)/2 + N'": {
+      "cumple": true,
+      "detalle": "135 con N' = 15"
+    },
+    "garantía f(entregado) >= (1/2)(1 - 1/e) f*": {
+      "cumple": true,
+      "detalle": "20 >= 6.3212"
+    },
+    "x_i entero >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "x_i = 0 si el nodo no participa": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "suma de x_i <= B": {
+      "cumple": true,
+      "detalle": "suma = 30, B = 30"
+    },
+    "utilidad recalculada coincide": {
+      "cumple": true,
+      "detalle": "112.176507 vs 112.176507"
+    },
+    "ganancias del reparto no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la concavidad"
+    },
+    "ninguna transferencia de una unidad mejora el reparto": {
+      "cumple": true,
+      "detalle": "mejor cambio = 0.00e+00"
+    },
+    "no sobra presupuesto que algún nodo aproveche": {
+      "cumple": true,
+      "detalle": "sobran 0 unidades"
+    },
+    "reparto voraz = programación dinámica": {
+      "cumple": true,
+      "detalle": "112.176507 vs 112.176507"
+    }
+  }
+}

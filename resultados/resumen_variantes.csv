@@ -1,0 +1,4 @@
+caso,variante,decision,objetivo,utilidad,t_total_s,restricciones_ok
+entrada_G2_red_15_nodos,costos,N04 N09 N11 N03 N14 N15 N07,f = 20 (óptimo 20); costo 16 de L = 16; voraz por razón,112.176507,0.000039,True
+entrada_G2_red_15_nodos,rondas,"T = 5, q = 0.2, B = 150",uniforme 486.3461 vs concentrado 471.7843 (gana uniforme); sin gastar 0 / 0,486.346079,0.000171,True
+entrada_G2_red_15_nodos,vecinos,competencia: N04=7 N15=5 N14=6 N13=5 N06=7,"gamma = 0.1; aditivo 104.3133 (óptimo 104.3133); competencia voraz 89.4772, heurística 92.0395, óptimo 92.0395",92.039531,0.000173,True

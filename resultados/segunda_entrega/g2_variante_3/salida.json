@@ -1,0 +1,263 @@
+{
+  "version": "3.0.0",
+  "archivo": "casos/segunda_entrega/g2/variante_3.json",
+  "tiempo_ms": 1.2718720000179928,
+  "chequeos": [
+    {
+      "chequeo": "aditivo: voraz = DP",
+      "cumple": true
+    },
+    {
+      "chequeo": "aditivo: U por la forma reagrupada = U por la definición",
+      "cumple": true
+    },
+    {
+      "chequeo": "competencia: heurística >= voraz",
+      "cumple": true
+    },
+    {
+      "chequeo": "competencia: heurística <= óptimo",
+      "cumple": true
+    }
+  ],
+  "resultado": {
+    "variante": "grafo",
+    "aditivo": {
+      "caso": "aditivo",
+      "gamma": 1.0,
+      "B": 8,
+      "h": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "grado": {
+        "N01": 2.0,
+        "N02": 3.0,
+        "N03": 3.0,
+        "N04": 3.0,
+        "N05": 4.0,
+        "N06": 3.0,
+        "N07": 3.0,
+        "N08": 3.0,
+        "N09": 3.0,
+        "N10": 1.0
+      },
+      "ganancias_v": {
+        "N01": [
+          12.0,
+          8.0,
+          4.0
+        ],
+        "N02": [
+          14.0,
+          9.0,
+          4.0
+        ],
+        "N03": [
+          16.0,
+          10.0,
+          5.0
+        ],
+        "N04": [
+          13.0,
+          9.0,
+          4.0
+        ],
+        "N05": [
+          20.0,
+          13.0,
+          6.0
+        ],
+        "N06": [
+          12.0,
+          8.0,
+          4.0
+        ],
+        "N07": [
+          15.0,
+          9.0,
+          5.0
+        ],
+        "N08": [
+          14.0,
+          8.0,
+          4.0
+        ],
+        "N09": [
+          13.0,
+          9.0,
+          5.0
+        ],
+        "N10": [
+          12.0,
+          6.0,
+          3.0
+        ]
+      },
+      "voraz": {
+        "reparto": {
+          "N02": 1,
+          "N03": 1,
+          "N04": 1,
+          "N05": 2,
+          "N07": 1,
+          "N08": 1,
+          "N09": 1
+        },
+        "utilidad": 118.0,
+        "utilidad_por_definicion": 118.0
+      },
+      "optimo_dp": {
+        "reparto": {
+          "N02": 1,
+          "N03": 1,
+          "N04": 1,
+          "N05": 2,
+          "N07": 1,
+          "N08": 1,
+          "N09": 1
+        },
+        "utilidad": 118.0
+      },
+      "reparto_ignorando_grafo": {
+        "reparto": {
+          "N01": 1,
+          "N02": 1,
+          "N03": 1,
+          "N05": 2,
+          "N07": 1,
+          "N08": 1,
+          "N10": 1
+        },
+        "utilidad": 116.0
+      },
+      "traza": [
+        {
+          "unidad": 1,
+          "nodo": "N05",
+          "ganancia": 20.0,
+          "x": 1
+        },
+        {
+          "unidad": 2,
+          "nodo": "N03",
+          "ganancia": 16.0,
+          "x": 1
+        },
+        {
+          "unidad": 3,
+          "nodo": "N07",
+          "ganancia": 15.0,
+          "x": 1
+        },
+        {
+          "unidad": 4,
+          "nodo": "N02",
+          "ganancia": 14.0,
+          "x": 1
+        },
+        {
+          "unidad": 5,
+          "nodo": "N08",
+          "ganancia": 14.0,
+          "x": 1
+        },
+        {
+          "unidad": 6,
+          "nodo": "N04",
+          "ganancia": 13.0,
+          "x": 1
+        },
+        {
+          "unidad": 7,
+          "nodo": "N05",
+          "ganancia": 13.0,
+          "x": 2
+        },
+        {
+          "unidad": 8,
+          "nodo": "N09",
+          "ganancia": 13.0,
+          "x": 1
+        }
+      ]
+    },
+    "competencia": {
+      "caso": "competencia",
+      "gamma": 1.0,
+      "B": 2,
+      "voraz": {
+        "reparto": {
+          "N10": 2
+        },
+        "utilidad": 16.0,
+        "recalculos": 18,
+        "inserciones": 18
+      },
+      "heuristica": {
+        "reparto": {
+          "N09": 2
+        },
+        "utilidad": 18.0,
+        "eleccion": "conjunto independiente",
+        "candidatos": {
+          "voraz": 16.0,
+          "reparto base": 0.0,
+          "conjunto independiente": 18.0
+        },
+        "reparto_base": {
+          "N09": 1,
+          "N10": 1
+        },
+        "conjunto_independiente": [
+          "N09",
+          "N01",
+          "N04"
+        ],
+        "reparto_independiente": {
+          "N09": 2
+        },
+        "potenciales": {
+          "N01": 5.0,
+          "N02": 5.0,
+          "N03": 5.0,
+          "N04": 5.0,
+          "N05": 5.0,
+          "N06": 5.0,
+          "N07": 5.0,
+          "N08": 5.0,
+          "N09": 18.0,
+          "N10": 16.0
+        },
+        "presupuesto_efectivo": {
+          "N09": 2.0
+        }
+      },
+      "optimo": {
+        "reparto": {
+          "N09": 2
+        },
+        "utilidad": 18.0,
+        "repartos_revisados": 66
+      },
+      "traza_voraz": [
+        {
+          "unidad": 1,
+          "nodo": "N10",
+          "ganancia": 12.0,
+          "propia": 12.0,
+          "vecinos": 0.0
+        },
+        {
+          "unidad": 2,
+          "nodo": "N10",
+          "ganancia": 4.0,
+          "propia": 4.0,
+          "vecinos": 0.0
+        }
+      ]
+    }
+  }
+}

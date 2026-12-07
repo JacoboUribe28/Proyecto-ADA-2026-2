@@ -98,14 +98,19 @@ def traza_md(caso: Dict[str, Any], res: Dict[str, Any], traza_sel: Sequence[Dict
     return "\n".join(L) + "\n"
 
 
-def resumen_md(filas: Sequence[Dict[str, Any]], errores: Sequence[tuple], entorno: str) -> str:
-    """Texto Markdown del resumen de una ejecución (una fila por caso)."""
+def resumen_md(filas: Sequence[Dict[str, Any]], errores: Sequence[tuple], entorno: str,
+               filas_variantes: Sequence[Dict[str, Any]] = (),
+               filas_coeficientes: Sequence[Dict[str, Any]] = ()) -> str:
+    """Texto Markdown del resumen de una ejecución (una fila por caso y, si se ejecutaron, una por
+    caso y variante, y una por caso para el modelo con coeficientes)."""
     L = [
         "# Resumen de la ejecución",
         "",
         f"*{PROYECTO} · {AUTOR} ({CODIGO}) · versión {__version__} · {entorno}*",
         "",
         "Tiempo = mediana de las repeticiones de selección + reparto, sin escribir trazas.",
+        "",
+        "## Solución base",
         "",
         "| Caso | N | k | B | f(A) | f óptimo | Utilidad | Tiempo (ms) | ¿Cumple? |",
         "|---|---|---|---|---|---|---|---|---|",
@@ -114,6 +119,27 @@ def resumen_md(filas: Sequence[Dict[str, Any]], errores: Sequence[tuple], entorn
         L.append(f"| {f['caso']} | {f['N']} | {f['k']} | {f['B']} | {f['f_voraz']} | {f['f_optimo']} | "
                  f"{float(f['utilidad_total']):.4f} | {float(f['t_total_s']) * 1e3:.3f} | "
                  f"{'Sí' if f['restricciones_ok'] else '**NO**'} |")
+    if filas_variantes:
+        L += ["", "## Variantes", "",
+              "Cada variante está en `resultados/<caso>/variante_<nombre>/` "
+              "(salida.json, traza.md, traza.json y CSV).", "",
+              "| Caso | Variante | Decisión | Objetivo | Utilidad | Tiempo (ms) | ¿Cumple? |",
+              "|---|---|---|---|---|---|---|"]
+        for f in filas_variantes:
+            L.append(f"| {f['caso']} | {f['variante']} | {_celda(f['decision'])} | {_celda(f['objetivo'])} | "
+                     f"{float(f['utilidad']):.4f} | {float(f['t_total_s']) * 1e3:.3f} | "
+                     f"{'Sí' if f['restricciones_ok'] else '**NO**'} |")
+    if filas_coeficientes:
+        L += ["", "## Modelo con coeficientes (comparación)", "",
+              "Utilidad conjunta F(A) = mejor utilidad del reparto de B entre los nodos de A; usa solo "
+              "las u_i. Está en `resultados/<caso>/modelo_coeficientes/`.", "",
+              "| Caso | Grupo (voraz sobre F) | F voraz | F óptimo (DP) | Grupo por cobertura | "
+              "Utilidad por cobertura | ¿Cumple? |",
+              "|---|---|---|---|---|---|---|"]
+        for f in filas_coeficientes:
+            L.append(f"| {f['caso']} | {_celda(f['seleccion'])} | {float(f['F_voraz']):.4f} | {f['F_optimo']} | "
+                     f"{_celda(f['seleccion_cobertura'])} | {float(f['utilidad_cobertura']):.4f} | "
+                     f"{'Sí' if f['restricciones_ok'] else '**NO**'} |")
     if errores:
         L += ["", "## Casos que no se pudieron ejecutar", "", "| Archivo | Motivo |", "|---|---|"]
         L += [f"| {_celda(n)} | {_celda(m)} |" for n, m in errores]

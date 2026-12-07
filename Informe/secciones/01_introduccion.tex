@@ -1,3 +1,4 @@
+\Needspace{14\baselineskip}
 \section{Introducción y alcance}
 
 Una red de $N$ nodos entrena un modelo de forma colaborativa, sin compartir datos crudos. Cada
@@ -17,22 +18,46 @@ Las dos decisiones tienen dificultades muy distintas, y esa diferencia es la ide
 Decide & Cuántas unidades $x_i$ recibe cada nodo & Cuáles $k$ nodos participan \\
 Dificultad & Voraz \textbf{exacto} (pseudo-polinomial) & \textbf{NP-difícil}: voraz aproximado \\
 Algoritmo & Voraz con montículo, $O(n + B\log n)$ con $n$ nodos a repartir ($n=k$ en el programa) & Voraz, $\Theta(N k)$ evaluaciones; garantía $1-1/e$ \\
-Exacto de referencia & El propio voraz & Árbol incluir/no incluir, $\binom{N}{k}$ evaluaciones \\
+Exacto de referencia & El propio voraz; programación dinámica $\Theta(nB^2)$ & Árbol incluir/no incluir, $\binom{N}{k}$ evaluaciones \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{Qué cubre esta primera entrega.} La guía exige, para el Grupo~2: (i)~la formalización de
-las dos partes del problema; (ii)~la prueba formal de NP-dureza por reducción polinomial desde
-Cobertura Máxima; (iii)~un repositorio con la solución base, sus dependencias, README e
-instrucciones; (iv)~un manual técnico; y (v)~ejecutar la solución base con el caso de la profesora,
-entregando resultados, tiempo y traza por caso. Todo se encuentra en el repositorio
-\texttt{Proyecto-ADA-2026-2}, cuya versión está en el archivo \texttt{VERSION} y se estampa en cada
-salida. La Sección~\ref{sec:evidencias} indica dónde está cada requisito de la guía.
+El enunciado exige además tres \textbf{variantes}, todas obligatorias, y la guía de la segunda entrega
+(grupo 2, Red) precisa qué se pide de cada una. Cada variante cambia un supuesto de la solución base y
+obliga a revisar qué se conserva de la teoría:
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\cabecera \cab{Variante} & \cab{Qué cambia} & \cab{Qué pasa con la garantía} \\
+1 · Costos (\S\ref{sec:costos}) & Cada nodo tiene un costo y hay un presupuesto de participación $L$ en lugar del cupo $k$ & $1-1/e$ \textbf{no} se traslada: se entrega el voraz modificado, con $\tfrac12(1-1/e)$ \\
+2 · Rondas (\S\ref{sec:rondas}) & $T$ rondas con fallas de probabilidad $q$; el presupuesto total $B$ se gasta de forma uniforme o concentrada al inicio, y lo no gastado pasa a la ronda siguiente & $1-1/e$ en cada ronda; sin fallas gana el uniforme y con fallas ninguna política domina \\
+3 · Grafo (\S\ref{sec:vecinos}) & El presupuesto de un nodo mueve la curva de sus vecinos: la sube (aditivo) o la corre (competencia) & Aditivo: el voraz sigue siendo óptimo. Competencia: NP-difícil; el voraz falla (7 contra 9) y la heurística llega a 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Qué cubre esta entrega final.} Lo que el enunciado exige demostrar (Sección~2 del
+enunciado) y entregar (Sección~5): la definición del tamaño de la entrada; la deducción paso a paso
+de la función de eficiencia de los algoritmos exactos (por conteo de operaciones y por recurrencias);
+la prueba de NP-dureza por reducción desde Cobertura Máxima; para cada algoritmo aproximado, su
+propia función de eficiencia y su garantía, demostrada o citada en la versión correcta; la validación
+experimental, que mide el tiempo para tamaños crecientes, lo grafica y lo contrasta con la función
+teórica; y las tres variantes de la segunda entrega, cada una con su tamaño de entrada, su $T(n)$, su
+garantía o su contraejemplo, su caso de control y su medición. La Sección~\ref{sec:complejidad} reúne el análisis de complejidad en el orden del
+enunciado, y la Sección~\ref{sec:coeficientes} compara la utilidad conjunta de cobertura con una que
+usa solo los coeficientes del caso. Todo está en el repositorio \texttt{Proyecto-ADA-2026-2}, cuya versión está en el
+archivo \texttt{VERSION} y se estampa en cada salida. La Sección~\ref{sec:evidencias} indica dónde
+está cada requisito del enunciado y de la guía de la segunda entrega.
 
 \begin{clave}
-Resultado principal: en el caso de la profesora ($N=15$, $k=5$, $B=30$), ejecutado sobre el archivo
-tal como se recibió, el voraz elige N04, N15, N14, N13 y N06, cubre las 20 categorías (igual al
-óptimo exacto) y reparte el presupuesto en 7-5-6-5-7 con utilidad 99.5821, igual al óptimo por
-programación dinámica para esos cinco nodos.
+Caso de la profesora ($N=15$, $k=5$, $B=30$), ejecutado sobre el archivo tal como se recibió: la
+solución base elige N04, N15, N14, N13 y N06, cubre las 20 categorías (igual al óptimo exacto) y
+reparte 7-5-6-5-7 con utilidad 99.5821, igual al óptimo por programación dinámica. Las tres variantes
+cumplen todas sus verificaciones: con costos, el voraz modificado cubre las 20 categorías con 7 nodos
+de costo 16 (óptimo 20); en 5 rondas con $q=0.2$ el gasto uniforme rinde 486.35 y el concentrado
+471.78; en el grafo, el caso aditivo coincide con el óptimo (104.3133) y en la competencia la
+heurística llega al óptimo (92.0395), donde el voraz se queda en 89.4772. Los cuatro casos de control
+reproducen sus números, entre ellos el de la guía: voraz (2, 0) con 7, óptimo (0, 2) con 9 y la
+heurística en 9.
 \end{clave}

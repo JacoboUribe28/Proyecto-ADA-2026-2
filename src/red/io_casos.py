@@ -19,7 +19,11 @@ Se aceptan dos formatos (ver docs/manual_tecnico.md, sección 7):
       {"nombre": "ej01", "k": 3, "B": 20,
        "nodos": [{"id": 0, "cobertura": [1, 5, 7], "utilidad": {"tipo": "log", "a": 3.0}, "cap": 20}]}
 
-Las claves desconocidas (p. ej. de variantes futuras: grafo, rondas, costos) se ignoran.
+Las claves de las variantes (costos, rondas con fallas, vecinos) son opcionales; si faltan, sus datos
+se generan de forma sintética y reproducible (ver ``io_variantes.py``). Dos claves opcionales más sirven
+para los casos de control: ``"variantes"`` (lista de piezas que corre el programa con ese caso: costos,
+rondas, vecinos, coeficientes) y ``"control_esperado"`` (los números que el resultado debe reproducir;
+cada variante los compara y lo reporta en su verificación). Las claves desconocidas se ignoran.
 Todo dato inválido produce ``ValueError`` con un mensaje en español que nombra el caso y el nodo.
 """
 
@@ -31,6 +35,7 @@ import os
 from typing import Any, Dict, List, Mapping, Optional
 
 from .generador import completar_categorias
+from .io_variantes import leer_variantes
 from .utilidad import Utilidad, describir, desde_dict, para_coeficiente
 
 Caso = Dict[str, Any]
@@ -78,6 +83,20 @@ def _validar_ids(ctx: str, ids: List[Any]) -> None:
     _exigir(all(isinstance(i, str) or _es_entero(i) for i in ids),
             f"{ctx}: cada 'id' debe ser un texto (p. ej. \"N01\") o un entero")
     _exigir(len(set(map(str, ids))) == len(ids), f"{ctx}: hay 'id' de nodos repetidos")
+
+
+PIEZAS = ("costos", "rondas", "vecinos", "coeficientes")
+
+
+def _extras(d: Mapping[str, Any], ctx: str) -> Dict[str, Any]:
+    """Claves de los casos de control: piezas a ejecutar, números esperados y descripción."""
+    piezas = d.get("variantes")
+    if piezas is not None:
+        _exigir(isinstance(piezas, list) and all(p in PIEZAS for p in piezas),
+                f"{ctx}: 'variantes' debe ser una lista con elementos de {list(PIEZAS)}")
+    control = d.get("control_esperado")
+    _exigir(control is None or isinstance(control, dict), f"{ctx}: 'control_esperado' debe ser un objeto {{...}}")
+    return {"piezas": piezas, "control": control, "descripcion": d.get("descripcion")}
 
 
 # ----------------------------------------------------------------------------- entrada principal
@@ -151,6 +170,7 @@ def _formato_profesora(d: Mapping[str, Any], nombre: str, utilidad: Optional[Map
         "masks": masks, "universo": universo, "utils": utils, "caps": None, "coef": coef,
         "pesos": [u.marginal(0) for u in utils], "utilidad_desc": describir(spec),
         "origen_categorias": origen, "categorias": [list(n["categorias"]) for n in nodos],
+        "variantes": leer_variantes(d, nodos, ids, k, B, ctx), **_extras(d, ctx),
     }
 
 
@@ -198,4 +218,5 @@ def _formato_extendido(d: Mapping[str, Any], nombre: str) -> Caso:
         "masks": masks, "universo": [str(j) for j in range(ancho)], "utils": utils,
         "caps": caps_ef, "coef": None, "pesos": pesos, "utilidad_desc": "propia de cada nodo",
         "origen_categorias": "dadas en el archivo de entrada (campo cobertura)",
+        "variantes": leer_variantes(d, nodos, ids, d["k"], d["B"], ctx), **_extras(d, ctx),
     }

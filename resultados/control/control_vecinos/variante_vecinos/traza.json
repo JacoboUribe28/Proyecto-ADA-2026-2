@@ -1,0 +1,197 @@
+{
+  "version": "3.0.0",
+  "caso": "control_vecinos",
+  "variante": "vecinos",
+  "seleccion": [
+    {
+      "paso": 1,
+      "elegido": "A",
+      "ganancia": 1,
+      "f_acumulada": 1,
+      "ganancias_candidatos": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "paso": 2,
+      "elegido": "B",
+      "ganancia": 1,
+      "f_acumulada": 2,
+      "ganancias_candidatos": {
+        "B": 1
+      }
+    }
+  ],
+  "aditivo": [
+    {
+      "unidad": 1,
+      "nodo": "A",
+      "ganancia": 7.0,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 2,
+      "nodo": "B",
+      "ganancia": 6.0,
+      "unidades_del_nodo": 1
+    }
+  ],
+  "competencia_voraz": [
+    {
+      "unidad": 1,
+      "nodo": "A",
+      "ganancia": 6.0,
+      "propia": 6.0,
+      "de_los_vecinos": 0.0,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 2,
+      "nodo": "A",
+      "ganancia": 1.0,
+      "propia": 1.0,
+      "de_los_vecinos": 0.0,
+      "unidades_del_nodo": 2
+    }
+  ],
+  "competencia_heuristica": {
+    "reparto": {
+      "A": 0,
+      "B": 2
+    },
+    "utilidad": 9.0,
+    "presupuesto_efectivo": {
+      "A": 0.0,
+      "B": 2.0
+    },
+    "eleccion": "conjunto independiente",
+    "conjunto_independiente": [
+      "B"
+    ],
+    "utilidad_conjunto_independiente": 9.0,
+    "potenciales": {
+      "A": 7.0,
+      "B": 9.0
+    },
+    "tiempo_s": 1.8693000129132997e-05
+  },
+  "verificacion": {
+    "|A| = k": {
+      "cumple": true,
+      "detalle": "|A| = 2, k = 2"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) de la traza = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "2 vs 2"
+    },
+    "ganancias de la selección no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "garantía f(voraz) >= (1 - 1/e) f(óptimo)": {
+      "cumple": true,
+      "detalle": "2 >= 1.2642"
+    },
+    "[aditivo] reparto entero, suma <= B y dentro de los topes": {
+      "cumple": true,
+      "detalle": "suma = 2"
+    },
+    "[aditivo] U del voraz = U con la definición del modelo": {
+      "cumple": true,
+      "detalle": "13.000000 vs 13.000000"
+    },
+    "[aditivo] ganancias del voraz no crecientes": {
+      "cumple": true,
+      "detalle": "concavidad de u_i + gamma s_i x"
+    },
+    "[aditivo] voraz = programación dinámica (óptimo)": {
+      "cumple": true,
+      "detalle": "13.000000 vs 13.000000"
+    },
+    "[aditivo] voraz = fuerza bruta con la definición del modelo": {
+      "cumple": true,
+      "detalle": "13.000000 vs 13.000000"
+    },
+    "[aditivo] no pierde frente al reparto base evaluado en el modelo": {
+      "cumple": true,
+      "detalle": "13.000000 >= 13.000000"
+    },
+    "[aditivo] con gamma = 0 se recupera el reparto base": {
+      "cumple": true,
+      "detalle": "[1, 1] vs [1, 1]"
+    },
+    "[competencia] reparto entero, suma <= B y dentro de los topes": {
+      "cumple": true,
+      "detalle": "voraz 2, heurística 2"
+    },
+    "[competencia] U recalculada desde cero coincide (voraz y heurística)": {
+      "cumple": true,
+      "detalle": "7.000000 y 9.000000"
+    },
+    "[competencia] voraz con montículo = voraz ingenuo": {
+      "cumple": true,
+      "detalle": "[2, 0] vs [2, 0]"
+    },
+    "[competencia] heurística >= voraz": {
+      "cumple": true,
+      "detalle": "9.000000 >= 7.000000"
+    },
+    "[competencia] heurística >= mayor potencial (garantía)": {
+      "cumple": true,
+      "detalle": "9.000000 >= 9.000000"
+    },
+    "[competencia] con gamma = 0 se recupera el reparto base": {
+      "cumple": true,
+      "detalle": "[1, 1] vs [1, 1]"
+    },
+    "[competencia] exacto >= heurística >= voraz": {
+      "cumple": true,
+      "detalle": "9.000000"
+    },
+    "[competencia] cota de la heurística: OPT <= min(n, B) x mayor potencial": {
+      "cumple": true,
+      "detalle": "9.0000 <= 18.0000 (1 con y > 0)"
+    },
+    "control: competencia.voraz.reparto": {
+      "cumple": true,
+      "detalle": "esperado {'A': 2, 'B': 0}, obtenido {'A': 2, 'B': 0}"
+    },
+    "control: competencia.voraz.utilidad": {
+      "cumple": true,
+      "detalle": "esperado 7, obtenido 7.0"
+    },
+    "control: competencia.optimo.reparto": {
+      "cumple": true,
+      "detalle": "esperado {'A': 0, 'B': 2}, obtenido {'A': 0, 'B': 2}"
+    },
+    "control: competencia.optimo.utilidad": {
+      "cumple": true,
+      "detalle": "esperado 9, obtenido 9.0"
+    },
+    "control: competencia.heuristica.reparto": {
+      "cumple": true,
+      "detalle": "esperado {'A': 0, 'B': 2}, obtenido {'A': 0, 'B': 2}"
+    },
+    "control: competencia.heuristica.utilidad": {
+      "cumple": true,
+      "detalle": "esperado 9, obtenido 9.0"
+    },
+    "control: aditivo.voraz.reparto": {
+      "cumple": true,
+      "detalle": "esperado {'A': 1, 'B': 1}, obtenido {'A': 1, 'B': 1}"
+    },
+    "control: aditivo.voraz.utilidad": {
+      "cumple": true,
+      "detalle": "esperado 13, obtenido 13.0"
+    },
+    "control: aditivo.optimo.utilidad": {
+      "cumple": true,
+      "detalle": "esperado 13, obtenido 13.0"
+    }
+  }
+}

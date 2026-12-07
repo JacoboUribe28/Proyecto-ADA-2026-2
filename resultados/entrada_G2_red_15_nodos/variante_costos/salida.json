@@ -1,0 +1,181 @@
+{
+  "version_codigo": "3.0.0",
+  "variante": "costos de participación",
+  "nombre": "entrada_G2_red_15_nodos",
+  "N": 15,
+  "B": 30,
+  "L": 16,
+  "k_de_referencia": 5,
+  "costos": {
+    "N01": 5,
+    "N02": 4,
+    "N03": 3,
+    "N04": 1,
+    "N05": 2,
+    "N06": 4,
+    "N07": 2,
+    "N08": 3,
+    "N09": 1,
+    "N10": 3,
+    "N11": 1,
+    "N12": 5,
+    "N13": 5,
+    "N14": 4,
+    "N15": 4
+  },
+  "origen_costos": "sintéticos: entero al azar entre 1 y 5 por nodo (semilla 36922); el caso no trae costos",
+  "origen_L": "L = k * costo promedio = 5 * 3.13, redondeado (el caso no trae L)",
+  "utilidad_individual": "w_i * ln(1 + x)",
+  "origen_categorias": "sintéticas, generadas al leer el caso para 15 de 15 nodos (semilla 36921, universo 20, entre 3 y 7 por nodo); el archivo de entrada no se modifica",
+  "candidatos_que_caben_solos": 15,
+  "metodo_entregado": "voraz modificado: el mejor entre el voraz por razón Δ/c y el mejor nodo individual (garantía (1/2)(1 - 1/e), Khuller, Moss y Naor, 1999)",
+  "garantia": 0.31606027941427883,
+  "voraz_por_razon": {
+    "seleccion": [
+      "N04",
+      "N09",
+      "N11",
+      "N03",
+      "N14",
+      "N15",
+      "N07"
+    ],
+    "f": 20,
+    "costo": 16
+  },
+  "mejor_individual": {
+    "nodo": "N04",
+    "f": 7,
+    "costo": 1
+  },
+  "eleccion": "voraz por razón",
+  "evaluaciones": 135,
+  "seleccion": [
+    "N04",
+    "N09",
+    "N11",
+    "N03",
+    "N14",
+    "N15",
+    "N07"
+  ],
+  "f": 20,
+  "costo_seleccion": 16,
+  "categorias_universo": 20,
+  "reparto": {
+    "N04": 6,
+    "N09": 4,
+    "N11": 3,
+    "N03": 4,
+    "N14": 5,
+    "N15": 4,
+    "N07": 4
+  },
+  "utilidad_total": 112.17650749741362,
+  "tiempo_seleccion_s": 2.8044000146110193e-05,
+  "tiempo_reparto_s": 1.0717000122895115e-05,
+  "tiempo_total_s": 3.876100026900531e-05,
+  "repeticiones": 5,
+  "seleccion_optima": {
+    "f_opt": 20,
+    "A_opt": [
+      "N02",
+      "N04",
+      "N07",
+      "N08",
+      "N09",
+      "N11",
+      "N14"
+    ],
+    "costo": 16,
+    "hojas_grupos_factibles": 4922,
+    "tiempo_s": 0.0030675190000692965,
+    "razon_voraz_modificado": 1.0
+  },
+  "enumeracion_parcial_referencia": {
+    "seleccion": [
+      "N02",
+      "N04",
+      "N07",
+      "N11",
+      "N09",
+      "N14",
+      "N08"
+    ],
+    "f": 20,
+    "costo": 16,
+    "semillas_de_3_que_caben": 455,
+    "evaluaciones": 36065,
+    "garantia": 0.6321205588285577,
+    "tiempo_s": 0.007990234000089913,
+    "nota": "referencia: mejora la garantía a 1 - 1/e con Theta(N'^5) evaluaciones; no es la entregada"
+  },
+  "reparto_optimo_dp": {
+    "utilidad_dp": 112.17650749741364,
+    "diferencia": 1.4210854715202004e-14,
+    "voraz_es_optimo": true
+  },
+  "verificacion": {
+    "costo de A <= L": {
+      "cumple": true,
+      "detalle": "costo = 16, L = 16"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) reportada = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "20 vs 20"
+    },
+    "razones del voraz no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "entregado = mejor entre voraz por razón e individual": {
+      "cumple": true,
+      "detalle": "max(20, 7) = 20"
+    },
+    "evaluaciones = N'(N'+1)/2 + N'": {
+      "cumple": true,
+      "detalle": "135 con N' = 15"
+    },
+    "garantía f(entregado) >= (1/2)(1 - 1/e) f*": {
+      "cumple": true,
+      "detalle": "20 >= 6.3212"
+    },
+    "x_i entero >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "x_i = 0 si el nodo no participa": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "suma de x_i <= B": {
+      "cumple": true,
+      "detalle": "suma = 30, B = 30"
+    },
+    "utilidad recalculada coincide": {
+      "cumple": true,
+      "detalle": "112.176507 vs 112.176507"
+    },
+    "ganancias del reparto no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la concavidad"
+    },
+    "ninguna transferencia de una unidad mejora el reparto": {
+      "cumple": true,
+      "detalle": "mejor cambio = 0.00e+00"
+    },
+    "no sobra presupuesto que algún nodo aproveche": {
+      "cumple": true,
+      "detalle": "sobran 0 unidades"
+    },
+    "reparto voraz = programación dinámica": {
+      "cumple": true,
+      "detalle": "112.176507 vs 112.176507"
+    }
+  },
+  "restricciones_ok": true
+}

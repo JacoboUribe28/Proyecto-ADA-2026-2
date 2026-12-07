@@ -1,0 +1,115 @@
+{
+  "version_codigo": "3.0.0",
+  "nombre": "entrada_G2_red_15_nodos",
+  "N": 15,
+  "k": 5,
+  "B": 30,
+  "modelo": "F(A) = utilidad del reparto óptimo de B entre los nodos de A (solo usa u_i)",
+  "utilidad_individual": "w_i * ln(1 + x)",
+  "seleccion": [
+    "N10",
+    "N04",
+    "N12",
+    "N06",
+    "N08"
+  ],
+  "F_voraz": 112.68998969267777,
+  "reparto": {
+    "N10": 7,
+    "N04": 6,
+    "N12": 6,
+    "N06": 6,
+    "N08": 5
+  },
+  "utilidad_total": 112.6899896926778,
+  "evaluaciones_F": 65,
+  "tiempo_seleccion_s": 8.859500007929455e-05,
+  "repeticiones": 5,
+  "k_mayor_primera_unidad": [
+    "N10",
+    "N04",
+    "N12",
+    "N06",
+    "N08"
+  ],
+  "coincide_con_k_mayor_primera_unidad": true,
+  "comparacion_cobertura": {
+    "seleccion_cobertura": [
+      "N04",
+      "N15",
+      "N14",
+      "N13",
+      "N06"
+    ],
+    "f_cobertura": 20,
+    "utilidad_cobertura": 99.58211067052225,
+    "f_cobertura_del_grupo_F": 15,
+    "categorias_universo": 20,
+    "diferencia_utilidad": 13.107879022155544
+  },
+  "optimo_dp": {
+    "seleccion": [
+      "N04",
+      "N06",
+      "N08",
+      "N10",
+      "N12"
+    ],
+    "F_opt": 112.68998969267778,
+    "reparto": {
+      "N04": 6,
+      "N06": 6,
+      "N08": 5,
+      "N10": 7,
+      "N12": 6
+    },
+    "pasos_internos": 32240,
+    "tiempo_s": 0.002002147999974113,
+    "razon_voraz_opt": 0.9999999999999999,
+    "cota_1_menos_1_sobre_e": 0.6321205588285577,
+    "fuerza_bruta": {
+      "seleccion": [
+        "N04",
+        "N06",
+        "N08",
+        "N10",
+        "N12"
+      ],
+      "F_opt": 112.6899896926778,
+      "grupos": 3003
+    }
+  },
+  "verificacion": [
+    {
+      "chequeo": "|A| = k",
+      "ok": true,
+      "detalle": "|A| = 5, k = 5"
+    },
+    {
+      "chequeo": "F(A) de la traza = utilidad del reparto recalculada",
+      "ok": true,
+      "detalle": "112.689990 vs 112.689990"
+    },
+    {
+      "chequeo": "ganancias del voraz no crecientes (submodularidad)",
+      "ok": true,
+      "detalle": "42.5814, 25.0697, 19.1526, 14.4277, 11.4585"
+    },
+    {
+      "chequeo": "reparto: suma <= B y topes",
+      "ok": true,
+      "detalle": "suma 30 de B = 30"
+    },
+    {
+      "chequeo": "garantía: F(voraz) >= (1 - 1/e) F(óptimo DP)",
+      "ok": true,
+      "detalle": "razón 1.000000"
+    },
+    {
+      "chequeo": "DP = fuerza bruta sobre los C(N, k) grupos",
+      "ok": true,
+      "detalle": "112.689990 vs 112.689990 (3003 grupos)"
+    }
+  ],
+  "restricciones_ok": true
+}

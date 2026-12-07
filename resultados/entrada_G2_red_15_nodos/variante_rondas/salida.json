@@ -1,0 +1,872 @@
+{
+  "version_codigo": "3.0.0",
+  "variante": "T rondas con fallas de probabilidad q",
+  "nombre": "entrada_G2_red_15_nodos",
+  "N": 15,
+  "k": 5,
+  "T": 5,
+  "q": 0.2,
+  "B_total": 150,
+  "B_por_ronda_del_caso": 30,
+  "semilla_fallas": 36923,
+  "origen_T_y_q": "supuesto: T = 5; q = 0.2 supuesta (el caso no la trae)",
+  "origen_B_total": "supuesto: B = T x presupuesto por ronda = 5 x 30 = 150 (así el gasto uniforme reproduce el presupuesto por ronda del caso)",
+  "origen_presupuesto_total": "supuesto: ceil(B / (2 k)) = 15 unidades por nodo para todo el proyecto (la mitad de lo que recibiría participando en todas las rondas con gasto uniforme)",
+  "origen_fallas": "simuladas: en cada ronda cada nodo está caído con probabilidad q = 0.2, independiente de las demás rondas (semilla 36923, supuesta)",
+  "presupuesto_total_por_nodo": {
+    "N01": 15,
+    "N02": 15,
+    "N03": 15,
+    "N04": 15,
+    "N05": 15,
+    "N06": 15,
+    "N07": 15,
+    "N08": 15,
+    "N09": 15,
+    "N10": 15,
+    "N11": 15,
+    "N12": 15,
+    "N13": 15,
+    "N14": 15,
+    "N15": 15
+  },
+  "utilidad_individual": "w_i * ln(1 + x)",
+  "origen_categorias": "sintéticas, generadas al leer el caso para 15 de 15 nodos (semilla 36921, universo 20, entre 3 y 7 por nodo); el archivo de entrada no se modifica",
+  "reglas": {
+    "uniforme": "b_t = floor(B/T) para t < T",
+    "concentrado": "b_t = floor(B (T - t + 1) / S), S = T(T+1)/2, para t < T",
+    "ultima_ronda": "b_T = B - (b_1 + ... + b_(T-1))",
+    "arrastre": "a_t = b_t + c_(t-1); c_t = a_t - s_t pasa a la ronda siguiente; c_T queda sin gastar"
+  },
+  "caidos_por_ronda": {
+    "1": [
+      "N07",
+      "N09",
+      "N11",
+      "N12"
+    ],
+    "2": [
+      "N02",
+      "N03",
+      "N07",
+      "N11"
+    ],
+    "3": [
+      "N01",
+      "N11",
+      "N14"
+    ],
+    "4": [
+      "N06",
+      "N09"
+    ],
+    "5": [
+      "N03"
+    ]
+  },
+  "politicas": {
+    "uniforme": {
+      "plan": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "rondas": [
+        {
+          "ronda": 1,
+          "caidos": [
+            "N07",
+            "N09",
+            "N11",
+            "N12"
+          ],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 11,
+          "k_t": 5,
+          "seleccion": [
+            "N04",
+            "N15",
+            "N14",
+            "N13",
+            "N06"
+          ],
+          "f": 20,
+          "f_opt": 20,
+          "plan_b_t": 30,
+          "arrastre_entra": 0,
+          "disponible_a_t": 30,
+          "reparto": {
+            "N04": 7,
+            "N15": 5,
+            "N14": 6,
+            "N13": 5,
+            "N06": 7
+          },
+          "tope_de_la_ronda": {
+            "N04": 15,
+            "N15": 15,
+            "N14": 15,
+            "N13": 15,
+            "N06": 15
+          },
+          "gastado_s_t": 30,
+          "arrastre_sale": 0,
+          "utilidad": 99.58211067052225,
+          "cumple": true
+        },
+        {
+          "ronda": 2,
+          "caidos": [
+            "N02",
+            "N03",
+            "N07",
+            "N11"
+          ],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 11,
+          "k_t": 5,
+          "seleccion": [
+            "N04",
+            "N15",
+            "N14",
+            "N13",
+            "N06"
+          ],
+          "f": 20,
+          "f_opt": 20,
+          "plan_b_t": 30,
+          "arrastre_entra": 0,
+          "disponible_a_t": 30,
+          "reparto": {
+            "N04": 7,
+            "N15": 5,
+            "N14": 6,
+            "N13": 5,
+            "N06": 7
+          },
+          "tope_de_la_ronda": {
+            "N04": 8,
+            "N15": 10,
+            "N14": 9,
+            "N13": 10,
+            "N06": 8
+          },
+          "gastado_s_t": 30,
+          "arrastre_sale": 0,
+          "utilidad": 99.58211067052225,
+          "cumple": true
+        },
+        {
+          "ronda": 3,
+          "caidos": [
+            "N01",
+            "N11",
+            "N14"
+          ],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 12,
+          "k_t": 5,
+          "seleccion": [
+            "N04",
+            "N15",
+            "N03",
+            "N10",
+            "N12"
+          ],
+          "f": 19,
+          "f_opt": 20,
+          "plan_b_t": 30,
+          "arrastre_entra": 0,
+          "disponible_a_t": 30,
+          "reparto": {
+            "N04": 1,
+            "N15": 5,
+            "N03": 6,
+            "N10": 9,
+            "N12": 9
+          },
+          "tope_de_la_ronda": {
+            "N04": 1,
+            "N15": 5,
+            "N03": 15,
+            "N10": 15,
+            "N12": 15
+          },
+          "gastado_s_t": 30,
+          "arrastre_sale": 0,
+          "utilidad": 98.76982273124513,
+          "cumple": true
+        },
+        {
+          "ronda": 4,
+          "caidos": [
+            "N06",
+            "N09"
+          ],
+          "vivos_sin_presupuesto": [
+            "N04",
+            "N15"
+          ],
+          "elegibles": 11,
+          "k_t": 5,
+          "seleccion": [
+            "N14",
+            "N13",
+            "N10",
+            "N07",
+            "N08"
+          ],
+          "f": 19,
+          "f_opt": 19,
+          "plan_b_t": 30,
+          "arrastre_entra": 0,
+          "disponible_a_t": 30,
+          "reparto": {
+            "N14": 3,
+            "N13": 5,
+            "N10": 6,
+            "N07": 7,
+            "N08": 9
+          },
+          "tope_de_la_ronda": {
+            "N14": 3,
+            "N13": 5,
+            "N10": 6,
+            "N07": 15,
+            "N08": 15
+          },
+          "gastado_s_t": 30,
+          "arrastre_sale": 0,
+          "utilidad": 95.9168941968771,
+          "cumple": true
+        },
+        {
+          "ronda": 5,
+          "caidos": [
+            "N03"
+          ],
+          "vivos_sin_presupuesto": [
+            "N04",
+            "N10",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "elegibles": 9,
+          "k_t": 5,
+          "seleccion": [
+            "N06",
+            "N09",
+            "N12",
+            "N02",
+            "N01"
+          ],
+          "f": 17,
+          "f_opt": 17,
+          "plan_b_t": 30,
+          "arrastre_entra": 0,
+          "disponible_a_t": 30,
+          "reparto": {
+            "N06": 1,
+            "N09": 8,
+            "N12": 6,
+            "N02": 8,
+            "N01": 7
+          },
+          "tope_de_la_ronda": {
+            "N06": 1,
+            "N09": 15,
+            "N12": 6,
+            "N02": 15,
+            "N01": 15
+          },
+          "gastado_s_t": 30,
+          "arrastre_sale": 0,
+          "utilidad": 92.4951405718047,
+          "cumple": true
+        }
+      ],
+      "totales": {
+        "utilidad": 486.3460788409714,
+        "f_suma": 95,
+        "f_suma_optima": 96,
+        "gastado": 150,
+        "sin_gastar_al_final": 0,
+        "restante_final": {
+          "N01": 8,
+          "N02": 7,
+          "N03": 9,
+          "N04": 0,
+          "N05": 15,
+          "N06": 0,
+          "N07": 8,
+          "N08": 6,
+          "N09": 7,
+          "N10": 0,
+          "N11": 15,
+          "N12": 0,
+          "N13": 0,
+          "N14": 0,
+          "N15": 0
+        }
+      },
+      "tiempo_s": 8.541399984096643e-05,
+      "restricciones_ok": true
+    },
+    "concentrado": {
+      "plan": [
+        50,
+        40,
+        30,
+        20,
+        10
+      ],
+      "rondas": [
+        {
+          "ronda": 1,
+          "caidos": [
+            "N07",
+            "N09",
+            "N11",
+            "N12"
+          ],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 11,
+          "k_t": 5,
+          "seleccion": [
+            "N04",
+            "N15",
+            "N14",
+            "N13",
+            "N06"
+          ],
+          "f": 20,
+          "f_opt": 20,
+          "plan_b_t": 50,
+          "arrastre_entra": 0,
+          "disponible_a_t": 50,
+          "reparto": {
+            "N04": 12,
+            "N15": 9,
+            "N14": 10,
+            "N13": 8,
+            "N06": 11
+          },
+          "tope_de_la_ronda": {
+            "N04": 15,
+            "N15": 15,
+            "N14": 15,
+            "N13": 15,
+            "N06": 15
+          },
+          "gastado_s_t": 50,
+          "arrastre_sale": 0,
+          "utilidad": 122.69212073278288,
+          "cumple": true
+        },
+        {
+          "ronda": 2,
+          "caidos": [
+            "N02",
+            "N03",
+            "N07",
+            "N11"
+          ],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 11,
+          "k_t": 5,
+          "seleccion": [
+            "N04",
+            "N15",
+            "N14",
+            "N13",
+            "N06"
+          ],
+          "f": 20,
+          "f_opt": 20,
+          "plan_b_t": 40,
+          "arrastre_entra": 0,
+          "disponible_a_t": 40,
+          "reparto": {
+            "N04": 3,
+            "N15": 6,
+            "N14": 5,
+            "N13": 7,
+            "N06": 4
+          },
+          "tope_de_la_ronda": {
+            "N04": 3,
+            "N15": 6,
+            "N14": 5,
+            "N13": 7,
+            "N06": 4
+          },
+          "gastado_s_t": 25,
+          "arrastre_sale": 15,
+          "utilidad": 88.34257501262867,
+          "cumple": true
+        },
+        {
+          "ronda": 3,
+          "caidos": [
+            "N01",
+            "N11",
+            "N14"
+          ],
+          "vivos_sin_presupuesto": [
+            "N04",
+            "N06",
+            "N13",
+            "N15"
+          ],
+          "elegibles": 8,
+          "k_t": 5,
+          "seleccion": [
+            "N10",
+            "N09",
+            "N03",
+            "N12",
+            "N08"
+          ],
+          "f": 18,
+          "f_opt": 18,
+          "plan_b_t": 30,
+          "arrastre_entra": 15,
+          "disponible_a_t": 45,
+          "reparto": {
+            "N10": 11,
+            "N09": 8,
+            "N03": 7,
+            "N12": 10,
+            "N08": 9
+          },
+          "tope_de_la_ronda": {
+            "N10": 15,
+            "N09": 15,
+            "N03": 15,
+            "N12": 15,
+            "N08": 15
+          },
+          "gastado_s_t": 45,
+          "arrastre_sale": 0,
+          "utilidad": 124.19085000704398,
+          "cumple": true
+        },
+        {
+          "ronda": 4,
+          "caidos": [
+            "N06",
+            "N09"
+          ],
+          "vivos_sin_presupuesto": [
+            "N04",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "elegibles": 9,
+          "k_t": 5,
+          "seleccion": [
+            "N10",
+            "N03",
+            "N12",
+            "N08",
+            "N07"
+          ],
+          "f": 17,
+          "f_opt": 18,
+          "plan_b_t": 20,
+          "arrastre_entra": 0,
+          "disponible_a_t": 20,
+          "reparto": {
+            "N10": 4,
+            "N03": 4,
+            "N12": 5,
+            "N08": 4,
+            "N07": 3
+          },
+          "tope_de_la_ronda": {
+            "N10": 4,
+            "N03": 8,
+            "N12": 5,
+            "N08": 6,
+            "N07": 15
+          },
+          "gastado_s_t": 20,
+          "arrastre_sale": 0,
+          "utilidad": 85.14373853999271,
+          "cumple": true
+        },
+        {
+          "ronda": 5,
+          "caidos": [
+            "N03"
+          ],
+          "vivos_sin_presupuesto": [
+            "N04",
+            "N06",
+            "N10",
+            "N12",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "elegibles": 7,
+          "k_t": 5,
+          "seleccion": [
+            "N09",
+            "N08",
+            "N02",
+            "N01",
+            "N11"
+          ],
+          "f": 16,
+          "f_opt": 16,
+          "plan_b_t": 10,
+          "arrastre_entra": 0,
+          "disponible_a_t": 10,
+          "reparto": {
+            "N09": 2,
+            "N08": 2,
+            "N02": 2,
+            "N01": 2,
+            "N11": 2
+          },
+          "tope_de_la_ronda": {
+            "N09": 7,
+            "N08": 2,
+            "N02": 15,
+            "N01": 15,
+            "N11": 15
+          },
+          "gastado_s_t": 10,
+          "arrastre_sale": 0,
+          "utilidad": 51.41505510966752,
+          "cumple": true
+        }
+      ],
+      "totales": {
+        "utilidad": 471.78433940211573,
+        "f_suma": 91,
+        "f_suma_optima": 92,
+        "gastado": 150,
+        "sin_gastar_al_final": 0,
+        "restante_final": {
+          "N01": 13,
+          "N02": 13,
+          "N03": 4,
+          "N04": 0,
+          "N05": 15,
+          "N06": 0,
+          "N07": 12,
+          "N08": 0,
+          "N09": 5,
+          "N10": 0,
+          "N11": 13,
+          "N12": 0,
+          "N13": 0,
+          "N14": 0,
+          "N15": 0
+        }
+      },
+      "tiempo_s": 8.595200006311643e-05,
+      "restricciones_ok": true
+    }
+  },
+  "comparacion": {
+    "mismas_fallas": {
+      "utilidad_uniforme": 486.3460788409714,
+      "utilidad_concentrado": 471.78433940211573,
+      "diferencia_uniforme_menos_concentrado": 14.561739438855682,
+      "gana": "uniforme",
+      "sin_gastar_uniforme": 0,
+      "sin_gastar_concentrado": 0
+    },
+    "montecarlo": [
+      {
+        "q": 0.0,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 487.5693171660426,
+          "f_media": 96.0,
+          "sin_gastar_medio": 0.0
+        },
+        "concentrado": {
+          "utilidad_media": 472.14067508675106,
+          "f_media": 93.0,
+          "sin_gastar_medio": 0.0
+        },
+        "gana_uniforme": 200,
+        "gana_concentrado": 0,
+        "empates": 0
+      },
+      {
+        "q": 0.1,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 483.15964429887777,
+          "f_media": 95.355,
+          "sin_gastar_medio": 0.115
+        },
+        "concentrado": {
+          "utilidad_media": 465.0921441762989,
+          "f_media": 92.46,
+          "sin_gastar_medio": 0.0
+        },
+        "gana_uniforme": 196,
+        "gana_concentrado": 4,
+        "empates": 0
+      },
+      {
+        "q": 0.2,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 481.1239147739558,
+          "f_media": 94.57,
+          "sin_gastar_medio": 0.08
+        },
+        "concentrado": {
+          "utilidad_media": 461.4635107349604,
+          "f_media": 91.53,
+          "sin_gastar_medio": 0.0
+        },
+        "gana_uniforme": 198,
+        "gana_concentrado": 2,
+        "empates": 0
+      },
+      {
+        "q": 0.3,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 479.6522763486589,
+          "f_media": 93.33,
+          "sin_gastar_medio": 0.74
+        },
+        "concentrado": {
+          "utilidad_media": 457.927559593524,
+          "f_media": 89.905,
+          "sin_gastar_medio": 0.015
+        },
+        "gana_uniforme": 194,
+        "gana_concentrado": 6,
+        "empates": 0
+      },
+      {
+        "q": 0.4,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 476.8811140682108,
+          "f_media": 90.925,
+          "sin_gastar_medio": 0.86
+        },
+        "concentrado": {
+          "utilidad_media": 451.2934223845753,
+          "f_media": 86.625,
+          "sin_gastar_medio": 0.025
+        },
+        "gana_uniforme": 197,
+        "gana_concentrado": 3,
+        "empates": 0
+      },
+      {
+        "q": 0.5,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 466.8182020593381,
+          "f_media": 87.075,
+          "sin_gastar_medio": 1.22
+        },
+        "concentrado": {
+          "utilidad_media": 440.210474775171,
+          "f_media": 82.65,
+          "sin_gastar_medio": 0.08
+        },
+        "gana_uniforme": 193,
+        "gana_concentrado": 7,
+        "empates": 0
+      }
+    ],
+    "montecarlo_semillas": "37923 a 38122",
+    "montecarlo_tiempo_s": 0.22749913200004812,
+    "montecarlo_nota": null
+  },
+  "tiempo_total_s": 0.00017136599990408286,
+  "repeticiones": 5,
+  "verificacion": {
+    "[uniforme] |A| = k (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] nodos de A válidos, sin repetir y elegibles (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] f(A) de la traza = f(A) recalculada (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] ganancias de la selección no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] garantía f(voraz) >= (1 - 1/e) f(óptimo) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] k_t = min(k, |E_t|) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] x_i entero >= 0 (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] x_i = 0 si el nodo no participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] suma de x_i <= B (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] x_i <= tope de la ronda (presupuesto restante R_i(t)) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] utilidad recalculada coincide (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] ganancias del reparto no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] ninguna transferencia de una unidad mejora el reparto (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] no sobra presupuesto que algún nodo aproveche (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] reparto voraz = programación dinámica (con topes) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] ningún caído participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[uniforme] plan de gasto según la política y con suma B": {
+      "cumple": true,
+      "detalle": "plan = [30, 30, 30, 30, 30], B = 150"
+    },
+    "[uniforme] arrastre: a_t = b_t + c_(t-1) y c_t = a_t - s_t >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[uniforme] gastado + sin gastar al final = B": {
+      "cumple": true,
+      "detalle": "150 + 0 = 150"
+    },
+    "[uniforme] ningún nodo gasta más que su presupuesto total": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[uniforme] presupuesto restante = total - gastado, y >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] |A| = k (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] nodos de A válidos, sin repetir y elegibles (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] f(A) de la traza = f(A) recalculada (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] ganancias de la selección no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] garantía f(voraz) >= (1 - 1/e) f(óptimo) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] k_t = min(k, |E_t|) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] x_i entero >= 0 (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] x_i = 0 si el nodo no participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] suma de x_i <= B (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] x_i <= tope de la ronda (presupuesto restante R_i(t)) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] utilidad recalculada coincide (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] ganancias del reparto no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] ninguna transferencia de una unidad mejora el reparto (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] no sobra presupuesto que algún nodo aproveche (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] reparto voraz = programación dinámica (con topes) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] ningún caído participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "5 de 5 rondas"
+    },
+    "[concentrado] plan de gasto según la política y con suma B": {
+      "cumple": true,
+      "detalle": "plan = [50, 40, 30, 20, 10], B = 150"
+    },
+    "[concentrado] arrastre: a_t = b_t + c_(t-1) y c_t = a_t - s_t >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] gastado + sin gastar al final = B": {
+      "cumple": true,
+      "detalle": "150 + 0 = 150"
+    },
+    "[concentrado] ningún nodo gasta más que su presupuesto total": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] presupuesto restante = total - gastado, y >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "las fallas salen de la semilla (mismas en las dos políticas)": {
+      "cumple": true,
+      "detalle": "semilla 36923"
+    }
+  },
+  "restricciones_ok": true
+}

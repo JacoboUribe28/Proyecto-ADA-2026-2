@@ -1,3 +1,4 @@
+\Needspace{14\baselineskip}
 \section{Parte 1: reparto voraz con montículo}\label{sec:reparto}
 
 \subsection{Algoritmo}
@@ -28,7 +29,7 @@ se hace en una sola operación, \texttt{heapreplace}.
 
 \subsection{Optimalidad}
 
-\begin{teorema}[Optimalidad del voraz]
+\begin{teorema}[Optimalidad del voraz]\label{teo:reparto}
 Si cada $u_i$ es cóncava y creciente, el Algoritmo~\ref{alg:reparto} devuelve un reparto de
 utilidad máxima.
 \end{teorema}
@@ -55,6 +56,14 @@ reparto sigue siendo óptimo y su distancia a $x^g$ baja en 2.
 \emph{(4)} Repitiendo el intercambio se llega a $x^g$ sin perder utilidad.
 \end{proof}
 
+\paragraph{Con topes.} Si cada nodo admite a lo sumo $c_i$ unidades, el nodo $i$ ofrece solo sus
+primeras $c_i$ ganancias $g_i(0)\ge\dots\ge g_i(c_i-1)$. Todo reparto factible toma un prefijo de esa
+lista por nodo, y el voraz toma las $B$ mayores ganancias \emph{disponibles} (saca al nodo del
+montículo al llegar a su tope). Por concavidad, lo que toma de cada nodo es un prefijo, y el mismo
+intercambio de los pasos (3) y (4) muestra que es óptimo. Las pruebas automáticas comparan el voraz
+con la programación dinámica en 300 instancias, la mitad con topes; las rondas
+(Sección~\ref{sec:rondas}) usan este caso con $c_i=R_i(t)$.
+
 \begin{observacion}[Por qué se exige concavidad]
 Con ganancias que suben, el voraz falla. Dos nodos, $B=2$: el primero gana 1 y luego 10; el
 segundo gana 2 y luego 0. El voraz da una unidad a cada uno (utilidad 3), pero lo óptimo es dar
@@ -64,7 +73,7 @@ reproduce este caso.
 
 \subsection{Función de eficiencia}
 
-Con constantes $c_1,\dots,c_6>0$ del modelo RAM y un montículo binario de altura
+Con constantes $c_1,\dots,c_5>0$ del modelo RAM y un montículo binario de altura
 $h=\floor{\log_2 N}$:
 
 \begin{center}
@@ -102,3 +111,35 @@ que se demuestra es la pseudo-polinomial.
 \paragraph{Presupuesto continuo.} Si $x_i\in\R_{\ge0}$, en el óptimo todos los nodos que reciben
 presupuesto quedan con la misma ganancia marginal $\lambda$ (nivelación o \emph{water-filling}).
 Con $u_i(x)=w_i\ln(1+x)$ resulta $x_i=\max(0,\ w_i/\lambda-1)$.
+
+\subsection{Algoritmo exacto por programación dinámica y su función de eficiencia}\label{sec:dp}
+
+El voraz ya es exacto, pero el curso pide también un exacto clásico, y la programación dinámica sirve
+para verificar al voraz (\texttt{repartir\_dp}). Sea $D[i][b]$ la mayor utilidad que se obtiene con los
+$i$ primeros nodos usando exactamente $b$ unidades:
+\[
+  D[0][0]=0,\qquad D[0][b]=-\infty\ (b>0),\qquad
+  D[i][b]=\max_{0\le x\le \min(b,\,c_i)}\Big(D[i-1][b-x]+u_i(x)\Big),
+\]
+y la respuesta es $\max_{0\le b\le B}D[N][b]$; el reparto se reconstruye hacia atrás guardando el $x$
+elegido en cada celda. La recurrencia es correcta porque un reparto óptimo de $b$ unidades entre los
+$i$ primeros nodos da $x$ al nodo $i$ y reparte óptimamente las $b-x$ restantes entre los $i-1$
+anteriores (subestructura óptima).
+
+\paragraph{Conteo de operaciones.} Sin topes, la celda $(i,b)$ prueba $b+1$ valores de $x$, cada uno
+con costo constante $c$ (una suma, una evaluación de $u_i$ y una comparación). Sumando sobre las
+celdas:
+\[
+  T_{\mathrm{DP}}(N,B)=\sum_{i=1}^{N}\sum_{b=0}^{B}c\,(b+1)
+  = c\,N\sum_{j=1}^{B+1}j = c\,N\,\frac{(B+1)(B+2)}{2}\ \in\ \Theta(N B^2),
+\]
+más $\Theta(N+B)$ para elegir el mejor $b$ y reconstruir. El recorrido no depende de los datos, así
+que el mejor y el peor caso coinciden; con topes, cada celda prueba $\min(b,c_i)+1\le b+1$ valores y la
+cota superior se mantiene. La memoria es $\Theta(NB)$.
+
+\begin{clave}
+$T_{\mathrm{DP}}(N,B)=c\,N(B+1)(B+2)/2\in\Theta(NB^2)$, frente a $\Theta(N+B\log N)$ del voraz: con $B=800$
+y $N=4$ la DP hace 1\,284\,804 pasos internos. La medición confirma el crecimiento cuadrático en $B$
+(Sección~\ref{sec:experimentos}).
+\end{clave}
+

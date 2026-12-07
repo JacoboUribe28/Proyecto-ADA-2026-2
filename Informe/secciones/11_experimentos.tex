@@ -1,0 +1,162 @@
+\Needspace{14\baselineskip}
+\section{Validación experimental}\label{sec:experimentos}
+
+\paragraph{Método.} \texttt{Informe/code/experimentos.py} genera instancias sintéticas con semilla fija
+y mide 19 experimentos de 6 o 7 tamaños crecientes cada uno, casi siempre duplicando el tamaño. Cada
+punto es la mediana de 5 o 7 mediciones con \texttt{time.perf\_counter}, tomadas en vueltas que
+\emph{intercalan} los tamaños: si la máquina se pone lenta unos segundos, el retraso cae en una sola
+vuelta de varios tamaños y la mediana lo descarta. Antes de medir se ejecuta una vez cada tamaño sin
+medir y hay un calentamiento general de un segundo; el recolector de basura se apaga mientras se
+mide. Luego se ajusta $t\approx c\cdot T(n)$ por mínimos cuadrados: si la deducción es correcta, el
+ajuste es casi perfecto ($R^2\approx1$) y el crecimiento medido entre el primer y el último tamaño se
+parece al que predice $T(n)$. Los puntos están en \texttt{Informe/code/experimentos.csv} y los ajustes
+en \texttt{experimentos\_ajuste.csv}. Las mediciones se hicieron en Linux con Python 3.13; los tiempos
+absolutos dependen de la máquina, lo que se compara es el crecimiento.
+
+\begin{longtable}{>{\raggedright}p{0.3\linewidth}>{\raggedright}p{0.2\linewidth}ccc}
+\cabecera \cab{Experimento} & \cab{$T(n)$ teórico} & \cab{$R^2$} & \cab{Medido} & \cab{Teórico} \\
+\endhead
+\multicolumn{5}{l}{\textit{Solución base (voraces)}} \\
+Reparto, $N=2000$, $B$ de $2\cdot10^4$ a $6.4\cdot10^5$ & $N+B\ln N$ & 0.9956 & $\times30.4$ & $\times31.6$ \\
+Reparto, $B=20N$, $N$ de 2000 a 64\,000 & $N+20N\ln N$ & 0.9748 & $\times145$ & $\times46.5$ \\
+Selección, $k=20$, $N$ de 1000 a 32\,000 & $Nk$ & 0.9963 & $\times33.5$ & $\times32.0$ \\
+Selección, $N=8000$, $k$ de 5 a 160 & $kN-k(k-1)/2$ & 0.9985 & $\times35.6$ & $\times31.7$ \\
+\multicolumn{5}{l}{\textit{Algoritmos exactos}} \\
+Selección exacta, $k=N/2$, $N$ de 8 a 20 & $\binom{N}{N/2}$ & 0.9991 & $\times3169$ & $\times2639$ \\
+Reparto por DP, $N=4$, $B$ de 25 a 800 & $N(B+1)(B+2)/2$ & 0.9997 & $\times818$ & $\times915$ \\
+\multicolumn{5}{l}{\textit{Variante 1: costos (todo cabe, peor caso; Sección~\ref{sec:costos})}} \\
+Voraz modificado (entregado), $N$ de 125 a 4000 & $N(N+1)/2+N$ & 0.9999 & $\times1022$ & $\times1001$ \\
+Enumeración parcial (referencia), $N$ de 10 a 35 & $E(N)\sim N^5/12$ & 0.9987 & $\times633$ & $\times980$ \\
+Exacto con costos (referencia), $N$ de 10 a 20 & $2^N$ & 0.9985 & $\times1295$ & $\times1024$ \\
+\multicolumn{5}{l}{\textit{Variante 2: rondas con fallas, $q=0.2$ (Sección~\ref{sec:rondas})}} \\
+$N=1000$, $k=10$, $B=100T$, $T$ de 10 a 320 & $T(Nk+N)+B\ln k$ & 0.9995 & $\times33.2$ & $\times32.0$ \\
+$T=10$, $B=1000$, $N$ de 500 a 16\,000 & $T(Nk+N)+B\ln k$ & 0.9995 & $\times31.7$ & $\times30.8$ \\
+$N=50$, $k=5$, $T=10$, $B$ de $2\cdot10^4$ a $6.4\cdot10^5$ & $T(Nk+N)+B\ln k$ & 1.0000 & $\times30.3$ & $\times29.4$ \\
+\multicolumn{5}{l}{\textit{Variante 3: grafo (Sección~\ref{sec:vecinos}); $\gamma=0.1$, grado medio 4}} \\
+Aditivo, $n=2000$, $B$ de $2\cdot10^4$ a $6.4\cdot10^5$ & $n+m+B\ln n$ & 0.9998 & $\times26.6$ & $\times30.9$ \\
+Aditivo, $B=10n$, $n$ de 1000 a 32\,000 & $n+m+B\ln n$ & 0.9952 & $\times59.3$ & $\times47.4$ \\
+Competencia, voraz, $n=2000$, $B$ de 1000 a 32\,000 & $B\ln(n+Bd^2)$ & 0.9968 & $\times42.3$ & $\times42.9$ \\
+Competencia, voraz, $B=2n$, $n$ de 500 a 16\,000 & $B\ln(n+Bd^2)$ & 0.9920 & $\times60.9$ & $\times43.4$ \\
+Competencia, voraz, $n=4000$, $B=2000$, $d$ de 2 a 12 & $nd+B(1+d+d^2)(1+d)$ & 0.9915 & $\times51.7$ & $\times82.6$ \\
+Competencia, heurística, $B=2n$, $n$ de 500 a 16\,000 & $B\ln(n+Bd^2)$ & 0.9943 & $\times80.0$ & $\times43.4$ \\
+Competencia, exacto, $n=4$ (ciclo), $B$ de 10 a 60 & $\binom{B+4}{4}$ & 0.9997 & $\times603$ & $\times635$ \\
+\bottomrule
+\end{longtable}
+
+\noindent «Medido» y «Teórico» comparan el último tamaño con el primero: $t(x_{\max})/t(x_{\min})$ y
+$T(x_{\max})/T(x_{\min})$.
+
+\subsection{Solución base}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/reparto_vs_B.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/reparto_vs_N.png}
+  \caption{Reparto voraz: tiempo medido (puntos) frente a $c\cdot T(n)$ ajustado (línea).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/seleccion_vs_N.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/seleccion_vs_k.png}
+  \caption{Selección voraz: tiempo medido frente a $c\cdot T(n)$ ajustado.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Reparto contra $B$} y \textbf{selección contra $N$}: lineales, como predicen
+  $B\log N$ y $Nk$ ($R^2\ge0.995$; $\times30.4$ y $\times33.5$ para $\times32$). El número de
+  evaluaciones del voraz de selección es exactamente $kN-k(k-1)/2$, comprobado por una prueba
+  automática.
+  \item \textbf{Selección contra $k$}: crece un 12\,\% más que la fórmula ($\times35.6$ frente a
+  $\times31.7$). \texttt{diagnostico\_empates.py} muestra la causa: desde el paso 21 casi todo el
+  universo está cubierto, $\Delta=0$ para casi todos y cada candidato empata, así que se evalúa el
+  desempate por peso (unos 7\,900 empates por paso, frente a 6 en los pasos 6 a 20) y cada paso cuesta
+  un 28\,\% más. Sigue siendo $O(1)$ por candidato: el orden $\Theta(Nk)$ no cambia.
+  \item \textbf{Reparto contra $N$}: el tiempo crece más que el modelo ($\times145$ frente a
+  $\times46.5$), pero el número de operaciones no. \texttt{conteo\_operaciones.py} repite el experimento
+  con las mismas instancias y cuenta las comparaciones del montículo (tabla siguiente): por unidad
+  pasan de 11.86 a 16.85, $\times1.42$ frente a $\times1.46$ de $\log_2N$, siempre entre 1.05 y 1.08
+  veces $\log_2N$; en total crecen $\times45.4$ frente a $\times46.6$ de $B\log_2N$. Lo que crece de más
+  es el costo de cada comparación: el tiempo sube $\times145$ y las comparaciones $\times45.4$, así que
+  cada una cuesta unas 3.2 veces más. \texttt{diagnostico\_heap.py} lo confirma con $B$ fijo:
+  \texttt{heapq.heapreplace} aislado crece $\times3.47$ por operación, frente a $\times1.46$ de
+  $\log N$. El modelo RAM supone que todo acceso cuesta lo mismo, y un montículo grande ya no cabe en
+  la caché del procesador; esa causa física no se midió directamente. El orden de la cota se cumple, y
+  el crecimiento está muy lejos de uno cuadrático ($\times1024$).
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\cabecera \cab{$N$} & \cab{$B=20N$} & \cab{Comparaciones} & \cab{Por unidad} & \cab{$\log_2N$} & \cab{Por unidad / $\log_2N$} \\
+2000 & 40\,000 & 474\,531 & 11.86 & 10.97 & 1.082 \\
+4000 & 80\,000 & 1\,027\,404 & 12.84 & 11.97 & 1.073 \\
+8000 & 160\,000 & 2\,215\,211 & 13.85 & 12.97 & 1.068 \\
+16\,000 & 320\,000 & 4\,748\,469 & 14.84 & 13.97 & 1.063 \\
+32\,000 & 640\,000 & 10\,137\,516 & 15.84 & 14.97 & 1.058 \\
+64\,000 & 1\,280\,000 & 21\,561\,784 & 16.85 & 15.97 & 1.055 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El conteo no depende de la máquina: es exacto y se reproduce igual en cualquier equipo
+(\texttt{Informe/code/conteo\_operaciones.csv}). Construir el montículo hizo entre $1.6N$ y $1.7N$
+comparaciones, lineal como predice la línea 2 del Algoritmo~\ref{alg:reparto}.
+
+\subsection{Algoritmos exactos}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/seleccion_exacta_vs_N.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/reparto_dp_vs_B.png}
+  \caption{Exactos: la selección exacta crece como $\binom{N}{N/2}$ (escala logarítmica) y la
+  programación dinámica como $B^2$.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Selección exacta}: con $k=N/2$, cada dos nodos más el tiempo se multiplica por
+  $\approx4$ (factor $2.05$ por nodo entre $N=18$ y 20), es decir, crece como $2^N$, como predice
+  $\binom{N}{N/2}\ge2^N/(N+1)$. Crece un 20\,\% más que $\binom{N}{N/2}$ porque cada hoja evalúa $f$
+  desde cero con costo $\tau_f=O(k)$, y $k=N/2$ crece: el cociente $t/T$ pasa de $7.4\cdot10^{-7}$ a
+  $8.9\cdot10^{-7}$. Con $N=20$ ya tarda 0.16 s; con $N=40$ y $k=20$ necesitaría
+  $\binom{40}{20}\approx1.4\cdot10^{11}$ evaluaciones (días), mientras que el voraz resuelve
+  $N=32\,000$ con $k=20$ en 0.1 s.
+  \item \textbf{Programación dinámica del reparto}: cuadrática en $B$ ($R^2=0.9997$, pendiente
+  log-log 2.09 entre los dos últimos tamaños), como la deducción $cN(B+1)(B+2)/2$.
+\end{itemize}
+
+\subsection{Variantes}
+
+La medición de cada pieza de la segunda entrega está en su propia sección, junto a su $T(n)$: el voraz
+modificado con costos en la Sección~\ref{sec:costos}, las rondas con fallas en la
+Sección~\ref{sec:rondas} y los dos casos del grafo en la Sección~\ref{sec:vecinos}. Aquí queda el
+exacto con costos, que se mide como referencia:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/costos_exacto_vs_N.png}
+  \caption{Exacto con costos cuando todo cabe: $\Theta(2^N)$ (escala logarítmica).}\label{fig:costos-exacto}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Exacto con costos}: se duplica con cada nodo (factor 2.15 por nodo entre $N=18$ y 20,
+  y $\times1295$ entre $N=10$ y 20, frente a $2^{10}=1024$); el costo por hoja sube levemente con la
+  profundidad de la recursión.
+  \item \textbf{Enumeración parcial} (referencia): $R^2=0.9987$ contra $N^5$. Crece algo menos que
+  $E(N)$ en este rango ($\times633$ frente a $\times980$) porque cada semilla tiene un costo fijo
+  (armar la lista de candidatos, $O(N)$) que con $N=10$ pesa frente a sus 28 evaluaciones y con $N=35$
+  se diluye entre 528; son términos de orden menor ($O(N^4)$ en total).
+  \item \textbf{Las desviaciones de las variantes} tienen la misma causa que en la solución base: los
+  experimentos contra $n$ con montículos grandes (aditivo, voraz y heurística de la competencia)
+  crecen más que el modelo por la memoria, y en la competencia además porque en un grafo más grande
+  hay nodos de más grado (\texttt{diagnostico\_vecinos.py}, Sección~\ref{sec:vecinos}). La
+  heurística crece algo más que el voraz porque suma el orden de los $n$ potenciales y dos repartos
+  con montículo.
+\end{itemize}
+
+\begin{clave}
+Los 19 experimentos confirman el orden de crecimiento deducido: $R^2\ge0.97$ en todos y $\ge0.99$
+en 18. Las desviaciones (los experimentos contra el número de nodos con montículos grandes y la
+selección contra $k$) tienen una causa medida por un diagnóstico y no cambian el orden de la cota. En
+el reparto contra $N$, el conteo exacto de comparaciones sigue $B\log_2N$ ($\times45.4$ frente a
+$\times46.6$).
+\end{clave}

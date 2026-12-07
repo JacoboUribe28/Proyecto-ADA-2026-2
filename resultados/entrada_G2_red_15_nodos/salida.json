@@ -1,5 +1,5 @@
 {
-  "version_codigo": "1.1.0",
+  "version_codigo": "3.0.0",
   "nombre": "entrada_G2_red_15_nodos",
   "formato": "profesora",
   "N": 15,
@@ -25,9 +25,9 @@
     "N06": 7
   },
   "utilidad_total": 99.58211067052225,
-  "tiempo_seleccion_s": 7.68199998901764e-06,
-  "tiempo_reparto_s": 1.0153000005175272e-05,
-  "tiempo_total_s": 1.7834999994192913e-05,
+  "tiempo_seleccion_s": 8.019999995667604e-06,
+  "tiempo_reparto_s": 1.0533000022405759e-05,
+  "tiempo_total_s": 1.8553000018073362e-05,
   "repeticiones": 5,
   "seleccion_optima": {
     "f_opt": 20,
@@ -39,7 +39,7 @@
       "N15"
     ],
     "evaluaciones": 3003,
-    "tiempo_s": 0.0014932420000093316,
+    "tiempo_s": 0.0013053040001977934,
     "razon_voraz_opt": 1.0,
     "cota_1_menos_1_sobre_e": 0.6321205588285577,
     "cumple_cota": true

@@ -1,0 +1,73 @@
+{
+  "descripcion": "Control de la variante 1 (costos de participación). El voraz por razón Δ/c toma N1 (razón 2/1), descarta N2 (10/10 = 1: ya no cabe, 1 + 10 > 10) y agrega N3 (aporta solo K13: razón 1/2): f = 3. El mejor nodo que cabe solo es N2, que cubre 10 categorías con costo 10. Se entrega el mejor de los dos: {N2}, f = 10, que es el óptimo. El voraz por razón, solo, queda en 3/10 = 0.30 del óptimo, por debajo de (1/2)(1 - 1/e) ≈ 0.316: por eso el voraz modificado compara con el mejor nodo individual.",
+  "variantes": [
+    "costos"
+  ],
+  "parametros": {
+    "numero_nodos": 3,
+    "cupo_participantes_por_ronda_k": 1,
+    "presupuesto_ruido_por_ronda_B": 6,
+    "presupuesto_participacion_L": 10
+  },
+  "nodos": [
+    {
+      "id": "N1",
+      "coeficiente_utilidad": 5.0,
+      "costo_participacion": 1,
+      "categorias": [
+        "K01",
+        "K02"
+      ]
+    },
+    {
+      "id": "N2",
+      "coeficiente_utilidad": 8.0,
+      "costo_participacion": 10,
+      "categorias": [
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12"
+      ]
+    },
+    {
+      "id": "N3",
+      "coeficiente_utilidad": 4.0,
+      "costo_participacion": 2,
+      "categorias": [
+        "K01",
+        "K13"
+      ]
+    }
+  ],
+  "control_esperado": {
+    "costos": {
+      "voraz_por_razon": {
+        "seleccion": [
+          "N1",
+          "N3"
+        ],
+        "f": 3,
+        "costo": 3
+      },
+      "mejor_individual": {
+        "nodo": "N2",
+        "f": 10,
+        "costo": 10
+      },
+      "eleccion": "mejor individual",
+      "seleccion": [
+        "N2"
+      ],
+      "f": 10,
+      "costo": 10,
+      "f_optimo": 10
+    }
+  }
+}

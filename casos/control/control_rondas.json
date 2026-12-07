@@ -1,0 +1,152 @@
+{
+  "nombre": "control_rondas",
+  "descripcion": "Control de la variante 2 (T rondas con fallas de probabilidad q). Cuatro nodos en anillo de categorías (cada uno cubre 2 de 4), k = 2, T = 4, B = 20 para todo el proyecto, presupuesto total de 5 unidades por nodo, q = 0.3 y semilla 36923. Plan uniforme 5-5-5-5 y concentrado 8-6-4-2. Las fallas de la semilla dejan a un solo nodo vivo en la ronda 3, así que se ve el arrastre: en el uniforme pasan 4 unidades de la ronda 3 a la 4; en el concentrado pasa 1 de la 2 a la 3 y 5 de la 3 a la 4. Con esta trayectoria gana el uniforme (80 contra 77). En promedio, con 200 trayectorias por q, el uniforme rinde más sin fallas (83 contra 81), con q = 0.1 quedan casi empatados y desde q = 0.2 rinde más el concentrado, porque con los presupuestos justos (4 x 5 = B) lo que se arrastra hasta el final puede quedar sin gastar.",
+  "variantes": [
+    "rondas"
+  ],
+  "k": 2,
+  "B": 5,
+  "numero_rondas_T": 4,
+  "probabilidad_falla_q": 0.3,
+  "presupuesto_total_rondas_B": 20,
+  "semilla_fallas": 36923,
+  "presupuesto_ruido_total_por_nodo": 5,
+  "nodos": [
+    {
+      "id": "R1",
+      "cobertura": [
+        0,
+        1
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          5,
+          5,
+          4,
+          4,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "R2",
+      "cobertura": [
+        1,
+        2
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          5,
+          4,
+          4,
+          3,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "R3",
+      "cobertura": [
+        2,
+        3
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "R4",
+      "cobertura": [
+        3,
+        0
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "control_esperado": {
+    "rondas": {
+      "caidos_por_ronda": {
+        "1": [],
+        "2": [
+          "R3",
+          "R4"
+        ],
+        "3": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "4": []
+      },
+      "uniforme": {
+        "plan": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "gastado_por_ronda": [
+          5,
+          5,
+          1,
+          9
+        ],
+        "arrastre_por_ronda": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "utilidad_total": 80,
+        "gastado_total": 20,
+        "sin_gastar_final": 0
+      },
+      "concentrado": {
+        "plan": [
+          8,
+          6,
+          4,
+          2
+        ],
+        "gastado_por_ronda": [
+          8,
+          5,
+          0,
+          7
+        ],
+        "arrastre_por_ronda": [
+          0,
+          1,
+          5,
+          0
+        ],
+        "utilidad_total": 77,
+        "gastado_total": 20,
+        "sin_gastar_final": 0
+      },
+      "gana": "uniforme"
+    }
+  }
+}

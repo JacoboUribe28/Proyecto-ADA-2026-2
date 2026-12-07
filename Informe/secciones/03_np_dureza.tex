@@ -1,3 +1,4 @@
+\Needspace{14\baselineskip}
 \section{NP-dureza de la selección}\label{sec:reduccion}
 
 \begin{definicion}[Reducción polinomial]
@@ -92,4 +93,29 @@ aleatorias.
 La NP-dureza no demuestra que todo algoritmo exacto sea exponencial: demuestra que un algoritmo
 exacto polinomial implicaría P$=$NP. Por eso la selección se resuelve con el voraz de la
 Sección~\ref{sec:seleccion}, que tiene garantía de aproximación.
+\end{observacion}
+
+\subsection{Las variantes heredan la dificultad}\label{sec:np-variantes}
+
+Cada variante contiene a \SEL{} como caso particular, así que la misma reducción basta: si una
+variante se resolviera en tiempo polinomial, también \SEL{} y, por la cadena anterior, \MC.
+
+\begin{proposicion}
+\SELC, \RON{} y el problema completo con grafo son NP-difíciles.
+\end{proposicion}
+\begin{proof}
+\emph{Costos.} Dada una instancia $(V,f,k,t)$ de \SEL, se toma $c_j=1$ para todo $j$ y $L=k$. Un grupo
+cabe en $L$ si y solo si tiene a lo sumo $k$ nodos y, como $f$ es monótona, existe uno con $|A|\le k$
+y $f(A)\ge t$ si y solo si existe uno con $|A|=k$ y $f(A)\ge t$ (se completa con nodos cualesquiera).
+La transformación es lineal. \emph{Rondas.} Con $T=1$, $q=0$ y presupuestos totales que no se
+agotan ($\varepsilon_i\ge B$), la única ronda es exactamente la solución base (las dos políticas gastan
+$B$ en ella), cuya selección es \SEL. \emph{Grafo.} La selección no cambia; con $B=0$ no hay nada que
+repartir y el problema es \SEL.
+\end{proof}
+
+\begin{observacion}[El reparto con grafo, con el grupo fijo]
+Con el grupo $A$ fijo, el reparto del caso aditivo sigue siendo polinomial en el valor de $B$: se
+reduce a la Parte~1 (Teorema~\ref{teo:aditivo}). El de competencia, en cambio, es NP-difícil por sí
+solo cuando $\gamma\ge1$, por una segunda reducción, desde Conjunto Independiente
+(Teorema~\ref{teo:competencia-np}); con $\gamma=0$ vuelve a ser el de la Parte~1.
 \end{observacion}

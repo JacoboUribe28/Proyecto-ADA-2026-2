@@ -1,0 +1,258 @@
+\Needspace{14\baselineskip}
+\section{Variante 2: \texorpdfstring{$T$}{T} rondas con fallas de probabilidad \texorpdfstring{$q$}{q}}\label{sec:rondas}
+
+\subsection{Modelo}
+
+La decisión de la solución base se repite en $T$ rondas. El proyecto tiene un presupuesto total $B$
+para las $T$ rondas, y hay que decidir cuánto se gasta en cada una. En cada ronda algunos nodos están
+caídos, y cada nodo tiene además un presupuesto total de ruido para todo el proyecto, como dice el
+escenario del enunciado: lo que gasta en una ronda ya no lo tiene en las siguientes.
+
+\begin{definicion}[Rondas con fallas, \RON]
+\textbf{Entrada:} la de la solución base ($S_j$, $u_j$, $k$); el número de rondas $T$; el presupuesto
+total $B\in\N$ de las $T$ rondas; un presupuesto total $\varepsilon_i\in\N$ por nodo; la probabilidad
+de falla $q\in[0,1]$ y una política de gasto.
+\textbf{Fallas:} en cada ronda $t$, cada nodo está caído con probabilidad $q$, independiente de las
+demás rondas, de los demás nodos y de las decisiones. Un nodo caído no participa en esa ronda.
+\textbf{Estado al empezar la ronda $t$:} lo que le queda a cada nodo, $R_i(t)$ (con
+$R_i(1)=\varepsilon_i$), y lo no gastado que viene de la ronda anterior, $c_{t-1}$ (con $c_0=0$).
+\textbf{Decisión de la ronda $t$:} los elegibles son
+$E_t=\{i\ \text{no caído en}\ t:\ R_i(t)\ge1\}$ y el cupo es $k_t=\min(k,|E_t|)$; se elige
+$A_t\subseteq E_t$ con $|A_t|=k_t$ y un reparto $x_t$ con $\sum_ix_{i,t}\le a_t$ y
+$0\le x_{i,t}\le R_i(t)$, donde $a_t$ es lo disponible en la ronda (abajo).
+\textbf{Objetivo:} la utilidad total $\sum_t\sum_{i\in A_t}u_i(x_{i,t})$; también se reporta la
+cobertura de cada ronda, como en la solución base.
+\end{definicion}
+
+\paragraph{Políticas de gasto (las de la guía).} Un plan $b_1,\dots,b_T$ de enteros que suman $B$:
+\[
+  \text{uniforme: } b_t=\Big\lfloor\frac BT\Big\rfloor;\quad
+  \text{concentrado al inicio: } b_t=\Big\lfloor\frac{B\,(T-t+1)}{S}\Big\rfloor,\ S=\frac{T(T+1)}{2}
+  \quad(t<T),
+\]
+y en las dos $b_T=B-\sum_{t<T}b_t$: la última ronda recibe el sobrante del redondeo. El concentrado
+reparte en proporción a $T,T-1,\dots,1$.
+
+\paragraph{Arrastre.} Lo que una ronda no gasta pasa a la siguiente: en la ronda $t$ se dispone de
+$a_t=b_t+c_{t-1}$, se gasta $s_t=\sum_ix_{i,t}$ y pasa $c_t=a_t-s_t$. Una ronda deja algo sin gastar
+cuando los elegidos llegan a lo que les queda de su presupuesto o cuando no hay elegibles. Lo que
+queda al final, $c_T$, ya no se gasta. Por construcción, $\sum_ts_t+c_T=B$.
+
+\paragraph{Cómo se comparan.} Las fallas se sortean antes de decidir nada: un número por nodo y por
+ronda, en orden fijo, con una semilla fija. Así las dos políticas ven exactamente las mismas fallas y
+la diferencia entre ellas se debe solo a la política. Además, el programa repite la comparación con
+200 trayectorias de fallas por cada $q\in\{0,0.1,\dots,0.5\}$ (Monte Carlo).
+
+\paragraph{Tamaño de la entrada.} $(N,k,B,T)$, más el costo $\tau$ de evaluar una ganancia de la
+cobertura. $B$ entra como valor numérico, igual que en la Parte~1, así que las cotas son
+pseudo-polinomiales en $B$. Con $T=1$, $q=0$ y presupuestos que no se agotan es la solución base; por
+eso \RON{} es NP-difícil (Sección~\ref{sec:np-variantes}).
+
+\paragraph{Caso de la profesora (supuestos declarados).} El archivo trae el presupuesto por ronda
+($30$) y no trae rondas. Se toma $T=5$, $q=0.2$, semilla 36923, $B=T\cdot30=150$ (así el plan
+uniforme reproduce el presupuesto por ronda del caso) y $\varepsilon_i=\lceil B/(2k)\rceil=15$, la
+mitad de lo que recibiría un nodo que participara en todas las rondas, para que el presupuesto de
+cada nodo sí limite. Si el archivo trae \texttt{numero\_rondas\_T}, \texttt{probabilidad\_falla\_q},
+\texttt{presupuesto\_total\_rondas\_B}, \texttt{semilla\_fallas}, \texttt{presupuesto\_ruido\_total} o
+un calendario \texttt{fallas\_por\_ronda}, se usan esos datos.
+
+\subsection{Algoritmo}
+
+\begin{algorithm}[H]
+\caption{\textsc{Rondas}$(S,\ u,\ k,\ B,\ \varepsilon,\ q,\ \text{política})$ — \texttt{ejecutar\_politica}}\label{alg:rondas}
+$b_1,\dots,b_T\leftarrow$ plan de la política \tcp*{$O(T)$}
+$R_i\leftarrow\varepsilon_i$ para todo $i$;\ $c\leftarrow0$\;
+\For{$t\leftarrow1$ \KwTo $T$}{
+  sortear un $\mathit{u}\in[0,1)$ por nodo; caído si $\mathit{u}<q$ \tcp*{$O(N)$}
+  $E_t\leftarrow\{i$ no caído$:\ R_i\ge1\}$;\ $k_t\leftarrow\min(k,|E_t|)$ \tcp*{$O(N)$}
+  $A_t\leftarrow$ \textsc{SelecciónVoraz}$(\{S_i\}_{i\in E_t},\ k_t)$ \tcp*{$k_t|E_t|-\binom{k_t}{2}$ evaluaciones}
+  $a_t\leftarrow b_t+c$\;
+  $x_t\leftarrow$ \textsc{RepartirVoraz}$(\{u_i\}_{i\in A_t},\ a_t,\ \text{topes } R_i)$ \tcp*{$O(k_t+s_t\log k_t)$}
+  $R_i\leftarrow R_i-x_{i,t}$ para $i\in A_t$;\ $c\leftarrow a_t-s_t$ \tcp*{$O(k_t)$}
+}
+\Return{las $T$ rondas y $c$ (lo que quedó sin gastar)}\;
+\end{algorithm}
+
+El programa sortea todas las fallas antes (\texttt{caidos\_por\_ronda}, $O(NT)$), que es lo mismo
+repartido de otra forma y permite dárselas iguales a las dos políticas.
+
+\subsection{Función de eficiencia}
+
+Se cuentan las operaciones de una ronda $t$, con $c_1,\dots,c_6$ constantes:
+\begin{enumerate}[label=\arabic*.]
+  \item Sortear las fallas y armar $E_t$: un número y una comparación por nodo, $c_1N$.
+  \item Selección voraz sobre $E_t$ con cupo $k_t$: el paso $j$ evalúa los $|E_t|-j+1$ candidatos
+  que quedan, así que hay $\sum_{j=1}^{k_t}(|E_t|-j+1)=k_t|E_t|-k_t(k_t-1)/2\le Nk$ evaluaciones de
+  costo $\tau$ (Sección~\ref{sec:seleccion}): a lo sumo $c_2Nk\tau$.
+  \item Reparto: construir el montículo con los $k_t$ elegidos cuesta $c_3k_t$; cada iteración del
+  ciclo entrega una unidad (el nodo que llega a su tope sale del montículo en la misma operación),
+  así que hay $s_t$ iteraciones de costo $c_4\log k_t$. Como $s_t\le a_t\le B$ (nunca se dispone de
+  más de lo que queda del presupuesto total), son a lo sumo $c_4B\log k$.
+  \item Actualizar $R_i$ y el arrastre: $c_5k_t$.
+\end{enumerate}
+Sumando las $T$ rondas y el plan ($c_6T$):
+\[
+\begin{aligned}
+  T_{\RON}(N,k,B,T)\ &\le\ \sum_{t=1}^{T}\Big[c_1N+c_2Nk\tau+(c_3+c_5)k+c_4B\log k\Big]+c_6T\\
+  &=\ T\big(c_1N+c_2Nk\tau+(c_3+c_5)k+c_4B\log k+c_6\big),
+\end{aligned}
+\]
+y como $k\le N$ (así que $k\le Nk\tau$ y $\log k\le\log N$),
+\[
+  T_{\RON}(N,k,B,T)\ \in\ O\big(T\,(Nk\tau+N+B\log N)\big),
+\]
+que es la cota de la guía. Una cuenta más fina usa que todo lo que se reparte sale de $B$: entre todas
+las rondas, $\sum_ts_t\le B$, así que el reparto completo cuesta $O(Tk+B\log k)$ y
+$T_{\RON}\in O\big(T(Nk\tau+N)+B\log k\big)$: el término del presupuesto no se multiplica por $T$.
+La cota es ajustada en la selección: si en cada ronda hay al menos $k$ elegibles y $|E_t|\ge cN$
+(por ejemplo, $q<1$ fijo y presupuestos que no se agotan, con $\mathbb E|E_t|=(1-q)N$), la selección
+hace $\Theta(TNk)$ evaluaciones. Las dos políticas tienen la misma cota: solo cambia el plan.
+
+\subsection{Garantías y contraejemplo}
+
+\begin{proposicion}[Garantía por ronda]\label{prop:ronda}
+En cada ronda, $f(A_t)\ge(1-1/e)\,\OPT_t$, con $\OPT_t=\max\{f(A):\ A\subseteq E_t,\ |A|=k_t\}$, y el
+reparto $x_t$ es óptimo entre los que respetan $\sum_ix_{i,t}\le a_t$ y $x_{i,t}\le R_i(t)$.
+\end{proposicion}
+\begin{proof}
+La ronda $t$ es una instancia de \SEL{} sobre los nodos de $E_t$ con cupo $k_t$; $f$ restringida a
+$E_t$ sigue siendo normalizada, monótona y submodular, así que vale el teorema de Nemhauser, Wolsey y
+Fisher. El reparto es el de la Parte~1 con presupuesto $a_t$ y topes $R_i(t)$, que es óptimo
+(Sección~\ref{sec:reparto}, párrafo «Con topes»).
+\end{proof}
+
+\begin{proposicion}[Sin fallas, el gasto uniforme es el mejor plan]\label{prop:uniforme}
+Si $q=0$, los presupuestos no limitan ($\varepsilon_i>B$ y sin topes por ronda), las $u_i$ son
+estrictamente crecientes y $B\bmod T\le1$, ningún plan $b_1,\dots,b_T$ con suma $B$ da más utilidad
+total que el uniforme. En particular, el uniforme rinde al menos lo que el concentrado.
+\end{proposicion}
+\begin{proof}
+Sin fallas y sin topes activos, $E_t$ es el mismo en todas las rondas y la selección voraz (que es
+determinista) elige el mismo grupo $A$. Sea $V(b)$ la utilidad del reparto óptimo de $b$ unidades
+entre los nodos de $A$. Como las $u_i$ son estrictamente crecientes, el voraz gasta todo lo
+disponible, no hay arrastre ($a_t=b_t$) y la utilidad total es $\sum_tV(b_t)$. $V$ es cóncava:
+$V(b+1)-V(b)$ es la $(b+1)$-ésima mayor ganancia marginal del grupo (Sección~\ref{sec:reparto}), que
+no crece con $b$. Si un plan tiene $b_t\ge b_s+2$, pasar una unidad de la ronda $t$ a la $s$ cambia
+la suma en $[V(b_s+1)-V(b_s)]-[V(b_t)-V(b_t-1)]\ge0$, porque $b_s+1\le b_t-1$. Repitiendo, todo plan
+se lleva sin perder utilidad a uno en el que dos rondas difieren a lo sumo en 1, y todos esos planes
+tienen la misma suma (son el mismo multiconjunto de valores). El uniforme es uno de ellos cuando
+$B\bmod T\le1$.
+\end{proof}
+
+\begin{observacion}[Ninguna de las dos políticas domina: contraejemplo]
+Un solo nodo, con ganancias $4,3,2,1$ (así $u(3)=9$, $u(4)=10$, $u(2)=7$), $k=1$, $B=6$ y $T=2$. Los
+planes son $(3,3)$ el uniforme y $(4,2)$ el concentrado.
+\begin{itemize}
+  \item \emph{Sin fallas:} uniforme $u(3)+u(3)=18$; concentrado $u(4)+u(2)=17$. Gana el uniforme,
+  como dice la Proposición~\ref{prop:uniforme}.
+  \item \emph{El nodo cae en la ronda 2:} uniforme $u(3)=9$ y quedan 3 unidades sin gastar;
+  concentrado $u(4)=10$ y quedan 2. Gana el concentrado.
+\end{itemize}
+La concavidad favorece repartir parejo; el riesgo de llegar al final con presupuesto que nadie puede
+gastar favorece gastar al principio. Cuál pesa más depende de $q$, de qué tan cóncavas son las
+utilidades y de qué tan justos son los presupuestos de los nodos. Una prueba automática reproduce los
+cuatro números.
+\end{observacion}
+
+Cuando los presupuestos $\varepsilon_i$ sí se agotan, las rondas quedan acopladas: lo que se gasta hoy
+cambia quién es elegible mañana, y el algoritmo de cada ronda es miope. Para el plan completo no hay
+una garantía de aproximación demostrada; la que se sostiene es la de cada ronda, dado su estado, y
+la comparación de las políticas se hace con los casos de control y con Monte Carlo.
+
+\subsection{Caso de control}\label{sec:control-rondas}
+
+\texttt{casos/control/control\_rondas.json}: cuatro nodos R1--R4 en anillo (cada uno cubre 2 de 4
+categorías), utilidades de tabla (ganancias $5,5,4,4,3,3$; $5,4,4,3,3,2$; $4,4,4,3,3,2$;
+$4,4,3,3,3,2$), $k=2$, $T=4$, $B=20$, $\varepsilon_i=5$ (los presupuestos suman justo $B$), $q=0.3$ y
+semilla 36923. Los planes son $5,5,5,5$ y $8,6,4,2$. La semilla deja caídos a R3 y R4 en la ronda 2 y
+a R1, R3 y R4 en la ronda 3:
+
+\begin{center}\small
+\begin{tabular}{c>{\raggedright}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}}
+\cabecera \cab{$t$} & \cab{Uniforme: elegidos, reparto; $a_t\to s_t$, pasa} & \cab{Concentrado: elegidos, reparto; $a_t\to s_t$, pasa} \\
+1 & R1$=4$, R3$=1$; $5\to5$, pasa 0 & R1$=5$, R3$=3$; $8\to8$, pasa 0 \\
+2 & R1$=1$, R2$=4$; $5\to5$, pasa 0 & R2$=5$ (R1 sin presupuesto); $6\to5$, pasa 1 \\
+3 & R2$=1$ (le queda 1); $5\to1$, pasa 4 & nadie es elegible; $1+4=5\to0$, pasa 5 \\
+4 & R3$=4$, R4$=5$; $5+4=9\to9$ & R3$=2$, R4$=5$; $2+5=7\to7$ \\
+\midrule
+Total & utilidad \textbf{80}; gastado 20, sin gastar 0 & utilidad \textbf{77}; gastado 20, sin gastar 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Se ve el arrastre en las dos políticas: en el uniforme pasan 4 unidades de la ronda 3 a la 4; en el
+concentrado pasa 1 de la ronda 2 a la 3 y, como en la 3 nadie puede participar, 5 a la 4. Con esta
+trayectoria gana el uniforme. Con 200 trayectorias por $q$ (semillas 37923 a 38122), en cambio:
+
+\begin{center}
+\begin{tabular}{c>{\centering}p{0.15\linewidth}>{\centering}p{0.17\linewidth}>{\centering}p{0.2\linewidth}>{\centering\arraybackslash}p{0.2\linewidth}}
+\cabecera \cab{$q$} & \cab{Media uniforme} & \cab{Media concentrado} & \cab{Gana unif. / conc. / empate} & \cab{Sin gastar (unif. / conc.)} \\
+0 & 83.00 & 81.00 & 200 / 0 / 0 & 0 / 0 \\
+0.1 & 80.26 & 80.30 & 125 / 58 / 17 & 0.47 / 0.13 \\
+0.2 & 77.67 & 78.56 & 96 / 90 / 14 & 1.09 / 0.52 \\
+0.3 & 75.65 & 76.75 & 92 / 91 / 17 & 1.53 / 0.80 \\
+0.4 & 71.22 & 73.56 & 76 / 101 / 23 & 2.52 / 1.43 \\
+0.5 & 66.72 & 69.41 & 58 / 95 / 47 & 3.42 / 2.26 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sin fallas gana siempre el uniforme (Proposición~\ref{prop:uniforme}); con $q=0.1$ quedan casi
+empatados y desde $q=0.2$ rinde más el concentrado en promedio: con presupuestos justos, lo que se
+arrastra hasta el final puede quedar sin gastar, y el uniforme deja más. La salida del caso trae
+la traza completa de cada ronda (selección y reparto unidad por unidad), los 43 chequeos y los
+14 números esperados del control, que coinciden.
+
+\subsection{Resultado en el caso de la profesora}
+
+Con las mismas fallas (caídos: N07, N09, N11, N12 en la ronda 1; N02, N03, N07, N11 en la 2; N01,
+N11, N14 en la 3; N06, N09 en la 4; N03 en la 5):
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\cabecera \cab{Política} & \cab{Plan} & \cab{Utilidad} & \cab{$\sum_tf$ (óptimos)} & \cab{Gastado} & \cab{Sin gastar} & \cab{ms} \\
+Uniforme & 30, 30, 30, 30, 30 & 486.3461 & 95 (96) & 150 & 0 & 0.085 \\
+Concentrado & 50, 40, 30, 20, 10 & 471.7843 & 91 (92) & 150 & 0 & 0.086 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En el concentrado, la ronda 1 da 50 unidades a N04, N15, N14, N13 y N06 (12, 9, 10, 8, 11) y la 2 ya
+solo puede darles 25 de 40, porque llegan a su $\varepsilon_i=15$: pasan 15 a la ronda 3, que las gasta
+con otro grupo. Con 200 trayectorias por $q$ el uniforme rinde más en todos los casos (487.57 frente a
+472.14 sin fallas; 476.88 frente a 451.29 con $q=0.4$) y gana entre 193 y 200 de las 200: con
+$u_i=w_i\ln(1+x)$ la concavidad pesa mucho más que lo poco que queda sin gastar (menos de 1.3 unidades
+en promedio). Ni siquiera con presupuestos justos ($\varepsilon_i=10$, $15\cdot10=B$) cambia: el
+uniforme deja 14.4 unidades sin gastar en promedio con $q=0.4$, frente a 5.9 del concentrado, y aun
+así rinde 418.86 frente a 381.92 (\texttt{Informe/code/analisis\_variantes.py}). Las dos políticas
+cumplen los 43 chequeos (21 por política más el de las fallas), entre ellos que cada reparto
+coincide con la programación dinámica con topes y que ningún caído participa.
+
+\subsection{Medición}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/rondas_vs_T.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/rondas_vs_N.png}
+  \caption{Rondas con fallas ($q=0.2$): lineal en $T$ (con $B=100T$) y en $N$.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/rondas_vs_B.png}
+  \caption{Rondas con fallas: lineal en $B$ cuando el reparto domina ($N=50$, $k=5$, $T=10$).}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.34\linewidth}>{\raggedright}p{0.24\linewidth}ccc}
+\cabecera \cab{Experimento} & \cab{$T(n)$ contrastada} & \cab{$R^2$} & \cab{Pendiente} & \cab{$t_{\max}/t_{\min}$} \\
+$T$ de 10 a 320 ($N=1000$, $k=10$) & $T(Nk+N)+B\ln k$ & 0.9995 & 1.05 & $\times33.2$ \\
+$N$ de 500 a 16\,000 ($T=10$) & $T(Nk+N)+B\ln k$ & 0.9995 & 1.05 & $\times31.7$ \\
+$B$ de $2\cdot10^4$ a $6.4\cdot10^5$ & $T(Nk+N)+B\ln k$ & 1.0000 & 1.01 & $\times30.3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Los tres crecen como predice la cuenta: lineal en el número de rondas, en el número de nodos y en el
+presupuesto (con $T$ fijo), con pendientes log-log entre 1.01 y 1.05 para un factor 32 en el
+tamaño. El experimento contra $B$ confirma la cuenta fina: con $B=6.4\cdot10^5$ y $T=10$ se reparten
+64\,000 unidades por ronda, pero el tiempo sigue proporcional a $B$ y no a $T\cdot B$.

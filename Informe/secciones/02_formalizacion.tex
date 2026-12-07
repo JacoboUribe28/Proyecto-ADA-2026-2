@@ -1,3 +1,4 @@
+\Needspace{14\baselineskip}
 \section{Formalización}\label{sec:formalizacion}
 
 \subsection{Parte 1: reparto óptimo del presupuesto (\REP)}
@@ -36,7 +37,7 @@ el algoritmo, porque la prueba de optimalidad solo usa la concavidad.
 
 \begin{definicion}[Selección de participantes]
 \textbf{Entrada:} nodos $V=\{1,\dots,N\}$; una utilidad conjunta $f:2^V\to\R_{\ge0}$ evaluable en
-tiempo polinomial; un cupo $k\in\N$ con $1\le k\le N$ (con $k=N$ participan todos).
+tiempo polinomial; un cupo $k\in\N$ con $1\le k<N$, como en el enunciado (el programa acepta también $k=N$, el caso trivial en que participan todos).
 
 \textbf{Salida:} un grupo $A\subseteq V$ con $|A|=k$.
 
@@ -54,7 +55,9 @@ datos de un universo $U$, y
 \[
   f(A)=\Big|\,C(A)\,\Big|,\qquad C(A)=\bigcup_{j\in A} S_j .
 \]
-Una categoría aportada por dos nodos cuenta una sola vez, igual que los datos redundantes.
+Una categoría aportada por dos nodos cuenta una sola vez, igual que los datos redundantes. La
+Sección~\ref{sec:coeficientes} compara este modelo con una utilidad conjunta que usa solo los
+coeficientes del caso.
 
 \paragraph{Tamaño de la entrada.} $(N,k)$ y dos costos de evaluación. En la implementación cada
 $S_j$ es un entero con un bit por categoría ($w=64$ bits por palabra):
@@ -78,7 +81,7 @@ y luego, con $A$ fijo, la utilidad $\sum_{j\in A}u_j(x_j)$ (Parte~1).
 voraz exacto. Cuando dos nodos aportan las mismas categorías nuevas, el voraz de selección prefiere
 el de mayor $p_j=u_j(1)-u_j(0)$, la ganancia de su primera unidad de presupuesto (proporcional a
 $w_j$): así, a igual cobertura, entran los nodos que más aprovechan el reparto. Optimizar la
-cobertura y la utilidad a la vez queda fuera de esta entrega.
+cobertura y la utilidad a la vez queda fuera del alcance del proyecto.
 
 \subsection{Versiones de decisión}
 
@@ -99,3 +102,19 @@ combinatoria está en elegir el grupo, así que la reducción va hacia \SEL. Con
 completo es exactamente \SEL{} (no hay nada que repartir), de modo que la NP-dureza de \SEL{} se
 traslada al problema completo.
 \end{observacion}
+
+\subsection{Las tres variantes}\label{sec:form-variantes}
+
+Cada variante cambia un supuesto de la solución base. Sus definiciones completas están en las
+Secciones~\ref{sec:costos}, \ref{sec:rondas} y \ref{sec:vecinos}; aquí se resumen la entrada, la salida,
+el objetivo y el tamaño de la entrada de cada una.
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.13\linewidth}>{\raggedright}p{0.3\linewidth}>{\raggedright}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\cabecera \cab{Variante} & \cab{Entrada adicional} & \cab{Salida y objetivo} & \cab{Tamaño} \\
+\SELC{} (costos) & Costo $c_j>0$ por nodo y presupuesto de participación $L$ (reemplaza al cupo $k$) & $A$ con $\sum_{j\in A}c_j\le L$ que maximiza $f(A)$; luego el reparto de $B$ & $N'$, los nodos con $c_j\le L$ \\
+\RON{} (rondas) & Rondas $T$; presupuesto total $B$ de las $T$ rondas; probabilidad de falla $q$ por nodo y ronda; presupuesto total $\varepsilon_i$ por nodo; política de gasto (uniforme o concentrada al inicio) & En cada ronda $t$, $A_t$ y $x_t$ con lo disponible $a_t=b_t+c_{t-1}$; se maximiza la utilidad total sin pasar de $\varepsilon_i$ & $(N,k,B,T)$ \\
+\REPV{} (grafo) & Grafo de relaciones con pesos $a_{ij}$, intensidad $\gamma\ge0$ y el caso (aditivo o competencia) & El reparto $x$ que maximiza $U_{\mathrm{ad}}$ (la curva del vecino sube) o $U_{\mathrm{co}}$ (la curva se corre) & $(n,B,m,d)$: nodos, presupuesto, aristas y grado máximo \\
+\bottomrule
+\end{tabular}
+\end{center}

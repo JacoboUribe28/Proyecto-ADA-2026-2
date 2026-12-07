@@ -1,0 +1,378 @@
+\Needspace{14\baselineskip}
+\section{Variante 3: nodos unidos por un grafo}\label{sec:vecinos}
+
+\subsection{Modelo}
+
+El enunciado pide que poner una cantidad $b$ del presupuesto en un nodo afecte directamente a sus
+vecinos, «haciendo que sus funciones de utilidad se muevan un poco», y la guía de la segunda entrega
+distingue dos casos: uno \emph{aditivo}, en el que el voraz de la Parte~1 debe seguir siendo óptimo, y
+uno de \emph{competencia}, con un parámetro $\gamma$. Los nodos forman un grafo no dirigido con pesos
+$a_{ij}>0$ (1 si no se dan) y hay una intensidad $\gamma\ge0$. Poner $x_i$ unidades en el nodo $i$
+mueve la curva de cada vecino $j$ de dos formas posibles:
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\cabecera \cab{Caso} & \cab{Cómo se mueve la curva de $j$} & \cab{Utilidad total} \\
+Aditivo & Sube: $\tilde u_j(x_j)=u_j(x_j)+\gamma\sum_{i\in N(j)}a_{ij}x_i$ & $U_{\mathrm{ad}}(x)=\sum_j\big[\tilde u_j(x_j)-u_j(0)\big]$ \\
+Competencia & Se corre a la derecha: $j$ se comporta como si tuviera $y_j=\max\big(0,\ x_j-\gamma\sum_{i\in N(j)}a_{ij}x_i\big)$ unidades & $U_{\mathrm{co}}(x)=\sum_j\big[u_j(y_j)-u_j(0)\big]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En el aditivo, lo que reciben los vecinos se \emph{suma} a la utilidad de $j$ (por ejemplo, porque
+comparten resultados). En la competencia, los vecinos se disputan el mismo recurso (datos, ancho de
+banda): cada unidad que recibe un vecino anula $\gamma a_{ij}$ unidades del presupuesto efectivo de
+$j$. Con $\gamma=0$ o sin aristas, los dos casos son exactamente la Parte~1.
+
+\begin{definicion}[Reparto con grafo, \REPV]
+\textbf{Entrada:} el grupo elegido $A$ ($n=|A|$ nodos, que en el programa son los $k$ de la
+selección base), utilidades $u_j$ crecientes y cóncavas, el presupuesto $B$, las aristas entre los
+elegidos con sus pesos, la intensidad $\gamma$, el caso (aditivo o competencia) y topes opcionales
+$c_j$.
+\textbf{Salida:} $x\in\N^{A}$ con $\sum_jx_j\le B$ y $x_j\le c_j$.
+\textbf{Objetivo:} $\max U_{\mathrm{ad}}(x)$ o $\max U_{\mathrm{co}}(x)$.
+\textbf{Tamaño:} $(n,B,m,d)$: nodos, presupuesto, aristas entre ellos y grado máximo.
+\end{definicion}
+
+Las utilidades de la Parte~1 están definidas en los reales ($w\ln(1+y)$, $w\sqrt y$,
+$w(1-e^{-by})$); la de tabla se extiende por interpolación lineal, que es cóncava. Eso hace falta en
+la competencia, donde $y_j$ puede ser fraccionario.
+
+\paragraph{Caso de la profesora (supuestos declarados).} El archivo no trae relaciones: el grafo es
+aleatorio (Erdős–Rényi), cada par conectado con probabilidad $4/(N-1)=0.2857$, semilla 36924, pesos 1;
+resultan 35 aristas. Entre los cinco elegidos quedan N04--N13, N04--N14, N15--N13 y N13--N06: N13 es el
+más conectado (grado 3). Se toma $\gamma=0.1$, un efecto «pequeño». Si el archivo trae
+\texttt{aristas}, \texttt{vecinos} o \texttt{efecto\_vecinos\_gamma}, se usan esos.
+
+\subsection{Caso aditivo: el voraz de la Parte 1 sigue siendo óptimo}
+
+\begin{teorema}\label{teo:aditivo}
+Si cada $u_j$ es creciente y cóncava y $\gamma,a_{ij}\ge0$, el voraz de la Parte~1 aplicado a
+$U_{\mathrm{ad}}$ (cada unidad al nodo de mayor $U_{\mathrm{ad}}(x+e_i)-U_{\mathrm{ad}}(x)$) da un
+reparto óptimo, con y sin topes.
+\end{teorema}
+\begin{proof}
+\emph{Paso 1: $U_{\mathrm{ad}}$ es separable.} En la doble suma
+$\sum_j\gamma\sum_{i\in N(j)}a_{ij}x_i$, cada arista $\{i,j\}$ aparece dos veces: aporta $a_{ij}x_i$
+a $j$ y $a_{ij}x_j$ a $i$. Agrupando por el nodo que pone el presupuesto,
+\[
+  \sum_j\gamma\sum_{i\in N(j)}a_{ij}x_i=\gamma\sum_ix_i\sum_{j\in N(i)}a_{ij}=\gamma\sum_is_ix_i,
+  \qquad s_i=\sum_{j\in N(i)}a_{ij},
+\]
+así que $U_{\mathrm{ad}}(x)=\sum_iv_i(x_i)$ con $v_i(x)=u_i(x)-u_i(0)+\gamma s_ix$.
+
+\emph{Paso 2: cada $v_i$ es creciente y cóncava.} Es la suma de $u_i$ (creciente y cóncava) y de una
+función lineal con pendiente $\gamma s_i\ge0$. Su ganancia marginal es
+$v_i(x+1)-v_i(x)=[u_i(x+1)-u_i(x)]+\gamma s_i$, que no crece con $x$.
+
+\emph{Paso 3.} Como $U_{\mathrm{ad}}(x+e_i)-U_{\mathrm{ad}}(x)=v_i(x_i+1)-v_i(x_i)$ depende solo de
+$x_i$, el voraz sobre $U_{\mathrm{ad}}$ es exactamente el voraz de la Parte~1 con las utilidades $v_i$, y
+el argumento de intercambio del Teorema~\ref{teo:reparto} (y el párrafo «Con topes») da su
+optimalidad.
+\end{proof}
+
+La prueba no usa que el corrimiento sea lineal: vale igual si poner $x_i$ en $i$ sube la curva de $j$
+en $\gamma a_{ij}h(x_i)$ con $h$ cóncava y no decreciente. Lo que sí usa es que el efecto se
+\emph{suma} a la utilidad.
+
+\begin{observacion}[Si el efecto se sumara al presupuesto, el voraz dejaría de ser exacto]
+Con $y_j=x_j+\gamma\sum_ia_{ij}x_i$ (el vecino se comporta como si tuviera más unidades) la función ya
+no es separable. Nodos $a$--$b$ unidos, $\gamma=0.5$, $B=2$, $u_a(y)=2\min(y,1)$, $u_b(y)=\min(y,2)$:
+el voraz da primero a $a$ (gana $2+0.5=2.5$, contra $1+1=2$) y luego a $b$, con $x=(1,1)$,
+$y=(1.5,1.5)$ y utilidad $3.5$; el óptimo es $x=(0,2)$, con $y_a=1$ y utilidad $4$. Por eso el caso
+aditivo, el único en el que la guía pide que el voraz siga siendo óptimo, es el que suma a la
+utilidad. Una prueba automática reproduce los dos números.
+\end{observacion}
+
+\paragraph{Algoritmo y función de eficiencia.} \texttt{repartir\_aditivo\_voraz} calcula los $s_i$
+recorriendo las listas de adyacencia, $\sum_i d_i=2m$ pasos, y corre \texttt{repartir\_voraz} con las
+ganancias $u_i(x_i+1)-u_i(x_i)+\gamma s_i$ (la clase \texttt{ConBonoLineal}):
+\[
+  T_{\mathrm{ad}}(n,B,m)=\Theta(n+m)+O(n+B\log n)=O(n+m+B\log n),
+\]
+la de la Parte~1 más leer el grafo. Como el problema es separable, la programación dinámica de la
+Parte~1 sobre las $v_i$ ($\Theta(nB^2)$) es un exacto de referencia, y el programa la compara.
+
+\paragraph{Evidencia.} El caso de control \texttt{control\_vecinos\_aditivo.json} es una estrella:
+centro C con hojas H1, H2, H3, $\gamma=1$, $B=5$, ganancias C $2,1,1,1,1$; H1 $5,4,3,2$; H2 $4,3,2,1$;
+H3 $4,2,1$. Cada unidad en C sube en 1 la curva de sus tres vecinos (bono $3$ por unidad) y cada
+unidad en una hoja sube la de C (bono 1):
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.4\linewidth}>{\raggedright}p{0.28\linewidth}c}
+\cabecera \cab{Reparto} & \cab{C, H1, H2, H3} & \cab{$U_{\mathrm{ad}}$} \\
+Voraz de la Parte 1 con los bonos (ganancias $6,5,5,5,5$) & 1, 2, 1, 1 & \textbf{26} \\
+Óptimo por fuerza bruta (126 repartos con suma $\le5$) & 1, 2, 1, 1 (único) & 26 \\
+Reparto base, que ignora el grafo & 0, 3, 1, 1 & 25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El grafo cambia la decisión: el centro, que solo no merecería ninguna unidad, recibe una porque cada
+unidad suya llega a tres vecinos. En el control de la guía con los mismos datos de la competencia
+($\gamma=1$, $B=2$) el caso aditivo da $(1,1)$ con 13, que es el óptimo. En 2\,000 instancias
+aleatorias ($n\le4$, $B\le6$, pesos y $\gamma$ variados) el voraz coincidió con la fuerza bruta en
+todas. En el caso de la profesora, el voraz reparte N04 $=8$, N15 $=5$, N14 $=6$, N13 $=5$, N06 $=6$,
+con $U_{\mathrm{ad}}=104.3133$, igual a la programación dinámica; el reparto base vale 104.2821 en este
+modelo.
+
+\subsection{Caso de competencia}
+
+\begin{lema}\label{lem:independiente}
+Si $\gamma a_{ij}\ge1$ en toda arista (con pesos 1: $\gamma\ge1$), para cualquier reparto los nodos con
+$y_i>0$ forman un conjunto independiente.
+\end{lema}
+\begin{proof}
+Si $i$ y $j$ son vecinos y $y_i,y_j>0$, entonces $x_i>\gamma a_{ij}x_j\ge x_j$ y $x_j>\gamma a_{ij}x_i\ge
+x_i$, una contradicción.
+\end{proof}
+
+\paragraph{Contraejemplo: el control de la guía.} Dos nodos A y B unidos, $\gamma=1$, $B=2$,
+$u_A=(0,6,7)$ y $u_B=(0,5,9)$. Los tres repartos que usan todo el presupuesto valen
+$U_{\mathrm{co}}(2,0)=u_A(2)=7$, $U_{\mathrm{co}}(1,1)=u_A(0)+u_B(0)=0$ (cada unidad anula la del
+otro) y $U_{\mathrm{co}}(0,2)=u_B(2)=9$. El voraz de la Parte~1 da la primera unidad a A (gana 6
+contra 5); con $x=(1,0)$, una unidad más a A gana $1$ y una a B gana $0-6=-6$, así que la segunda
+también va a A: \textbf{(2,0) con utilidad 7}. El óptimo es \textbf{(0,2) con utilidad 9}. Ninguna de
+las dos decisiones es un empate, así que el resultado no depende del desempate. El voraz pierde porque
+decide unidad por unidad: la primera unidad de B vale poco, pero la segunda vale 4 y juntas superan a
+A.
+
+\begin{teorema}[La competencia es NP-difícil]\label{teo:competencia-np}
+Con $\gamma\ge1$, maximizar $U_{\mathrm{co}}$ es NP-difícil, incluso con $B=n$.
+\end{teorema}
+\begin{proof}
+Reducción desde Conjunto Independiente (¿tiene $G=(V,E)$ un conjunto independiente de tamaño
+$\ge K$?), NP-completo porque equivale a Clique en el grafo complemento (Karp, 1972). Se construye: un nodo por vértice, las mismas aristas con
+peso 1, $\gamma=1$, $B=|V|$ y $u_i(x)=\min(x,1)$ (ganancias $1,0,0,\dots$: cóncava y no decreciente).
+La construcción es lineal en $|V|+|E|$. Con $x$ entero y pesos 1, cada $y_i$ es entero, así que
+$U_{\mathrm{co}}(x)=|\{i:\ y_i\ge1\}|$.
+(Si) Si $I$ es independiente con $|I|\ge K$, dar una unidad a cada nodo de $I$ cabe en $B$, deja
+$y_i=1$ en $I$ (ningún vecino recibe) y vale $|I|\ge K$.
+(Solo si) Si $U_{\mathrm{co}}(x)\ge K$, los nodos con $y_i\ge1$ son al menos $K$ y, por el
+Lema~\ref{lem:independiente}, forman un conjunto independiente.
+Si se quieren utilidades estrictamente crecientes, $u_i(x)=\min(x,1)+x/(2|V|)$ suma a lo sumo
+$B/(2|V|)=1/2$ y la equivalencia se mantiene con el umbral $K$.
+\end{proof}
+
+La reducción conserva los valores ($\OPT=\alpha(G)$, el tamaño del mayor conjunto independiente) y
+devuelve un conjunto independiente del tamaño del valor de cualquier reparto. Por eso tampoco hay
+aproximaciones buenas: aproximar el mayor conjunto independiente (equivalente a la clique máxima en el
+grafo complemento) dentro de $n^{1-\varepsilon}$ es NP-difícil para todo $\varepsilon>0$ (Zuckerman,
+2007), y lo mismo vale para la competencia con $\gamma\ge1$. Con $\gamma<1$ dos vecinos sí pueden
+rendir a la vez, pero el contraejemplo muestra que el voraz tampoco es exacto. Esto justifica usar una
+heurística.
+
+\paragraph{Voraz de la Parte 1 sobre $U_{\mathrm{co}}$.} Dar una unidad a $i$ cambia
+$z_i=x_i-\gamma\sum_ja_{ij}x_j$ en $+1$ y cada $z_j$ con $j\in N(i)$ en $-\gamma a_{ij}$, así que su
+ganancia es
+\[
+  \Delta_i=\big[u_i(\max(0,z_i+1))-u_i(\max(0,z_i))\big]+\sum_{j\in N(i)}\big[u_j(\max(0,z_j-\gamma a_{ij}))-u_j(\max(0,z_j))\big],
+\]
+la propia más lo que pierden los vecinos ($\le0$). Depende de $z_i$ y de los $z_j$ de sus vecinos, así
+que al dar una unidad a $i$ solo cambian las ganancias de los nodos a distancia $\le2$ de $i$,
+$N^2[i]$. El voraz se detiene si ninguna unidad aumenta $U_{\mathrm{co}}$ (la función no es monótona).
+
+\begin{algorithm}[H]
+\caption{\textsc{VorazCompetencia}$(u,\ B,\ G,\ \gamma,\ c)$ — \texttt{repartir\_competencia\_voraz}}\label{alg:competencia}
+$x\leftarrow0$;\ $z\leftarrow0$;\ $\mathit{ver}_l\leftarrow0$ para todo $l$\;
+$H\leftarrow$ montículo de máximos con $(\Delta_l,\ l,\ 0)$ para cada $l$ \tcp*{$O(n+m)$ ganancias}
+\For{$b\leftarrow1$ \KwTo $B$}{
+  sacar de la cima las entradas con versión vieja o de nodos en su tope\;
+  $(g,i)\leftarrow$ cima de $H$;\ \lIf{$g\le0$}{\textbf{terminar}}
+  $x_i\leftarrow x_i+1$;\ $z_i\leftarrow z_i+1$;\ $z_j\leftarrow z_j-\gamma a_{ij}$ para $j\in N(i)$ \tcp*{$O(d)$}
+  \ForEach{$l\in N^2[i]$}{
+    $\mathit{ver}_l\leftarrow\mathit{ver}_l+1$; insertar $(\Delta_l,\ l,\ \mathit{ver}_l)$ \tcp*{$O(d)+O(\log|H|)$}
+  }
+}
+\end{algorithm}
+
+\paragraph{Corrección.} Toda entrada con la versión vigente guarda la ganancia actual de su nodo,
+porque cada nodo cuya ganancia cambió recibió una versión y una entrada nuevas; la mayor entrada
+vigente es la mayor ganancia. El algoritmo decide igual que el voraz ingenuo que recalcula las $n$
+ganancias en cada paso (\texttt{repartir\_competencia\_ingenuo}, $\Theta(B(n+2m))$); los dos
+desempatan por el menor índice y las pruebas lo comprueban en 300 instancias.
+
+\paragraph{Función de eficiencia del voraz.} Con $d$ el grado máximo, $|N^2[i]|\le1+d+d(d-1)=1+d^2$ y
+cada ganancia cuesta $O(1+d)$. Las ganancias iniciales cuestan $\sum_i(1+d_i)=n+2m$ y el montículo
+$O(n)$. Cada unidad cuesta $O(d)$ para actualizar $z$, $O(d^3)$ para recalcular y $O(d^2\log|H|)$ para
+insertar, con $|H|\le n+B(1+d^2)$; cada entrada vieja sale a lo sumo una vez y ese costo lo paga su
+inserción. Sumando las a lo sumo $B$ unidades,
+\[
+  T_{\mathrm{voraz}}(n,B,m,d)=O\Big(n+m+B\big(d^3+d^2\log(n+Bd^2)\big)\Big),
+\]
+que con grado acotado es $O(n+B\log(n+B))$.
+
+\paragraph{Heurística propuesta.} \texttt{repartir\_competencia\_heuristica} devuelve el mejor de tres
+repartos, cada uno bueno en un régimen de $\gamma$:
+
+\begin{algorithm}[H]
+\caption{\textsc{HeurísticaCompetencia}$(u,\ B,\ G,\ \gamma,\ c)$}\label{alg:heuristica}
+$x^{(1)}\leftarrow$ \textsc{VorazCompetencia}$(u,B,G,\gamma,c)$ \tcp*{decide con la competencia}
+$x^{(2)}\leftarrow$ \textsc{RepartirVoraz}$(u,B,c)$ \tcp*{reparto base: ignora el grafo}
+$p_i\leftarrow u_i(\min(B,c_i))-u_i(0)$ para cada $i$ \tcp*{potencial: todo lo que puede recibir}
+$I\leftarrow\emptyset$; recorrer los nodos de mayor a menor $p_i$ (empate: menor índice) y agregar cada uno que no sea vecino de alguno de $I$ \tcp*{$O(n\log n+m)$}
+$x^{(3)}\leftarrow$ \textsc{RepartirVoraz}$(\{u_i\}_{i\in I},B,c)$, con $x_j=0$ fuera de $I$\;
+\Return{el de mayor $U_{\mathrm{co}}$; en un empate, el primero de la lista}\;
+\end{algorithm}
+
+Con $\gamma$ pequeño las curvas casi no se mueven y el reparto base es casi óptimo, pero el voraz puede
+dejar fuera a un nodo muy conectado por una penalización pequeña. Con $\gamma$ grande, dar a dos
+vecinos no sirve (Lema~\ref{lem:independiente}) y conviene concentrar en nodos no vecinos: dentro de
+$I$ no hay aristas y fuera nadie recibe, así que $U_{\mathrm{co}}(x^{(3)})=\sum_{i\in I}[u_i(x_i)-u_i(0)]$,
+que es un problema de la Parte~1, y \textsc{RepartirVoraz} lo resuelve de forma exacta. En el control
+de la guía, $p_A=7$ y $p_B=9$: $I=\{B\}$ y $x^{(3)}=(0,2)$ con utilidad \textbf{9}, el óptimo. El criterio
+que lo logra es el potencial, no un desempate.
+
+\begin{proposicion}[Garantía de la heurística]\label{prop:heuristica}
+Sea $p^*=\max_ip_i$. La heurística cumple $U_{\mathrm{co}}\ge p^*\ge\OPT/\min(n,B)$ y, si
+$\gamma a_{ij}\ge1$ en toda arista, $U_{\mathrm{co}}\ge\OPT/\min(\alpha(G),B)$.
+\end{proposicion}
+\begin{proof}
+El primer nodo del recorrido es uno con $p_i=p^*$ y entra en $I$. Dar todas sus $\min(B,c_i)$ unidades
+a ese nodo es un reparto sobre $I$ que vale $p^*$, y $x^{(3)}$ es el óptimo sobre $I$, así que
+$U_{\mathrm{co}}(x^{(3)})\ge p^*$. Por otro lado, en un reparto óptimo $x^*$ solo aportan los nodos con
+$y_j>0$, cada uno a lo sumo $u_j(\min(B,c_j))-u_j(0)=p_j\le p^*$ (porque $y_j\le x_j$), y esos nodos
+recibieron al menos una unidad, así que son a lo sumo $\min(n,B)$; con $\gamma a_{ij}\ge1$ forman
+además un conjunto independiente (Lema~\ref{lem:independiente}), así que son a lo sumo $\alpha(G)$.
+\end{proof}
+
+Es una garantía débil, pero el teorema anterior dice que con $\gamma\ge1$ no puede haber una mucho
+mejor en tiempo polinomial salvo que P$=$NP.
+
+\paragraph{Función de eficiencia de la heurística.} El voraz, más el reparto base
+($O(n+B\log n)$), los potenciales ($O(n)$), el orden ($O(n\log n)$), el conjunto independiente (cada
+nodo y cada arista se miran una vez: $O(n+m)$), el reparto sobre $I$ ($O(n+B\log n)$) y tres
+evaluaciones de $U_{\mathrm{co}}$ ($O(n+m)$ cada una):
+\[
+  T_{\mathrm{heur}}=T_{\mathrm{voraz}}+O(n\log n+m+B\log n).
+\]
+
+\paragraph{Exacto de referencia.} Como $U_{\mathrm{co}}$ no es monótona, no basta con los repartos que
+usan todo el presupuesto: \texttt{repartir\_competencia\_exacto} enumera todos los $x$ con
+$\sum_jx_j\le B$ (y $x\le c$) y evalúa $U_{\mathrm{co}}$ desde cero en cada uno. Sin topes hay
+$\sum_{s=0}^{B}\binom{s+n-1}{n-1}=\binom{B+n}{n}$ repartos (estrellas y barras más la identidad del
+palo de hockey), así que
+\[
+  T_{\mathrm{exacto}}(n,B)=\Theta\!\left(\binom{B+n}{n}(n+m)\right),
+\]
+un polinomio de grado $n$ en $B$ para $n$ fijo, exponencial cuando $n$ crece con $B$. En el control
+de la guía son $\binom{4}{2}=6$ repartos; en el caso de la profesora, $\binom{35}{5}=324\,632$ (0.88 s).
+
+\paragraph{Resultados.} En el control de la guía (\texttt{control\_vecinos.json}):
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.5\linewidth}cc}
+\cabecera \cab{Reparto (competencia, $\gamma=1$, $B=2$)} & \cab{A, B} & \cab{$U_{\mathrm{co}}$} \\
+Voraz de la Parte 1 & 2, 0 & \textbf{7} \\
+Reparto base (ignora el grafo) & 1, 1 & 0 \\
+Conjunto independiente $\{B\}$ & 0, 2 & 9 \\
+\midrule
+Heurística propuesta (el mejor de los tres) & 0, 2 & \textbf{9} \\
+Óptimo exacto (6 repartos) & 0, 2 & \textbf{9} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Son los números de la guía. En el caso de la profesora ($\gamma=0.1$), el voraz deja fuera a N13, el
+nodo de grado 3: reparte N04 $=8$, N15 $=7$, N14 $=7$, N13 $=0$, N06 $=8$ con $U_{\mathrm{co}}=89.4772$.
+El reparto base (7, 5, 6, 5, 7) vale 92.0395 en este modelo y es el que entrega la heurística; el exacto
+confirma que es el óptimo. Variando $\gamma$ con los mismos nodos y aristas
+(\texttt{analisis\_variantes.py}):
+
+\begin{center}
+\begin{tabular}{cccccc}
+\cabecera \cab{$\gamma$} & \cab{Voraz} & \cab{Reparto base} & \cab{Heurística} & \cab{Óptimo} & \cab{Reparto óptimo} \\
+0 & 99.5821 & 99.5821 & 99.5821 & 99.5821 & 7, 5, 6, 5, 7 \\
+0.05 & 96.0219 & 96.0219 & 96.0219 & 96.0219 & 7, 5, 6, 5, 7 \\
+0.1 & 89.4772 & 92.0395 & 92.0395 & 92.0395 & 7, 5, 6, 5, 7 \\
+0.25 & 78.3101 & 74.4972 & 78.3101 & 86.0127 & 8, 7, 7, 0, 8 \\
+0.5 & 78.3101 & 54.4723 & 78.3101 & 78.6024 & 8, 7, 7, 0, 8 \\
+1 & 78.3101 & 12.1946 & 78.3101 & 78.3101 & 11, 9, 0, 0, 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(Repartos en el orden N04, N15, N14, N13, N06.) Con $\gamma=0.25$ la heurística no llega al óptimo
+(razón 0.91): el óptimo deja fuera solo a N13, y ninguno de los tres candidatos lo hace. En 1\,000
+instancias aleatorias por $\gamma$ ($n\le5$, $B\le8$, grafo con probabilidad 0.5), contra el exacto:
+
+\begin{center}
+\begin{tabular}{cccc}
+\cabecera \cab{$\gamma$} & \cab{Voraz: subóptimo (peor razón)} & \cab{Reparto base} & \cab{Heurística} \\
+0.1 & 4.6\,\% (0.868) & 28.2\,\% (0.759) & 1.8\,\% (0.924) \\
+0.25 & 13.5\,\% (0.573) & 44.8\,\% (0.450) & 7.1\,\% (0.689) \\
+0.5 & 11.2\,\% (0.257) & 52.0\,\% (0.000) & 4.1\,\% (0.641) \\
+1 y 2 & 10.4\,\% (0.257) & 52.5\,\% (0.000) & 2.3\,\% (0.641) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La heurística nunca pierde frente al voraz y en estas instancias deja entre la cuarta parte y la mitad
+de los casos subóptimos del voraz. Es evidencia experimental, no una cota: la garantía demostrada es la de la
+Proposición~\ref{prop:heuristica}. La salida de la variante cumple 19 chequeos en el caso de la
+profesora y 20 en cada control, más los números esperados de los controles (9 en el de la guía y 3 en
+el aditivo), que coinciden.
+
+\subsection{Medición}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/aditivo_vs_B.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/aditivo_vs_n.png}
+  \caption{Caso aditivo: lineal en $B$ y casi lineal en $n$ (con $B=10n$).}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/competencia_vs_B.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/competencia_vs_n.png}
+  \caption{Competencia, voraz con montículo: contra $B$ y contra $n$ (con $B=2n$).}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/competencia_vs_d.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/heuristica_vs_n.png}
+  \caption{Competencia: el voraz contra el grado medio y la heurística contra $n$ (con $B=2n$).}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/competencia_exacto_vs_B.png}
+  \caption{Competencia: el exacto contra $B$ ($n=4$, ciclo).}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.34\linewidth}>{\raggedright}p{0.25\linewidth}ccc}
+\cabecera \cab{Experimento} & \cab{$T(n)$ contrastada} & \cab{$R^2$} & \cab{Pendiente} & \cab{$t_{\max}/t_{\min}$} \\
+Aditivo, $B$ de $2\cdot10^4$ a $6.4\cdot10^5$ & $n+m+B\ln n$ & 0.9998 & 0.99 & $\times26.6$ \\
+Aditivo, $n$ de 1\,000 a 32\,000 ($B=10n$) & $n+m+B\ln n$ & 0.9952 & 1.24 & $\times59.3$ \\
+Voraz, $B$ de 1\,000 a 32\,000 & $B\ln(n+Bd^2)$ & 0.9968 & 1.22 & $\times42.3$ \\
+Voraz, $n$ de 500 a 16\,000 ($B=2n$) & $B\ln(n+Bd^2)$ & 0.9920 & 1.29 & $\times60.9$ \\
+Voraz, grado medio $d$ de 2 a 12 & $nd+B(1+d+d^2)(1+d)$ & 0.9915 & 2.38 & $\times51.7$ \\
+Heurística, $n$ de 500 a 16\,000 ($B=2n$) & $B\ln(n+Bd^2)$ & 0.9943 & 1.23 & $\times80.0$ \\
+Exacto, $B$ de 10 a 60 ($n=4$) & $\binom{B+4}{4}$ & 0.9997 & 3.67 & $\times603$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El caso aditivo se comporta como el reparto de la Parte~1: lineal en $B$, y algo más que lineal en
+$n$ por el $\log n$ del montículo (y por la memoria, como en la Sección~\ref{sec:experimentos}). El
+voraz de la competencia crece con $B$ y con $n$ algo más rápido de lo que predice el logaritmo (la
+pendiente local de la fórmula entre los dos últimos puntos es cercana a 1.1). El diagnóstico
+\texttt{diagnostico\_vecinos.py}, con $B=4000$ fijo y $n$ de 1\,000 a 32\,000, separa dos causas: los
+recálculos por unidad pasan de 18.7 a 26.8 (en un grafo más grande hay nodos de más grado, y cada
+unidad toca más vecinos) y el costo de cada recálculo pasa de 2.6 a 4.6~$\mu$s (memoria). Contra el
+grado la pendiente es 2.38, por debajo del 3 del peor caso, porque el término $d^3$ es una cota: un
+nodo de grado medio $d$ no siempre tiene $d^2$ vecinos a distancia 2. El exacto crece como
+$\binom{B+4}{4}\sim B^4/24$: la pendiente local de la fórmula entre $B=50$ y $60$ es 3.83 y la medida,
+3.67.
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.36\linewidth}>{\raggedright}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}}
+\cabecera \cab{Algoritmo (variante 3)} & \cab{Función de eficiencia} & \cab{Garantía} \\
+Aditivo: voraz de la Parte 1 con bonos & $O(n+m+B\log n)$ & óptimo \\
+Competencia: voraz con montículo & $O\big(n+m+B(d^3+d^2\log(n+Bd^2))\big)$ & ninguna (7 contra 9) \\
+Competencia: heurística (mejor de tres) & $T_{\mathrm{voraz}}+O(n\log n+m+B\log n)$ & $\ge\OPT/\min(n,B)$ \\
+Competencia: voraz ingenuo (control) & $\Theta(B(n+2m))$ & mismas decisiones \\
+Competencia: exacto por enumeración & $\Theta\big(\binom{B+n}{n}(n+m)\big)$ & óptimo \\
+\bottomrule
+\end{tabular}
+\end{center}

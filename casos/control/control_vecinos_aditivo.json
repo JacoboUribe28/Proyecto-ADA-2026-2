@@ -1,0 +1,104 @@
+{
+  "nombre": "control_vecinos_aditivo",
+  "descripcion": "Control del caso aditivo de la variante 3: estrella con centro C y hojas H1, H2, H3, γ = 1, B = 5. Cada unidad en C sube en 1 la curva de sus tres vecinos (bono 3 por unidad) y cada unidad en una hoja sube la de C (bono 1). El voraz de la Parte 1 con esas ganancias da C = 1, H1 = 2, H2 = 1, H3 = 1 con utilidad 26, que es el único óptimo entre los 126 repartos con suma <= 5. El reparto base, que ignora el grafo (C = 0, H1 = 3, H2 = 1, H3 = 1), vale 25 en este modelo.",
+  "variantes": [
+    "vecinos"
+  ],
+  "k": 4,
+  "B": 5,
+  "efecto_vecinos_gamma": 1,
+  "aristas": [
+    [
+      "C",
+      "H1"
+    ],
+    [
+      "C",
+      "H2"
+    ],
+    [
+      "C",
+      "H3"
+    ]
+  ],
+  "nodos": [
+    {
+      "id": "C",
+      "cobertura": [
+        0
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "H1",
+      "cobertura": [
+        1
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          5,
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "H2",
+      "cobertura": [
+        2
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "H3",
+      "cobertura": [
+        3
+      ],
+      "utilidad": {
+        "tipo": "tabla",
+        "ganancias": [
+          4,
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "control_esperado": {
+    "vecinos": {
+      "aditivo": {
+        "voraz": {
+          "reparto": {
+            "C": 1,
+            "H1": 2,
+            "H2": 1,
+            "H3": 1
+          },
+          "utilidad": 26
+        },
+        "optimo": {
+          "utilidad": 26
+        }
+      }
+    }
+  }
+}

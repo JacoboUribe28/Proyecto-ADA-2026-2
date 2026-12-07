@@ -1,0 +1,142 @@
+{
+  "version": "3.0.0",
+  "caso": "control_vecinos_aditivo",
+  "seleccion": [
+    {
+      "paso": 1,
+      "elegido": "H1",
+      "ganancia": 1,
+      "categorias_nuevas": [
+        "1"
+      ],
+      "f_acumulada": 1,
+      "ganancias_candidatos": {
+        "C": 1,
+        "H1": 1,
+        "H2": 1,
+        "H3": 1
+      }
+    },
+    {
+      "paso": 2,
+      "elegido": "H2",
+      "ganancia": 1,
+      "categorias_nuevas": [
+        "2"
+      ],
+      "f_acumulada": 2,
+      "ganancias_candidatos": {
+        "C": 1,
+        "H2": 1,
+        "H3": 1
+      }
+    },
+    {
+      "paso": 3,
+      "elegido": "H3",
+      "ganancia": 1,
+      "categorias_nuevas": [
+        "3"
+      ],
+      "f_acumulada": 3,
+      "ganancias_candidatos": {
+        "C": 1,
+        "H3": 1
+      }
+    },
+    {
+      "paso": 4,
+      "elegido": "C",
+      "ganancia": 1,
+      "categorias_nuevas": [
+        "0"
+      ],
+      "f_acumulada": 4,
+      "ganancias_candidatos": {
+        "C": 1
+      }
+    }
+  ],
+  "reparto": [
+    {
+      "unidad": 1,
+      "nodo": "H1",
+      "ganancia": 5.0,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 2,
+      "nodo": "H1",
+      "ganancia": 4.0,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 3,
+      "nodo": "H2",
+      "ganancia": 4.0,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 4,
+      "nodo": "H3",
+      "ganancia": 4.0,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 5,
+      "nodo": "H1",
+      "ganancia": 3.0,
+      "unidades_del_nodo": 3
+    }
+  ],
+  "verificacion": {
+    "|A| = k": {
+      "cumple": true,
+      "detalle": "|A| = 4, k = 4"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) de la traza = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "4 vs 4"
+    },
+    "ganancias de la selección no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "garantía f(voraz) >= (1 - 1/e) f(óptimo)": {
+      "cumple": true,
+      "detalle": "4 >= 2.5285"
+    },
+    "x_i entero >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "x_i = 0 si el nodo no participa": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "suma de x_i <= B": {
+      "cumple": true,
+      "detalle": "suma = 5, B = 5"
+    },
+    "utilidad recalculada coincide": {
+      "cumple": true,
+      "detalle": "20.000000 vs 20.000000"
+    },
+    "ganancias del reparto no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la concavidad"
+    },
+    "ninguna transferencia de una unidad mejora el reparto": {
+      "cumple": true,
+      "detalle": "mejor cambio = 0.00e+00"
+    },
+    "no sobra presupuesto que algún nodo aproveche": {
+      "cumple": true,
+      "detalle": "sobran 0 unidades"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 % formato.sty — estilo propio del informe del Proyecto ADA 2026-2 (Jacobo Uribe Montoya, 36921)
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{formato}[2026/11/06 Estilo del informe Proyecto ADA 2026-2]
+\ProvidesPackage{formato}[2026/12/03 Estilo del informe Proyecto ADA 2026-2]
 
 % ---------------------------------------------------------------- idioma y fuentes
 \RequirePackage[T1]{fontenc}
@@ -13,7 +13,7 @@
 \RequirePackage{microtype}
 
 % ---------------------------------------------------------------- página
-\RequirePackage[letterpaper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.7cm,headheight=16pt]{geometry}
+\RequirePackage[letterpaper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.7cm,headheight=22pt]{geometry}
 \RequirePackage{setspace}
 \setstretch{1.12}
 \setlength{\parskip}{0.55em}
@@ -40,9 +40,14 @@
 \newcommand{\SEL}{\textsc{Sel}}
 \newcommand{\MC}{\textsc{MaxCover}}
 \newcommand{\SC}{\textsc{SetCover}}
+\newcommand{\SELC}{\textsc{Sel-C}}
+\newcommand{\RON}{\textsc{Rondas}}
+\newcommand{\REPV}{\textsc{Rep-V}}
+\newcommand{\OPT}{\mathrm{OPT}}
 
 % ---------------------------------------------------------------- títulos de sección
 \RequirePackage{titlesec}
+\RequirePackage{needspace}   % evita títulos de sección huérfanos al pie de página
 \titleformat{\section}{\sffamily\Large\bfseries\color{verdeazul}}
   {\colorbox{verdeazul}{\textcolor{white}{\,\thesection\,}}}{0.6em}{}[\vspace{-0.4em}\textcolor{verdeazul}{\rule{\linewidth}{0.6pt}}]
 \titleformat{\subsection}{\sffamily\large\bfseries\color{verdeazul}}{\thesubsection}{0.6em}{}
@@ -123,7 +128,8 @@
   literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
            {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
            {Δ}{{$\Delta$}}1 {≥}{{$\geq$}}1 {≤}{{$\leq$}}1 {τ}{{$\tau$}}1 {θ}{{$\theta$}}1
-           {—}{{---}}1 {–}{{--}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1 {→}{{$\to$}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1}
+           {—}{{---}}1 {–}{{--}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1 {→}{{$\to$}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+           {²}{{$^2$}}1 {¿}{{\textquestiondown}}1}
 \lstset{style=codigo}
 
 % ---------------------------------------------------------------- enlaces
@@ -142,14 +148,14 @@
       \node[anchor=north west,text=white,font=\sffamily\fontsize{30}{34}\selectfont\bfseries] at ([xshift=2.7cm,yshift=-2.7cm]current page.north west)
         {Proyecto ADA 2026-2};
       \node[anchor=north west,text=white!85!verdeazul,font=\sffamily\Large] at ([xshift=2.7cm,yshift=-4.4cm]current page.north west)
-        {Red · Primera entrega};
+        {Red · Entrega final};
     \end{tikzpicture}\par
     \vspace*{6.2cm}
     {\sffamily\fontsize{22}{27}\selectfont\bfseries\color{tinta}
       Selección de participantes y\\[0.2em] reparto del presupuesto de ruido\par}
     \vspace{0.8em}
-    {\sffamily\large\color{gris} Formalización, NP-dureza por reducción, algoritmos con sus funciones de
-      eficiencia y solución base ejecutable\par}
+    {\sffamily\large\color{gris} Formalización, NP-dureza por reducción, algoritmos exactos y aproximados con
+      sus funciones de eficiencia, las tres variantes obligatorias y validación experimental\par}
     \vfill
     \begin{tcolorbox}[enhanced,colback=verdeclaro,colframe=verdeclaro,borderline west={4pt}{0pt}{verdeazul},
         arc=0pt,boxrule=0pt,left=12pt,top=10pt,bottom=10pt]
@@ -159,7 +165,7 @@
         \textcolor{gris}{Código}  & \textbf{36921} \\
         \textcolor{gris}{Docente} & Luz Enith Guerrero Mendieta \\
         \textcolor{gris}{Versión del código} & \input{../VERSION}\unskip\ (archivo \texttt{VERSION}) \\
-        \textcolor{gris}{Fecha}   & Noviembre de 2026
+        \textcolor{gris}{Fecha}   & Diciembre de 2026
       \end{tabular}
     \end{tcolorbox}
   \end{titlepage}}

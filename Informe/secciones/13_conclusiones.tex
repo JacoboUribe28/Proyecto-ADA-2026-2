@@ -1,0 +1,42 @@
+\Needspace{14\baselineskip}
+\section{Conclusiones y limitaciones}\label{sec:conclusiones}
+
+La Sección~\ref{sec:complejidad} reúne la función de eficiencia y la garantía de cada algoritmo.
+
+\paragraph{Lo que se demostró.} La selección es NP-difícil (reducción desde Cobertura Máxima) y
+también lo son las tres variantes, que la contienen. El reparto voraz es óptimo por intercambio, con y
+sin topes. La garantía $1-1/e$ del voraz de selección se aplica con sus hipótesis verificadas; con
+costos no se traslada, y se entrega el voraz modificado con su garantía demostrada,
+$\tfrac12(1-1/e)$. En las rondas con fallas se dedujo $O(T(Nk\tau+N+B\log N))$ (y una cota más fina en
+la que el presupuesto no se multiplica por $T$), se demostró que sin fallas el gasto uniforme es el
+mejor plan y se mostró con un contraejemplo que, con fallas, ninguna de las dos políticas domina. En el
+grafo, el caso aditivo se reduce a la Parte~1 y el voraz sigue siendo óptimo; la competencia es
+NP-difícil (reducción desde Conjunto Independiente), el voraz falla en el control de la guía (7 contra
+9) y la heurística propuesta llega a 9, con una garantía demostrada. Cada función de eficiencia se
+dedujo por conteo o por recurrencia, y los 19 experimentos y el conteo exacto de operaciones confirman
+su crecimiento. Los cuatro casos de control reproducen sus números.
+
+\paragraph{Limitaciones (supuestos y límites, no resultados).}
+\begin{enumerate}[label=\arabic*.]
+  \item La utilidad conjunta implementada es la cobertura sin pesos, y la forma
+  $u_i(x)=w_i\ln(1+x)$ es un supuesto de modelado (se cambia con \texttt{--utilidad}). La
+  Sección~\ref{sec:coeficientes} la compara con una utilidad conjunta que usa solo los coeficientes:
+  con ella se eligen los cinco mayores coeficientes (utilidad 112.69, 15 de 20 categorías), pero el
+  problema deja de ser NP-difícil.
+  \item Las categorías, los costos, las rondas, las fallas y las relaciones del caso de la profesora
+  son sintéticos, porque el archivo no los trae; cada salida declara su origen y, si el archivo los
+  trae, se usan. La guía resume el modelo de cada variante en una línea; donde no da la fórmula
+  exacta (cómo fallan los nodos, cómo se mueve la curva en la competencia) se usó la más simple que
+  reproduce sus números, y está declarada en la sección de cada variante.
+  \item Selección y reparto se resuelven en secuencia: no se garantiza el óptimo conjunto (en el caso
+  de la profesora el mejor grupo con cobertura completa llega a 107.04 y se entrega 99.58), y en las
+  rondas cada ronda decide sin mirar las siguientes: cuando los presupuestos de los nodos se agotan,
+  las rondas quedan acopladas y no hay garantía para el plan completo.
+  \item El presupuesto es entero y las cotas del reparto son pseudo-polinomiales en $B$.
+  \item Los óptimos exactos solo se calculan en casos pequeños; en los grandes se entrega el
+  aproximado con su garantía, sin compararlo con el óptimo.
+  \item En la competencia, la heurística no siempre llega al óptimo (en el caso de la profesora con
+  $\gamma=0.25$, razón 0.91) y su garantía demostrada es débil; con $\gamma\ge1$ no puede haber una
+  mucho mejor en tiempo polinomial salvo que P$=$NP. El exacto solo es viable con $n$ y $B$ pequeños.
+  \item Las utilidades son de punto flotante y las comparaciones usan una tolerancia de $10^{-9}$.
+\end{enumerate}

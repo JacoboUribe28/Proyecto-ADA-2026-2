@@ -29,7 +29,7 @@ from red.utilidad import Log, Raiz, Saturada, Tabla, para_coeficiente  # noqa: E
 from red.verificacion import verificar  # noqa: E402
 
 CASO_PROFESORA = os.path.join(RAIZ, "casos", "entrada_G2_red_15_nodos.json")  # tal como se recibió
-# Resultado publicado en el informe (sección 7.1) y en el README.
+# Resultado publicado en el informe (sección 10.1) y en el README.
 SELECCION = ["N04", "N15", "N14", "N13", "N06"]
 REPARTO = {"N04": 7, "N15": 5, "N14": 6, "N13": 5, "N06": 7}
 UTILIDAD = 99.5821

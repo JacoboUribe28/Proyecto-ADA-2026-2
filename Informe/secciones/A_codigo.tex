@@ -2,10 +2,26 @@
 
 El código completo está en \texttt{src/}. Para reproducir los resultados:
 \texttt{python src/ejecutar\_casos.py}; para los experimentos y figuras de este informe:
-\texttt{python Informe/code/experimentos.py} (requiere \texttt{matplotlib} y \texttt{numpy}).
+\texttt{python Informe/code/experimentos.py} (requiere \texttt{matplotlib} y \texttt{numpy}); para
+los números de las variantes que no salen de un caso: \texttt{python Informe/code/analisis\_variantes.py};
+para el conteo exacto de operaciones del reparto: \texttt{python Informe/code/conteo\_operaciones.py}.
+Se incluyen los módulos con los algoritmos; la lectura, la verificación y los reportes están en el
+repositorio.
 
 \subsection{Parte 1: \texttt{src/red/reparto.py}}
 \lstinputlisting{../src/red/reparto.py}
 
 \subsection{Parte 2: \texttt{src/red/seleccion.py}}
 \lstinputlisting{../src/red/seleccion.py}
+
+\subsection{Variante 1: \texttt{src/red/costos.py}}
+\lstinputlisting{../src/red/costos.py}
+
+\subsection{Variante 2: \texttt{src/red/rondas.py}}
+\lstinputlisting{../src/red/rondas.py}
+
+\subsection{Variante 3: \texttt{src/red/vecinos.py}}
+\lstinputlisting{../src/red/vecinos.py}
+
+\subsection{Comparación con la utilidad de los coeficientes: \texttt{src/red/conjunta.py}}
+\lstinputlisting{../src/red/conjunta.py}

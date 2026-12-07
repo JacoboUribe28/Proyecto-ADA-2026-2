@@ -1,0 +1,91 @@
+\Needspace{14\baselineskip}
+\section{Análisis de complejidad}\label{sec:complejidad}
+
+Esta sección reúne, en el orden del enunciado, los cinco elementos del análisis de complejidad: la
+definición de $n$, la deducción de $T(n)$ de los algoritmos exactos, la prueba de NP-dureza, los
+algoritmos aproximados con su cota y la validación experimental. Cada fila remite a la sección donde
+está la deducción completa.
+
+\subsection{Tamaño de la entrada}
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}}
+\cabecera \cab{Problema} & \cab{Tamaño $n$} & \cab{Qué crece} \\
+\REP{} (Parte 1) & $(N,B)$ & $N$ candidatos en cada decisión y $B$ decisiones; $B$ cuenta por su valor (Sección~\ref{sec:formalizacion}) \\
+\SEL{} (Parte 2) & $(N,k)$, con $\tau$ y $\tau_f$ & $N$ candidatos y $k$ elecciones; $\tau=O(|U|/w)$ por ganancia y $\tau_f=O(k|U|/w)$ por $f$ desde cero \\
+\SELC{} (costos) & $N'$ & Los nodos que caben solos, $c_j\le L$ (Sección~\ref{sec:costos}) \\
+\RON{} (rondas) & $(N,k,B,T)$ & Lo de la solución base, repetido en $T$ rondas, con $B$ el presupuesto total de las $T$ rondas (Sección~\ref{sec:rondas}) \\
+\REPV{} (grafo) & $(n,B,m,d)$ & Nodos, presupuesto, aristas y grado máximo (Sección~\ref{sec:vecinos}) \\
+Selección con $F$ & $(N,k,B)$ & Como \SEL, más el presupuesto que define $F$ (Sección~\ref{sec:coeficientes}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Algoritmos exactos: funciones de eficiencia deducidas}
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.21\linewidth}>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}}
+\cabecera \cab{Algoritmo} & \cab{Cómo se dedujo} & \cab{Función de eficiencia} & \cab{Sección} \\
+Reparto voraz (P1) & Conteo línea por línea & $(c_1+c_2)N+(c_3+c_4)B+c_5B\floor{\log_2N}\in\Theta(N+B\log N)$; mejor caso $\Theta(N+B)$ & \ref{sec:reparto} \\
+Reparto por DP (P1) & Conteo de la recurrencia & $cN(B+1)(B+2)/2\in\Theta(NB^2)$ & \ref{sec:dp} \\
+Selección exacta sin cupo & Recurrencia $2T(n-1)+c$, sustitución & $(\tau_f+c)2^N-c\in\Theta(2^N\tau_f)$ & \ref{sec:seleccion} \\
+Selección exacta con cupo & Recurrencia de Pascal & $\binom{N}{k}$ evaluaciones; $O\big(\binom{N}{k}(N+\tau_f)\big)$ & \ref{sec:seleccion} \\
+Exacto con costos & Recurrencia $2T(n-1)+c$ (todo cabe) & $(\tau+c)2^N-c\in\Theta(2^N)$ en el peor caso & \ref{sec:costos} \\
+Rondas (las dos políticas) & Conteo por ronda y suma sobre $T$ & $T(c_1N+c_2Nk\tau+c_3k+c_4B\log k)$, en $O(T(Nk\tau+N+B\log N))$; más fino, $O(T(Nk\tau+N)+B\log k)$ & \ref{sec:rondas} \\
+Grafo, caso aditivo & Reducción a la Parte 1 y conteo & $\Theta(n+m)+O(n+B\log n)$, y es exacto & \ref{sec:vecinos} \\
+Exacto de la competencia & Conteo (estrellas y barras, palo de hockey) & $\Theta\big(\binom{B+n}{n}(n+m)\big)$ & \ref{sec:vecinos} \\
+Exacto con $F$ (DP) & Conteo de la recurrencia & $\big(kN-\frac{k(k-1)}{2}\big)\frac{(B+1)(B+2)}{2}\in\Theta(NkB^2)$ & \ref{sec:coeficientes} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{NP-dureza}
+
+\SEL{} es NP-difícil por la reducción $\MC\le_p\SEL$ de la Sección~\ref{sec:reduccion}: un nodo por
+conjunto, $f(A)$ igual al tamaño de la unión, y el mismo cupo $k$ y umbral $t$. La transformación
+$\varphi$ es lineal y conserva la respuesta en las dos direcciones, y \MC{} es NP-difícil por la cadena
+Cobertura de Vértices (Karp, 1972) $\le_p$ \SC{} $\le_p$ \MC. La versión de decisión de \SEL{} es
+NP-completa, porque un grupo se verifica en $O(k|U|)$. Las tres variantes contienen a \SEL{} como caso
+particular (Sección~\ref{sec:np-variantes}). En cambio, el reparto de la Parte~1 es polinomial en el
+valor de $B$, y también lo es el del caso aditivo del grafo (Teorema~\ref{teo:aditivo}); con la
+utilidad $F$ de la Sección~\ref{sec:coeficientes} la selección también lo es. El reparto con
+competencia, en cambio, es NP-difícil por sí solo con $\gamma\ge1$, por una segunda reducción, desde
+Conjunto Independiente (Teorema~\ref{teo:competencia-np}), y ni siquiera admite aproximaciones dentro
+de $n^{1-\varepsilon}$ salvo que P$=$NP.
+
+\subsection{Algoritmos aproximados: función de eficiencia y cota}
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.16\linewidth}>{\raggedright}p{0.23\linewidth}>{\raggedright}p{0.1\linewidth}>{\raggedright}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\cabecera \cab{Algoritmo} & \cab{Función de eficiencia} & \cab{Garantía} & \cab{Demostrada o citada} & \cab{Comprobación en datos} \\
+Voraz de selección & $kN-\frac{k(k-1)}{2}\in\Theta(Nk)$ evaluaciones & $1-1/e$ & Citada (Nemhauser, Wolsey y Fisher, 1978), con la idea de la prueba & Caso G2: razón 1; 300 instancias en las pruebas \\
+Costos: voraz modificado (entregado) & $\frac{N'(N'+1)}{2}+N'\in\Theta(N'^2)$ & $\tfrac12(1-1/e)$ & Demostrada (Teorema~\ref{teo:modificado}; Khuller, Moss y Naor) & Peor razón 0.75 en 1929 instancias; control: 1 \\
+Costos: enumeración parcial (referencia) & $E(N')\in\Theta(N'^5)$ & $1-1/e$ & Citada (Khuller, Moss y Naor; Sviridenko), con la idea & Óptima en las 1929 instancias \\
+Rondas (cada ronda) & $O\big(T(Nk\tau+N+B\log N)\big)$ & $1-1/e$ por ronda; reparto exacto & Demostrada (Proposición~\ref{prop:ronda}) & Peor ronda del caso G2: $17/18=0.944$ \\
+Rondas: uniforme frente a concentrado & la misma & Sin fallas gana el uniforme; ninguna domina & Demostrada (Proposición~\ref{prop:uniforme}) y contraejemplo & Control y Monte Carlo \\
+Grafo, competencia: voraz & $O\big(n+m+{}$\allowbreak$B(d^3+d^2\log(n+Bd^2))\big)$ & ninguna & Contraejemplo de la guía (7 contra 9) & Subóptimo en 4.6 a 13.5\,\% \\
+Grafo, competencia: heurística & $T_{\mathrm{voraz}}+{}$\allowbreak$O(n\log n+m+B\log n)$ & $\ge\OPT/{}$\allowbreak$\min(n,B)$ & Demostrada (Prop.~\ref{prop:heuristica}) & Control: 9 (óptimo); subóptima en 1.8 a 7.1\,\% \\
+Voraz sobre $F$ & $O(Nk\log B+kB\log B)$ & $1-1/e$ & Demostrada (Proposición~\ref{prop:F-submodular}) & Caso G2: óptimo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Validación experimental}
+
+La Sección~\ref{sec:experimentos} mide 19 experimentos de 6 o 7 tamaños (las piezas de la segunda
+entrega, en las subsecciones «Medición» de las Secciones~\ref{sec:costos} a \ref{sec:vecinos}), grafica
+el tiempo contra $n$ y ajusta $c\cdot T(n)$: $R^2\ge0.97$ en todos y $\ge0.99$ en 18, con el crecimiento
+medido cerca del teórico. Las desviaciones tienen una causa medida. En la más grande, el reparto contra $N$, el
+conteo exacto de comparaciones sigue $B\log_2N$ ($\times45.4$ frente a $\times46.6$): el algoritmo
+cumple su deducción, y el tiempo de más es el costo de cada comparación, que el modelo RAM supone
+constante.
+
+\begin{clave}
+El reparto es exacto en $\Theta(N+B\log N)$; la selección es NP-difícil, su exacto evalúa
+$\binom{N}{k}$ grupos y el voraz garantiza $1-1/e$ con $\Theta(Nk)$ evaluaciones. Con costos se entrega
+el voraz modificado, con $\tfrac12(1-1/e)$. Las rondas cuestan $O(T(Nk\tau+N+B\log N))$ y conservan
+$1-1/e$ por ronda; sin fallas el gasto uniforme es el mejor plan, y con fallas ninguna política domina.
+En el grafo, el caso aditivo sigue siendo exacto con el voraz de la Parte~1, y la competencia es
+NP-difícil: el voraz falla (7 contra 9) y la heurística llega a 9. Las mediciones y el conteo de
+operaciones confirman las funciones deducidas.
+\end{clave}

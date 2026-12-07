@@ -1,7 +1,7 @@
 [project]
 name = "proyecto-ada-2026-2"
-version = "1.1.0"                      # igual al archivo VERSION
-description = "Proyecto ADA 2026-2 (Red): selección de participantes y reparto del presupuesto de ruido"
+version = "3.0.0"                      # igual al archivo VERSION
+description = "Proyecto ADA 2026-2 (Red): selección de participantes y reparto del presupuesto de ruido, con sus tres variantes"
 authors = [{ name = "Jacobo Uribe Montoya (código 36921)" }]
 requires-python = ">=3.10"
 dependencies = []                      # la solución solo usa la biblioteca estándar

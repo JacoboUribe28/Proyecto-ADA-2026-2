@@ -1,0 +1,143 @@
+\Needspace{14\baselineskip}
+\section{Implementación}\label{sec:implementacion}
+
+\subsection{Organización del repositorio}
+
+\begin{longtable}{>{\ttfamily\raggedright}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}}
+\cabecera \cab{Carpeta o archivo} & \cab{Contenido} \\
+\endhead
+VERSION & Versión única del proyecto (3.0.0, segunda entrega); se estampa en cada salida \\
+src/ejecutar\_casos.py & Programa principal: solución base y variantes sobre los casos de \texttt{casos/} \\
+src/red/seleccion.py, reparto.py & Parte 2 y Parte 1: voraces, exactos de referencia y la reducción \\
+src/red/costos.py & Variante 1: voraz modificado (el que se entrega); enumeración parcial y exacto con costos (referencias) \\
+src/red/rondas.py & Variante 2: fallas con probabilidad $q$, planes uniforme y concentrado, arrastre y comparación de Monte Carlo \\
+src/red/vecinos.py & Variante 3: caso aditivo (voraz de la Parte 1 con bonos) y competencia (voraz con montículo, heurística, voraz ingenuo y exacto) \\
+src/red/conjunta.py & Comparación con la utilidad conjunta de los coeficientes: voraz, DP exacta y fuerza bruta \\
+src/red/variantes.py & Resuelve y verifica cada variante sobre un caso y compara los números de los casos de control \\
+src/red/io\_casos.py, io\_variantes.py & Lectura y validación; datos sintéticos declarados cuando faltan \\
+src/red/verificacion.py & Chequeos de restricciones y garantías \\
+src/red/reporte*.py & Trazas en Markdown, JSON y CSV, y el resumen \\
+src/segunda\_entrega.py, src/red/segunda\_entrega.py & Lectura y solución de los datos de prueba de la segunda entrega (formato de la profesora), con traza y chequeos \\
+casos/ & Caso de la profesora, sin modificar; \texttt{control/}, los casos de control de la segunda entrega; \texttt{segunda\_entrega/}, los datos de prueba de la profesora, sin modificar; \texttt{ejemplos/}, casos de práctica \\
+resultados/ & Una carpeta por caso (base), con una subcarpeta por variante y otra para el modelo con coeficientes, y el resumen; en \texttt{control/}, la evidencia de los casos de control \\
+tests/ & 85 pruebas automáticas (solo biblioteca estándar) \\
+docs/ & Manual técnico y manual de usuario \\
+Informe/ & Este informe (\LaTeX{} y PDF), figuras y código de los experimentos \\
+\bottomrule
+\end{longtable}
+
+\subsection{Flujo de una ejecución}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Lectura y validación} (\texttt{io\_casos.py}, \texttt{io\_variantes.py}). Acepta el
+  formato de la profesora y un formato extendido. Si faltan categorías, costos, rondas o relaciones, se
+  generan en memoria con semillas fijas (36921 a 36924), el archivo no se modifica y cada salida
+  declara el origen de cada dato. Rechaza con un mensaje que nombra el caso y el nodo: $k$ fuera de
+  $[1,N]$, $B<0$, ids repetidos, coeficientes o costos no positivos, probabilidades fuera de $[0,1]$,
+  rondas de un calendario fuera de $[1,T]$, un presupuesto total negativo, aristas hacia ids inexistentes
+  o de un nodo consigo mismo, $\gamma<0$, piezas desconocidas en \texttt{variantes} y campos faltantes.
+  Un caso inválido no detiene a los demás.
+  \item \textbf{Medición} (sin escribir trazas): mediana de 5 repeticiones, por defecto.
+  \item \textbf{Óptimos de referencia}, solo si el caso es pequeño: árbol exacto si
+  $\binom{N}{k}\le500\,000$, programación dinámica si $kB^2\le3\cdot10^6$, exacto con costos si la cota de
+  grupos factibles es $\le2\cdot10^6$, exacto de la competencia si hay $\le400\,000$ repartos y DP con $F$ si
+  $Nk(B+1)(B+2)/2\le3\cdot10^6$.
+  \item \textbf{Resolución con traza}: los algoritmos son deterministas y deciden igual que al medir.
+  \item \textbf{Verificación} de restricciones y garantías (tablas siguientes).
+  \item \textbf{Salidas}: en \texttt{resultados/<caso>/} la solución base (\texttt{salida.json},
+  \texttt{traza.json}, \texttt{traza.md} y CSV) y en \texttt{variante\_costos/},
+  \texttt{variante\_rondas/} y \texttt{variante\_vecinos/} los mismos tipos de archivo para cada
+  variante. En \texttt{modelo\_coeficientes/} queda la comparación con la utilidad conjunta de los
+  coeficientes (Sección~\ref{sec:coeficientes}). Además, \texttt{resultados/resumen.md}, con una fila
+  por caso, por variante y por caso en el modelo de comparación. Un caso de control declara las piezas
+  que le corresponden (solo corren esas, más la solución base) y los números que debe reproducir.
+\end{enumerate}
+
+\subsection{Verificación de restricciones}
+
+\begin{center}
+\begin{tabular}{r>{\raggedright}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\cabecera \cab{\#} & \cab{Chequeo de la solución base} & \cab{Qué garantiza} \\
+1 & $|A|=k$ & Cupo respetado \\
+2 & Nodos de $A$ válidos y distintos & Selección bien formada \\
+3 & $f(A)$ de la traza $=$ $f(A)$ recalculada & Cuenta incremental correcta \\
+4 & Ganancias de la selección no crecientes & Submodularidad observada \\
+5 & $f(A)\ge(1-1/e)\,f^*$ (si se calculó $f^*$) & Garantía de aproximación \\
+6 & $x_i$ entero $\ge0$ & Reparto factible \\
+7 & $x_i=0$ si $i\notin A$ & Solo reciben los elegidos \\
+8 & $\sum_i x_i\le B$ (y $x_i\le c_i$) & Presupuesto respetado \\
+9 & Utilidad recalculada coincide & Suma reportada correcta \\
+10 & Ganancias del reparto no crecientes & Concavidad observada \\
+11 & Ninguna transferencia de una unidad mejora & Optimalidad del reparto \\
+12 & No sobra presupuesto aprovechable & No se desperdician unidades útiles \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El chequeo 11 basta para la optimalidad: con utilidades cóncavas, si mover una unidad de
+un nodo a otro nunca mejora, el reparto es un óptimo global (es la condición del argumento de
+intercambio de la Sección~\ref{sec:reparto}). Cada variante agrega los suyos:
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.78\linewidth}}
+\cabecera \cab{Variante} & \cab{Chequeos propios (además de los del reparto)} \\
+Costos (15) & $c(A)\le L$; $f$ reportada $=$ recalculada; razones del voraz no crecientes (submodularidad); lo entregado es el mejor entre el voraz por razón y el individual; evaluaciones $=N'(N'+1)/2+N'$; $f\ge\tfrac12(1-1/e)f^*$ cuando se conoce $f^*$; reparto $=$ programación dinámica \\
+Rondas (21 por política, más 1) & En cada ronda: $|A_t|=k_t=\min(k,|E_t|)$; $A_t\subseteq E_t$ y ningún caído participa; garantía de la selección; $\sum x\le a_t$ y $x_{i,t}\le R_i(t)$; reparto $=$ programación dinámica con topes. En total: el plan sigue la fórmula de la política y suma $B$; $a_t=b_t+c_{t-1}$ y $c_t=a_t-s_t\ge0$; gastado $+$ sin gastar $=B$; nadie gasta más que $\varepsilon_i$; restante $=$ total $-$ gastado. Y las fallas salen de la semilla (las mismas en las dos políticas) o del calendario \\
+Grafo (19 o 20) & Aditivo: reparto válido; $U$ del voraz $=$ $U$ con la definición del modelo; ganancias no crecientes; voraz $=$ programación dinámica y, si es pequeño, $=$ fuerza bruta; no pierde frente al reparto base; con $\gamma=0$ es el reparto base. Competencia: repartos válidos; $U$ recalculada; voraz con montículo $=$ ingenuo; heurística $\ge$ voraz y $\ge$ el mayor potencial; con $\gamma=0$ es el reparto base; exacto $\ge$ heurística y $\OPT\le\min(n,B)\,p^*$ \\
+Controles & Cada número de \texttt{control\_esperado} (11 en costos, 14 en rondas, 9 y 3 en el grafo) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Pruebas automáticas}
+
+\texttt{python -m unittest discover -s tests} ejecuta 85 pruebas en unos 7 segundos: 33 de la
+solución base, 39 de las variantes y de los casos de control, 6 del modelo con coeficientes y 7 de los
+datos de prueba de la segunda entrega. Comparan
+cada algoritmo con fuerza bruta en cientos de instancias aleatorias (exacto con costos, garantías
+$0.316$ y $0.632$, el caso aditivo, el exacto de la competencia y la cota de la heurística), cuentan las
+evaluaciones contra su fórmula, reproducen los contraejemplos (costos, la competencia de la guía, el
+efecto sumado al presupuesto y las dos políticas de gasto), comprueban que el voraz con montículo decide
+igual que el ingenuo, la reducción desde Conjunto Independiente en grafos pequeños, el
+Lema~\ref{lem:independiente}, que sin fallas el gasto uniforme es el mejor plan, los invariantes del
+arrastre, la frecuencia de las fallas, la lectura de los campos de las variantes, que cada caso de
+control reproduce sus números (y que un número distinto se reporta como falla) y la línea de comandos.
+El código pasa \texttt{ruff} y \texttt{mypy} sin errores.
+
+\subsection{Correspondencia con el enunciado}\label{sec:evidencias}
+
+\begin{longtable}{>{\raggedright}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}}
+\cabecera \cab{Requisito del enunciado} & \cab{Dónde está} \\
+\endhead
+Tamaño de la entrada $n$ de cada problema & Secciones~\ref{sec:formalizacion} y \ref{sec:form-variantes}; párrafos «Tamaño de la entrada» de cada variante \\
+$T(n)$ del exacto por conteo o recurrencia, paso a paso & Selección exacta: recurrencias $2T(n-1)+c$ y de Pascal (Sección~\ref{sec:seleccion}); reparto: conteo del voraz (Sección~\ref{sec:reparto}) y de la programación dinámica (Sección~\ref{sec:dp}); exactos de las variantes (Secciones~\ref{sec:costos} y \ref{sec:vecinos}) \\
+$T(n)$ y garantía de cada aproximado & Voraz de selección y Nemhauser–Wolsey–Fisher (Sección~\ref{sec:seleccion}); voraz modificado y enumeración parcial con su demostración y sus citas (Sección~\ref{sec:costos}); rondas (Sección~\ref{sec:rondas}); vecinos (Sección~\ref{sec:vecinos}) \\
+Prueba de NP-dureza por reducción desde Cobertura Máxima & Sección~\ref{sec:reduccion}; \texttt{desde\_cobertura\_maxima} y su prueba automática; variantes en la Sección~\ref{sec:np-variantes} \\
+Sección de análisis de complejidad: $n$, $T(n)$ del exacto, NP-dureza, aproximado con su cota y validación & Sección~\ref{sec:complejidad}, que resume y remite a cada deducción \\
+Validación experimental contra $T(n)$ & Sección~\ref{sec:experimentos}: 19 experimentos, 6 o 7 tamaños cada uno, gráficas, ajuste, crecimiento medido frente al teórico y conteo exacto de operaciones del reparto (\texttt{Informe/code/conteo\_operaciones.py}) \\
+Variantes obligatorias (costos, rondas con fallas, nodos relacionados) & Secciones~\ref{sec:costos}, \ref{sec:rondas} y \ref{sec:vecinos}; \texttt{resultados/<caso>/variante\_*}; requisitos de la segunda entrega en la tabla siguiente \\
+Código reproducible con instancias sintéticas de tamaño creciente & \texttt{src/}, \texttt{Informe/code/experimentos.py} (semillas fijas), \texttt{src/generar\_casos\_ejemplo.py} \\
+Resultados, tiempos y trazas del caso de la profesora & \texttt{resultados/resumen.md} y \texttt{resultados/<caso>/} (base, variantes y modelo con coeficientes) \\
+Dependencias, README y manuales & \texttt{requirements.txt}, \texttt{pyproject.toml}, \texttt{README.md}, \texttt{docs/} \\
+Misma versión en informe, código, manuales y resultados & Archivo \texttt{VERSION}, estampado en cada salida; prueba automática \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Correspondencia con la guía de la segunda entrega (G2 · Red).}
+
+\begin{longtable}{>{\raggedright}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}}
+\cabecera \cab{Requisito de la guía} & \cab{Dónde está} \\
+\endhead
+Costos: entregar el mejor entre el voraz por utilidad/costo y el mejor nodo individual, con $\tfrac12(1-1/e)$ (Khuller, Moss y Naor, 1999) & Sección~\ref{sec:costos} (Algoritmo~\ref{alg:modificado} y Teorema~\ref{teo:modificado}); \texttt{seleccion\_costos\_voraz}; \texttt{variante\_costos/} \\
+Rondas: fallas con probabilidad $q$; gasto uniforme $\lfloor B/T\rfloor$ contra concentrado $\propto T-t+1$; lo no gastado pasa a la ronda siguiente; deducir $O(T(Nk\tau+N+B\log N))$ & Sección~\ref{sec:rondas}; \texttt{rondas.py}; comparación con las mismas fallas y Monte Carlo \\
+Grafo, caso aditivo: demostrar que el voraz de la Parte 1 sigue siendo óptimo & Teorema~\ref{teo:aditivo}; control \texttt{control\_vecinos\_aditivo.json} \\
+Grafo, competencia: el control de dos nodos ($\gamma=1$, $B=2$): voraz (2, 0) con 7, óptimo (0, 2) con 9, la heurística llega a 9 & Sección~\ref{sec:vecinos}; \texttt{control\_vecinos.json}; sin cambiar desempates \\
+Informe: por pieza, tamaño de la entrada, $T(n)$, garantía o contraejemplo, y medición & Secciones~\ref{sec:costos}, \ref{sec:rondas} y \ref{sec:vecinos}, cada una con esas partes y su subsección «Medición» \\
+Repositorio: el mismo; la solución base sigue corriendo; dependencias & El mismo proyecto; la base corre en todos los casos, incluidos los de control; \texttt{requirements.txt} y \texttt{pyproject.toml} \\
+README con el comando de cada caso de control & \texttt{README.md}, sección «Casos de control» \\
+Manual técnico actualizado en los formatos y módulos nuevos & \texttt{docs/manual\_tecnico.md} \\
+Evidencia: resultado, tiempo y traza de cada control, con semilla fija & \texttt{resultados/control/} (Sección~\ref{sec:controles}) \\
+Tiempo de cada pieza nueva en al menos cinco tamaños, contra $T(n)$ & Subsecciones «Medición» de las Secciones~\ref{sec:costos} a \ref{sec:vecinos}: 6 tamaños por experimento \\
+Informe, repositorio, manual y evidencias de la misma versión & \texttt{VERSION} $=$ 3.0.0, estampada en cada salida; prueba automática \\
+\bottomrule
+\end{longtable}

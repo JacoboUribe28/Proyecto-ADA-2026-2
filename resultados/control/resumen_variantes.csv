@@ -1,0 +1,5 @@
+caso,variante,decision,objetivo,utilidad,t_total_s,restricciones_ok
+control_costos,costos,N2,f = 10 (óptimo 10); costo 10 de L = 10; mejor individual,15.567281,0.000009,True
+control_rondas,rondas,"T = 4, q = 0.3, B = 20",uniforme 80.0000 vs concentrado 77.0000 (gana uniforme); sin gastar 0 / 0,80.000000,0.000038,True
+control_vecinos,vecinos,competencia: A=0 B=2,"gamma = 1; aditivo 13.0000 (óptimo 13.0000); competencia voraz 7.0000, heurística 9.0000, óptimo 9.0000",9.000000,0.000023,True
+control_vecinos_aditivo,vecinos,competencia: H1=3 H2=1 H3=1 C=0,"gamma = 1; aditivo 26.0000 (óptimo 26.0000); competencia voraz 20.0000, heurística 20.0000, óptimo 20.0000",20.000000,0.000049,True

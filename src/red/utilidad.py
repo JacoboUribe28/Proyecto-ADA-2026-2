@@ -18,8 +18,8 @@ from typing import Any, Mapping, Sequence
 class Utilidad:
     """Clase base de las utilidades cóncavas y crecientes sobre los enteros no negativos."""
 
-    def valor(self, x: int) -> float:
-        """Utilidad u(x) al asignar ``x`` unidades al nodo."""
+    def valor(self, x: float) -> float:
+        """Utilidad u(x) al asignar ``x`` unidades al nodo (x real >= 0 en la variante de vecinos)."""
         raise NotImplementedError
 
     def marginal(self, x: int) -> float:
@@ -42,7 +42,7 @@ class Log(Utilidad):
             raise ValueError("Log: el parámetro 'a' debe ser >= 0.")
         self.a = a
 
-    def valor(self, x: int) -> float:
+    def valor(self, x: float) -> float:
         return self.a * math.log1p(x)
 
     def marginal(self, x: int) -> float:
@@ -57,7 +57,7 @@ class Raiz(Utilidad):
             raise ValueError("Raiz: el parámetro 'a' debe ser >= 0.")
         self.a = a
 
-    def valor(self, x: int) -> float:
+    def valor(self, x: float) -> float:
         return self.a * math.sqrt(x)
 
     def marginal(self, x: int) -> float:
@@ -72,7 +72,7 @@ class Saturada(Utilidad):
             raise ValueError("Saturada: se requiere a >= 0 y b > 0.")
         self.a, self.b = a, b
 
-    def valor(self, x: int) -> float:
+    def valor(self, x: float) -> float:
         return self.a * (1.0 - math.exp(-self.b * x))
 
     def marginal(self, x: int) -> float:
@@ -96,8 +96,13 @@ class Tabla(Utilidad):
         for v in g:
             self.acum.append(self.acum[-1] + v)
 
-    def valor(self, x: int) -> float:
-        return self.acum[min(x, len(self.g))]
+    def valor(self, x: float) -> float:
+        """u(x); entre enteros se interpola linealmente (extensión cóncava, la usa la variante de
+        vecinos, donde el presupuesto efectivo puede ser fraccionario)."""
+        if x >= len(self.g):
+            return self.acum[-1]
+        base = int(x)  # x >= 0, así que int() es el piso
+        return self.acum[base] + (x - base) * self.g[base]
 
     def marginal(self, x: int) -> float:
         return self.g[x] if x < len(self.g) else 0.0

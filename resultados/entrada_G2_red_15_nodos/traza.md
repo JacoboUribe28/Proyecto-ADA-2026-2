@@ -1,6 +1,6 @@
 # Traza del caso «entrada_G2_red_15_nodos»
 
-*Proyecto ADA 2026-2 · Jacobo Uribe Montoya (36921) · versión 1.1.0*
+*Proyecto ADA 2026-2 · Jacobo Uribe Montoya (36921) · versión 3.0.0*
 
 | Dato | Valor |
 |---|---|
@@ -11,7 +11,7 @@
 | Categorías cubiertas f(A) | 20 de 20 |
 | Óptimo exacto f* | 20 (razón 1.0000; mínimo garantizado 0.6321) |
 | Utilidad total del reparto | 99.5821 |
-| Tiempo (selección + reparto) | 0.018 ms, mediana de 5 |
+| Tiempo (selección + reparto) | 0.019 ms, mediana de 5 |
 | ¿Cumple todo? | Sí |
 
 ## A. ¿Quiénes participan? Selección voraz

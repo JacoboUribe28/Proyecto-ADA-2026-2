@@ -1,0 +1,243 @@
+{
+  "version_codigo": "3.0.0",
+  "variante": "nodos unidos por un grafo",
+  "nombre": "entrada_G2_red_15_nodos",
+  "N": 15,
+  "k": 5,
+  "B": 30,
+  "gamma": 0.1,
+  "origen_gamma": "supuesto: gamma = 0.1 (el efecto es pequeño: las curvas «se mueven un poco»)",
+  "origen_grafo": "sintético (Erdős–Rényi): cada par de nodos conectado con probabilidad 4/(N - 1) = 0.2857, 4 vecinos en promedio (semilla 36924), pesos 1; el caso no trae relaciones",
+  "aristas_totales": 35,
+  "utilidad_individual": "w_i * ln(1 + x)",
+  "origen_categorias": "sintéticas, generadas al leer el caso para 15 de 15 nodos (semilla 36921, universo 20, entre 3 y 7 por nodo); el archivo de entrada no se modifica",
+  "seleccion": [
+    "N04",
+    "N15",
+    "N14",
+    "N13",
+    "N06"
+  ],
+  "f_voraz": 20,
+  "f_opt": 20,
+  "aristas_entre_elegidos": [
+    [
+      "N04",
+      "N13",
+      1.0
+    ],
+    [
+      "N04",
+      "N14",
+      1.0
+    ],
+    [
+      "N15",
+      "N13",
+      1.0
+    ],
+    [
+      "N13",
+      "N06",
+      1.0
+    ]
+  ],
+  "grado_maximo": 3,
+  "grado_ponderado": {
+    "N04": 2.0,
+    "N15": 1.0,
+    "N14": 1.0,
+    "N13": 3.0,
+    "N06": 1.0
+  },
+  "reparto_base": {
+    "reparto": {
+      "N04": 7,
+      "N15": 5,
+      "N14": 6,
+      "N13": 5,
+      "N06": 7
+    },
+    "utilidad_sin_grafo": 99.58211067052225
+  },
+  "aditivo": {
+    "modelo": "u~_j(x_j) = u_j(x_j) + gamma * suma_{i vecino de j} a_ij x_i; U = suma_i [u_i(x_i) - u_i(0) + gamma s_i x_i]",
+    "voraz": {
+      "reparto": {
+        "N04": 8,
+        "N15": 5,
+        "N14": 6,
+        "N13": 5,
+        "N06": 6
+      },
+      "utilidad": 104.31330864026668
+    },
+    "optimo": {
+      "utilidad": 104.31330864026665,
+      "metodo": "programación dinámica"
+    },
+    "utilidad_fuerza_bruta": null,
+    "reparto_base_en_el_modelo": 104.28211067052226,
+    "tiempo_s": 1.3126999874657486e-05
+  },
+  "competencia": {
+    "modelo": "y_j = max(0, x_j - gamma * suma_{i vecino de j} a_ij x_i); U = suma_j [u_j(y_j) - u_j(0)]",
+    "voraz": {
+      "reparto": {
+        "N04": 8,
+        "N15": 7,
+        "N14": 7,
+        "N13": 0,
+        "N06": 8
+      },
+      "utilidad": 89.47717199484343,
+      "presupuesto_efectivo": {
+        "N04": 7.3,
+        "N15": 7.0,
+        "N14": 6.2,
+        "N13": 0.0,
+        "N06": 8.0
+      },
+      "operaciones": {
+        "recalculos": 126,
+        "inserciones": 126
+      },
+      "tiempo_s": 0.00014610299990636122
+    },
+    "heuristica": {
+      "reparto": {
+        "N04": 7,
+        "N15": 5,
+        "N14": 6,
+        "N13": 5,
+        "N06": 7
+      },
+      "utilidad": 92.03953052263253,
+      "presupuesto_efectivo": {
+        "N04": 5.9,
+        "N15": 4.5,
+        "N14": 5.3,
+        "N13": 3.0999999999999996,
+        "N06": 6.5
+      },
+      "eleccion": "reparto base",
+      "conjunto_independiente": [
+        "N04",
+        "N06",
+        "N15"
+      ],
+      "utilidad_conjunto_independiente": 78.31007570896136,
+      "potenciales": {
+        "N04": 41.20784645382176,
+        "N15": 32.62287844260889,
+        "N14": 34.68327076529997,
+        "N13": 28.502093797226717,
+        "N06": 38.11725796978512
+      },
+      "tiempo_s": 0.00015356799985966063
+    },
+    "optimo": {
+      "reparto": {
+        "N04": 7,
+        "N15": 5,
+        "N14": 6,
+        "N13": 5,
+        "N06": 7
+      },
+      "utilidad": 92.03953052263253,
+      "presupuesto_efectivo": {
+        "N04": 5.9,
+        "N15": 4.5,
+        "N14": 5.3,
+        "N13": 3.0999999999999996,
+        "N06": 6.5
+      },
+      "repartos_enumerados": 324632,
+      "tiempo_s": 0.878904539000132
+    },
+    "reparto_base_en_el_modelo": 92.03953052263253,
+    "sensibilidad_gamma": []
+  },
+  "tiempo_seleccion_s": 5.978999979561195e-06,
+  "tiempo_total_s": 0.0001726739997138793,
+  "repeticiones": 5,
+  "verificacion": {
+    "|A| = k": {
+      "cumple": true,
+      "detalle": "|A| = 5, k = 5"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) de la traza = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "20 vs 20"
+    },
+    "ganancias de la selección no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "garantía f(voraz) >= (1 - 1/e) f(óptimo)": {
+      "cumple": true,
+      "detalle": "20 >= 12.6424"
+    },
+    "[aditivo] reparto entero, suma <= B y dentro de los topes": {
+      "cumple": true,
+      "detalle": "suma = 30"
+    },
+    "[aditivo] U del voraz = U con la definición del modelo": {
+      "cumple": true,
+      "detalle": "104.313309 vs 104.313309"
+    },
+    "[aditivo] ganancias del voraz no crecientes": {
+      "cumple": true,
+      "detalle": "concavidad de u_i + gamma s_i x"
+    },
+    "[aditivo] voraz = programación dinámica (óptimo)": {
+      "cumple": true,
+      "detalle": "104.313309 vs 104.313309"
+    },
+    "[aditivo] no pierde frente al reparto base evaluado en el modelo": {
+      "cumple": true,
+      "detalle": "104.313309 >= 104.282111"
+    },
+    "[aditivo] con gamma = 0 se recupera el reparto base": {
+      "cumple": true,
+      "detalle": "[7, 5, 6, 5, 7] vs [7, 5, 6, 5, 7]"
+    },
+    "[competencia] reparto entero, suma <= B y dentro de los topes": {
+      "cumple": true,
+      "detalle": "voraz 30, heurística 30"
+    },
+    "[competencia] U recalculada desde cero coincide (voraz y heurística)": {
+      "cumple": true,
+      "detalle": "89.477172 y 92.039531"
+    },
+    "[competencia] voraz con montículo = voraz ingenuo": {
+      "cumple": true,
+      "detalle": "[8, 7, 7, 0, 8] vs [8, 7, 7, 0, 8]"
+    },
+    "[competencia] heurística >= voraz": {
+      "cumple": true,
+      "detalle": "92.039531 >= 89.477172"
+    },
+    "[competencia] heurística >= mayor potencial (garantía)": {
+      "cumple": true,
+      "detalle": "92.039531 >= 41.207846"
+    },
+    "[competencia] con gamma = 0 se recupera el reparto base": {
+      "cumple": true,
+      "detalle": "[7, 5, 6, 5, 7] vs [7, 5, 6, 5, 7]"
+    },
+    "[competencia] exacto >= heurística >= voraz": {
+      "cumple": true,
+      "detalle": "92.039531"
+    },
+    "[competencia] cota de la heurística: OPT <= min(n, B) x mayor potencial": {
+      "cumple": true,
+      "detalle": "92.0395 <= 206.0392 (5 con y > 0)"
+    }
+  },
+  "restricciones_ok": true
+}

@@ -1,0 +1,2 @@
+caso,seleccion,F_voraz,F_optimo,seleccion_cobertura,utilidad_cobertura,t_seleccion_s,restricciones_ok
+entrada_G2_red_15_nodos,N10 N04 N12 N06 N08,112.689990,112.6900,N04 N15 N14 N13 N06,99.582111,0.000089,True

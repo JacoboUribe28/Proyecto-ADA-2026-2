@@ -1,0 +1,100 @@
+{
+  "version_codigo": "3.0.0",
+  "nombre": "control_vecinos_aditivo",
+  "formato": "extendido",
+  "N": 4,
+  "k": 4,
+  "B": 5,
+  "utilidad_individual": "propia de cada nodo",
+  "origen_categorias": "dadas en el archivo de entrada (campo cobertura)",
+  "desempate_seleccion": "mayor ganancia de la primera unidad u_i(1) - u_i(0); luego, menor posición",
+  "seleccion": [
+    "H1",
+    "H2",
+    "H3",
+    "C"
+  ],
+  "f_voraz": 4,
+  "categorias_universo": 4,
+  "reparto": {
+    "H1": 3,
+    "H2": 1,
+    "H3": 1,
+    "C": 0
+  },
+  "utilidad_total": 20.0,
+  "tiempo_seleccion_s": 1.7350000689475564e-06,
+  "tiempo_reparto_s": 2.021000000240747e-06,
+  "tiempo_total_s": 3.7560000691883033e-06,
+  "repeticiones": 5,
+  "seleccion_optima": {
+    "f_opt": 4,
+    "A_opt": [
+      "C",
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "evaluaciones": 1,
+    "tiempo_s": 4.234000016367645e-06,
+    "razon_voraz_opt": 1.0,
+    "cota_1_menos_1_sobre_e": 0.6321205588285577,
+    "cumple_cota": true
+  },
+  "verificacion": {
+    "|A| = k": {
+      "cumple": true,
+      "detalle": "|A| = 4, k = 4"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) de la traza = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "4 vs 4"
+    },
+    "ganancias de la selección no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "garantía f(voraz) >= (1 - 1/e) f(óptimo)": {
+      "cumple": true,
+      "detalle": "4 >= 2.5285"
+    },
+    "x_i entero >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "x_i = 0 si el nodo no participa": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "suma de x_i <= B": {
+      "cumple": true,
+      "detalle": "suma = 5, B = 5"
+    },
+    "utilidad recalculada coincide": {
+      "cumple": true,
+      "detalle": "20.000000 vs 20.000000"
+    },
+    "ganancias del reparto no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la concavidad"
+    },
+    "ninguna transferencia de una unidad mejora el reparto": {
+      "cumple": true,
+      "detalle": "mejor cambio = 0.00e+00"
+    },
+    "no sobra presupuesto que algún nodo aproveche": {
+      "cumple": true,
+      "detalle": "sobran 0 unidades"
+    }
+  },
+  "restricciones_ok": true,
+  "reparto_optimo_dp": {
+    "utilidad_dp": 20.0,
+    "diferencia": 0.0,
+    "voraz_es_optimo": true
+  }
+}

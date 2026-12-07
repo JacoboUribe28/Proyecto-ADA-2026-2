@@ -1,0 +1,266 @@
+\Needspace{14\baselineskip}
+\section{Variante 1: nodos con costos de participación}\label{sec:costos}
+
+\subsection{Modelo}
+
+Participar le cuesta distinto a cada nodo (comunicación, cómputo, energía), y en lugar de un cupo
+fijo de $k$ nodos hay un presupuesto de participación $L$ para la ronda. La guía de la segunda entrega
+pide entregar el mejor entre el voraz por utilidad/costo y el mejor nodo individual, con la garantía
+$\tfrac12(1-1/e)$ de Khuller, Moss y Naor (1999): es el Algoritmo~\ref{alg:modificado} de esta
+sección, y es lo que entrega el programa.
+
+\begin{definicion}[Selección con costos, \SELC]
+\textbf{Entrada:} nodos $V=\{1,\dots,N\}$; la utilidad conjunta $f$ (normalizada, monótona y
+submodular; en el programa, la cobertura de la Sección~\ref{sec:formalizacion}); un costo $c_j>0$ por
+nodo; un presupuesto $L\ge0$.
+\textbf{Salida:} un grupo $A\subseteq V$ con $c(A)=\sum_{j\in A}c_j\le L$.
+\textbf{Objetivo:} $\max f(A)$. Después, el presupuesto de ruido $B$ se reparte entre los elegidos con
+el voraz exacto de la Parte~1, sin cambios.
+\textbf{Versión de decisión:} ¿existe $A$ con $c(A)\le L$ y $f(A)\ge t$?
+\end{definicion}
+
+\paragraph{Tamaño de la entrada.} Un nodo con $c_j>L$ no cabe ni solo y se descarta en $O(N)$; el
+tamaño que importa es $N'=|\{j:\ c_j\le L\}|\le N$. Los costos y $L$ solo se suman y se comparan, así
+que no aportan factores al conteo. \SELC{} es NP-difícil (Sección~\ref{sec:np-variantes}).
+
+\paragraph{Caso de la profesora (supuesto declarado).} El archivo no trae costos: se generan enteros
+al azar entre 1 y 5 (semilla 36922) y $L=k\cdot\bar c$ redondeado, con $\bar c$ el costo promedio; así
+caben, en promedio, unos $k$ nodos. Resulta $L=\operatorname{round}(5\cdot3.13)=16$. La salida declara
+ambos orígenes; si el archivo trae \texttt{costo\_participacion} y \texttt{presupuesto\_participacion\_L},
+se usan esos.
+
+\subsection{Por qué la garantía \texorpdfstring{$1-1/e$}{1 - 1/e} no se traslada}
+
+La prueba de la Sección~\ref{sec:seleccion} usa que el óptimo tiene a lo sumo $k$ elementos y que cada
+paso del voraz agrega uno. Con costos, un elemento barato y uno caro ya no se comparan paso a paso,
+y los dos voraces ingenuos pueden quedar arbitrariamente lejos del óptimo:
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\cabecera \cab{Voraz} & \cab{Instancia ($L=M$)} & \cab{Resultado} \\
+Solo por razón $\Delta_j/c_j$ & $S_a$ cubre 2 con costo 1; $S_b$ cubre $M$ elementos distintos con costo $M$ & Toma $a$ (razón 2) y $b$ ya no cabe: $f=2$, óptimo $M$ \\
+Ignorando los costos & $S_a$ cubre 2 con costo $M$; $S_{b_1},\dots,S_{b_M}$ cubren uno distinto cada uno con costo 1 & Toma $a$ ($\Delta=2$) y agota $L$: $f=2$, óptimo $M$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En ambos la razón es $2/M\to0$. Las pruebas automáticas reproducen los dos casos con $M=50$, y el
+voraz modificado de abajo obtiene $M$ en ambos.
+
+\subsection{Voraz modificado: garantía \texorpdfstring{$\frac{1}{2}(1-1/e)$}{(1/2)(1 - 1/e)}}
+
+\begin{algorithm}[H]
+\caption{\textsc{VorazModificado}$(S_1,\dots,S_N,\ c,\ L)$ — \texttt{seleccion\_costos\_voraz}}\label{alg:modificado}
+$C\leftarrow\{j:\ c_j\le L\}$;\ $A\leftarrow\emptyset$;\ $\mathit{gastado}\leftarrow0$ \tcp*{$O(N)$}
+\While{$C\neq\emptyset$}{
+  $j^*\leftarrow$ el $j\in C$ de mayor $\Delta_j(A)/c_j$ (empate: mayor $p_j/c_j$; luego, menor índice)\;
+  $C\leftarrow C\setminus\{j^*\}$\;
+  \eIf{$\mathit{gastado}+c_{j^*}\le L$}{$A\leftarrow A\cup\{j^*\}$;\ $\mathit{gastado}\leftarrow\mathit{gastado}+c_{j^*}$\;}{descartar $j^*$ \tcp*{no cabe}}
+}
+$s^*\leftarrow$ el nodo $j$ con $c_j\le L$ de mayor $f(\{j\})$\;
+\Return{el mejor entre $A$ y $\{s^*\}$} \tcp*{empate: $A$}
+\end{algorithm}
+
+Un nodo con $\Delta_j=0$ también se agrega si cabe: no baja $f$ y le da un participante más al reparto
+de la Parte~1.
+
+\paragraph{Función de eficiencia.} Cada iteración saca un candidato de $C$, así que hay $N'$
+iteraciones, y la iteración $i$ evalúa la razón de los $N'-i+1$ candidatos que quedan. Con el mejor
+individual ($N'$ evaluaciones más):
+\[
+  T_{\mathrm{mod}}(N')=\sum_{i=1}^{N'}(N'-i+1)+N'=\frac{N'(N'+1)}{2}+N'\ \in\ \Theta(N'^2)
+\]
+evaluaciones, cada una de costo $\tau=O(|U|/w)$, más $O(N)$ para filtrar. El conteo no depende de los
+datos (el mejor y el peor caso coinciden para un $N'$ dado) y una prueba automática lo comprueba. En
+el caso de la profesora, $N'=15$: $120+15=135$ evaluaciones.
+
+\begin{lema}[Un paso del voraz]\label{lem:paso-costos}
+Sea $A^*$ un grupo óptimo con valor $\OPT$. Sea $G$ el grupo del voraz justo antes de una iteración
+en la que elige $s$, y supóngase que hasta entonces ningún elemento de $A^*$ fue descartado. Entonces
+\[
+  f(G\cup\{s\})-f(G)\ \ge\ \frac{c_s}{L}\,\big(\OPT-f(G)\big).
+\]
+\end{lema}
+\begin{proof}
+Sea $\rho=\Delta_s(G)/c_s$. Todo elemento de $A^*\setminus G$ sigue siendo candidato, y $s$ tiene la
+mayor razón, así que $\Delta_y(G)\le\rho\,c_y$ para cada $y\in A^*\setminus G$. Por monotonía y
+submodularidad,
+\[
+  \OPT\le f(G\cup A^*)\le f(G)+\sum_{y\in A^*\setminus G}\Delta_y(G)\le f(G)+\rho\,c(A^*)\le f(G)+\rho L .
+\]
+Multiplicando por $c_s/L$: $\ f(G\cup\{s\})-f(G)=\rho\,c_s\ge\frac{c_s}{L}\big(\OPT-f(G)\big)$.
+\end{proof}
+
+\begin{teorema}[Khuller, Moss y Naor, 1999]\label{teo:modificado}
+Si $f$ es normalizada, monótona y submodular, el Algoritmo~\ref{alg:modificado} devuelve un grupo con
+$f\ge\tfrac12\left(1-\tfrac1e\right)\OPT\approx0.316\,\OPT$.
+\end{teorema}
+\begin{proof}
+\emph{Caso 1: ningún elemento de $A^*$ se descarta.} Todo candidato se elige alguna vez y se agrega
+o se descarta, así que todo $A^*$ queda agregado y, por monotonía, $f(A)\ge\OPT$.
+
+\emph{Caso 2.} Sea $s_{l+1}$ el primer elemento de $A^*$ que el voraz elige y descarta, y sean
+$s_1,\dots,s_l$ los nodos que agregó antes, con $G_i=\{s_1,\dots,s_i\}$; se define, solo para el
+análisis, $G_{l+1}=G_l\cup\{s_{l+1}\}$. El Lema~\ref{lem:paso-costos} vale en las iteraciones de
+$s_1,\dots,s_{l+1}$, y con $\delta_i=\OPT-f(G_i)$ da $\delta_i\le(1-c_i/L)\,\delta_{i-1}$. Encadenando,
+\[
+  \delta_{l+1}\le\prod_{i=1}^{l+1}\Big(1-\frac{c_i}{L}\Big)\OPT .
+\]
+Como $s_{l+1}$ no cupo, $C=\sum_{i=1}^{l+1}c_i>L$, así que cada factor cumple
+$0\le1-c_i/L\le1-c_i/C$ (el primero porque $c_i\le L$). Los $m=l+1$ números $1-c_i/C$ suman $m-1$; por
+la desigualdad entre medias aritmética y geométrica, su producto es a lo sumo
+$\big(1-\tfrac1m\big)^m\le e^{-1}$. Luego $f(G_{l+1})\ge(1-1/e)\OPT$. Por submodularidad y
+$f(\emptyset)=0$, $f(G_l)+f(\{s_{l+1}\})\ge f(G_{l+1})$, de modo que uno de los dos sumandos es al menos
+$\tfrac12(1-1/e)\OPT$. Por último, el grupo final contiene a $G_l$ (el voraz solo agrega), así que
+$f(A)\ge f(G_l)$, y $s_{l+1}$ cabe solo, así que $f(\{s^*\})\ge f(\{s_{l+1}\})$.
+\end{proof}
+
+\begin{observacion}[Qué cota se usa]
+Khuller, Moss y Naor también enunciaron $1-1/\sqrt e\approx0.393$ para este algoritmo; Tang y
+colaboradores (2021) mostraron que esa prueba tenía un vacío y demostraron $0.405$ con otro
+análisis. Este informe usa $\tfrac12(1-1/e)$, que es la que se demuestra arriba. La misma prueba vale
+para cualquier $f$ monótona y submodular (Leskovec y colaboradores, 2007, usan el mejor entre los dos
+voraces de la tabla anterior con la misma cota).
+\end{observacion}
+
+\subsection{Enumeración parcial: la versión con \texorpdfstring{$1-1/e$}{1 - 1/e} (referencia)}
+
+\begin{algorithm}[H]
+\caption{\textsc{EnumeraciónParcial}$(S,\ c,\ L)$ — \texttt{seleccion\_costos\_enumeracion}}\label{alg:enumeracion}
+$H_1\leftarrow$ el mejor grupo factible de 1 o 2 nodos\;
+\ForEach{grupo $G$ de 3 nodos con $c(G)\le L$}{
+  completar $G$ con el voraz por razón del Algoritmo~\ref{alg:modificado} (sin el mejor individual)\;
+}
+$H_2\leftarrow$ el mejor grupo completado\;
+\Return{el mejor entre $H_1$ y $H_2$}\;
+\end{algorithm}
+
+\paragraph{Función de eficiencia.} En el peor caso todos los grupos de hasta 3 nodos caben. Se evalúan
+$N'+\binom{N'}{2}$ grupos pequeños y, por cada una de las $\binom{N'}{3}$ semillas, una evaluación
+de la semilla más el voraz sobre los $N'-3$ candidatos restantes, que hace
+$\sum_{i=1}^{N'-3}(N'-3-i+1)=(N'-3)(N'-2)/2$ evaluaciones:
+\[
+  E(N')=N'+\binom{N'}{2}+\binom{N'}{3}\Big(1+\frac{(N'-3)(N'-2)}{2}\Big)\ \sim\ \frac{N'^3}{6}\cdot\frac{N'^2}{2}=\frac{N'^5}{12},
+  \qquad E(N')\in\Theta(N'^5).
+\]
+Con $N'=15$, $E=15+105+455\cdot79=36\,065$ evaluaciones, que es lo que reporta el programa. Es
+polinomial pero de grado alto, y no es lo que pide la guía: el programa entrega el voraz modificado y
+calcula la enumeración solo como referencia, cuando $E(N')\le3\cdot10^6$ (hasta $N'=34$).
+
+\begin{teorema}[Khuller, Moss y Naor, 1999; Sviridenko, 2004]\label{teo:enumeracion}
+El Algoritmo~\ref{alg:enumeracion} cumple $f\ge(1-1/e)\OPT$ para la cobertura con presupuesto
+(Khuller, Moss y Naor) y para cualquier $f$ monótona y submodular con una restricción de mochila
+(Sviridenko). Ninguna garantía mejor es posible en tiempo polinomial salvo que P$=$NP, ni siquiera con
+costos unitarios (Feige, 1998).
+\end{teorema}
+\begin{proof}[Idea de la demostración]
+Si $|A^*|\le3$, el óptimo está entre los grupos enumerados. Si no, se ordenan tres elementos de
+$A^*$ de forma voraz: $y_1$ con mayor $f(\{y\})$, $y_2$ con mayor $\Delta_y(\{y_1\})$, $y_3$ con mayor
+$\Delta_y(\{y_1,y_2\})$, y $Y=\{y_1,y_2,y_3\}$. Para todo otro $y\in A^*$, por la elección y por
+submodularidad, $\Delta_y(Y)\le\Delta_{y_j}(\{y_1,\dots,y_{j-1}\})$ para $j=1,2,3$; sumando,
+$\Delta_y(Y)\le f(Y)/3$. La semilla $Y$ es una de las probadas, y el Caso~2 del
+Teorema~\ref{teo:modificado}, aplicado a $f_Y(S)=f(Y\cup S)-f(Y)$ con presupuesto $L-c(Y)$, da
+$f(Y\cup G_l\cup\{s\})\ge f(Y)+(1-1/e)(\OPT-f(Y))$, donde $s\in A^*$ es el primero descartado. Como
+$s$ aporta a lo sumo $f(Y)/3$,
+\[
+  f(Y\cup G_l)\ \ge\ (1-1/e)\OPT+f(Y)\Big(\frac1e-\frac13\Big)\ \ge\ (1-1/e)\OPT,
+\]
+porque $1/e>1/3$. Por eso hacen falta semillas de tamaño 3: con 2 aparecería $1/e-1/2<0$.
+\end{proof}
+
+\subsection{Exacto de referencia}
+
+\texttt{seleccion\_costos\_exacta} recorre el árbol \emph{incluir / no incluir} de la
+Sección~\ref{sec:seleccion}, pero la rama \emph{incluir} solo se abre si el nodo cabe. Hay una hoja por
+grupo factible. Si todo cabe ($L\ge\sum_jc_j$), cada nodo del árbol tiene dos hijos y
+\[
+  T(n)=2T(n-1)+c,\qquad T(0)=\tau\quad\Longrightarrow\quad T(N)=(\tau+c)\,2^N-c\ \in\ \Theta(2^N),
+\]
+con la misma sustitución de la Sección~\ref{sec:seleccion}. Si nada cabe, $T(n)=T(n-1)+c$ y
+$T\in\Theta(N)$. En general hay $F(L)$ hojas (los grupos factibles) y
+$F(L)\le\sum_{i\le r}\binom{N}{i}$, con $r$ el máximo de nodos que caben (los $r$ más baratos); el
+programa lo ejecuta solo si esa cota es $\le2\cdot10^6$. En el caso de la profesora caben a lo sumo
+$r=8$ nodos, la cota es 22\,819 y el árbol encuentra $F(16)=4\,922$ grupos factibles.
+
+\subsection{Caso de control}\label{sec:control-costos}
+
+\texttt{casos/control/control\_costos.json}: tres nodos y $L=10$. N1 cubre K01 y K02 con costo 1; N2
+cubre diez categorías (K03 a K12) con costo 10; N3 cubre K01 y K13 con costo 2. Paso a paso:
+
+\begin{center}
+\begin{tabular}{c>{\raggedright}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}}
+\cabecera \cab{Iteración} & \cab{Candidato elegido (razón $\Delta/c$)} & \cab{Decisión} \\
+1 & N1 ($2/1=2$; N2 y N3 tienen 1) & Agregado: costo 1, $f=2$ \\
+2 & N2 ($10/10=1$; N3 ya solo aporta K13: $1/2$) & Descartado: $1+10>10$ \\
+3 & N3 ($1/2$) & Agregado: costo 3, $f=3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El voraz por razón termina con $\{$N1, N3$\}$ y $f=3$; el mejor individual es N2, con $f=10$: se
+entrega $\{$N2$\}$. El óptimo (5 grupos factibles) es también $\{$N2$\}$ con 10. El voraz por razón, solo, queda en
+$3/10=0.30$ del óptimo, por debajo de $\tfrac12(1-1/e)\approx0.316$: es el ejemplo de la tabla anterior
+con $M=10$, y muestra por qué el voraz modificado compara con el mejor nodo individual. El programa
+reproduce los 11 números esperados del control (selección, $f$, costo, el voraz por razón, el mejor
+individual y el óptimo), cumple los 15 chequeos de la variante y reparte $B=6$ entre N2 con utilidad
+15.5673.
+
+\subsection{Resultado en el caso de la profesora}
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.22\linewidth}>{\raggedright}p{0.29\linewidth}cccc}
+\cabecera \cab{Método} & \cab{Nodos} & \cab{Costo} & \cab{$f$} & \cab{Evaluaciones} & \cab{Garantía} \\
+\textbf{Voraz modificado (entregado)} & N04, N09, N11, N03, N14, N15, N07 & 16 & 20 & 135 & $\ge0.316\,f^*$ \\
+Enumeración parcial (referencia) & N02, N04, N07, N11, N09, N14, N08 & 16 & 20 & 36\,065 & $\ge0.632\,f^*$ \\
+Exacto (referencia) & N02, N04, N07, N08, N09, N11, N14 & 16 & 20 & 4\,922 hojas & óptimo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El voraz por razón toma N04 ($7/1$), N09 ($3/1$), N11 ($2/1$), N03 ($4/3$), N14 y N15 ($2/4$) y N07
+($\Delta=0$, cabe justo: costo 16), y descarta a los demás; el mejor individual es N04 (7 categorías),
+así que gana el voraz por razón. Cubre las 20 categorías, igual que el óptimo (razón 1). El reparto de
+$B=30$ es N04 $=6$, N09 $=4$, N11 $=3$, N03 $=4$, N14 $=5$, N15 $=4$, N07 $=4$, con utilidad
+112.1765, igual a la programación dinámica. El voraz modificado tarda 0.028~ms (la selección) y
+0.039~ms con el reparto; la enumeración tardaría unos 7~ms. Con costos participan siete nodos baratos
+en lugar de cinco, y la cobertura sigue completa. La variante cumple sus 15 chequeos.
+
+\paragraph{Comparación en instancias aleatorias} (\texttt{Informe/code/analisis\_variantes.py}). En
+1\,929 instancias con $N\le10$ y costos de 1 a 5, contra el exacto: el voraz solo por razón quedó por
+debajo del óptimo en el 6.0\,\% (peor razón 0.50); el que ignora los costos, en el 2.4\,\% (peor 0.67);
+el modificado, en el 1.8\,\% (peor 0.75), y la enumeración parcial no falló ninguna. Es evidencia
+experimental, no una cota: la garantía es la de los teoremas.
+
+\subsection{Medición}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{img/costos_voraz_vs_N.png}\hfill
+  \includegraphics[width=0.49\linewidth]{img/costos_enumeracion_vs_N.png}
+  \caption{Voraz modificado, el entregado ($\Theta(N^2)$), y enumeración parcial ($\Theta(N^5)$, referencia).}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.3\linewidth}>{\raggedright}p{0.2\linewidth}ccc}
+\cabecera \cab{Experimento (todo cabe)} & \cab{$T(n)$ contrastada} & \cab{$R^2$} & \cab{Crecimiento} & \cab{$t_{\max}/t_{\min}$} \\
+Voraz modificado, $N$ de 125 a 4\,000 & $N(N+1)/2+N$ & 0.9999 & pendiente 2.06 & $\times1022$ \\
+Enumeración parcial, $N$ de 10 a 35 & $E(N)\sim N^5/12$ & 0.9987 & pendiente 4.84 & $\times633$ \\
+Exacto, $N$ de 10 a 20 & $2^N$ & 0.9985 & $\times2.15$ por nodo & $\times1295$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El voraz modificado, que es el que se entrega, crece como $N^2$: el tamaño se multiplica por 32 y el
+tiempo por 1\,022, contra $32^2=1\,024$. La enumeración y el exacto (Figura~\ref{fig:costos-exacto} en la
+Sección~\ref{sec:experimentos}) se miden como referencia.
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.34\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}}
+\cabecera \cab{Algoritmo (variante 1)} & \cab{Función de eficiencia} & \cab{Garantía} \\
+Voraz solo por razón, o ignorando costos & $\Theta(N'^2)$ & ninguna constante \\
+\textbf{Voraz modificado (entregado)} & $N'(N'+1)/2+N'\in\Theta(N'^2)$ evaluaciones & $\tfrac12(1-1/e)\approx0.316$ \\
+Enumeración parcial (referencia) & $E(N')\sim N'^5/12\in\Theta(N'^5)$ & $1-1/e\approx0.632$ \\
+Exacto (referencia) & $\Theta(2^N)$ en el peor caso & óptimo \\
+\bottomrule
+\end{tabular}
+\end{center}

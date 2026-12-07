@@ -1,3 +1,4 @@
+\Needspace{14\baselineskip}
 \section{Parte 2: algoritmo exacto y voraz de aproximación}\label{sec:seleccion}
 
 \subsection{Algoritmo exacto: árbol \emph{incluir / no incluir}}
@@ -122,6 +123,89 @@ instancias aleatorias. La cota no se puede mejorar en tiempo polinomial salvo qu
 y $k=2$ (caso \texttt{casos/ejemplos/ej00\_tres\_nodos.json}), el voraz toma $S_1$ y luego $S_2$
 o $S_3$ (los dos aportan un elemento nuevo), con $f=5$, pero $\{S_2,S_3\}$ cubre 6. La razón $5/6\approx0.833$ cumple la garantía.
 
+\subsection{Comparación: una utilidad conjunta que usa solo los coeficientes}\label{sec:coeficientes}
+
+El caso de la profesora trae, por nodo, solo el coeficiente $w_i$. La utilidad conjunta de este
+informe es la cobertura de categorías sintéticas (Sección~\ref{sec:formalizacion}), porque es
+exactamente el caso de la reducción. Para comprobar qué cambia con otra elección, el programa resuelve
+también cada caso con una utilidad conjunta que sale solo de los datos dados
+(\texttt{src/red/conjunta.py}): la utilidad del reparto óptimo de $B$ entre los nodos del grupo,
+\[
+  F(A)=\max\Big\{\sum_{i\in A}\big[u_i(x_i)-u_i(0)\big]:\ \sum_{i\in A}x_i\le B,\ \ 0\le x_i\le c_i\Big\}.
+\]
+
+\begin{proposicion}\label{prop:F-submodular}
+$F$ es normalizada, monótona y submodular. Por lo tanto, el voraz de selección sobre $F$ cumple
+$F(A_g)\ge(1-1/e)\,F(A^*)$.
+\end{proposicion}
+\begin{proof}
+Sea $M_i$ la lista de las primeras $\min(c_i,B)$ ganancias $g_i(0)\ge g_i(1)\ge\cdots$ del nodo $i$.
+Por el Teorema~\ref{teo:reparto}, $F(A)$ es la suma de los $B$ mayores valores de la unión
+$M(A)=\biguplus_{i\in A}M_i$ (con ceros si hay menos de $B$). Para un multiconjunto $X$ de números
+$\ge0$, sea $h(X)$ la suma de sus $B$ mayores valores y $m_B(X)$ el $B$-ésimo mayor (0 si $|X|<B$).
+Agregar un valor $v$ aumenta $h$ en $\max\big(0,\,v-m_B(X)\big)$, y si $X\subseteq X'$ entonces
+$m_B(X)\le m_B(X')$; así que ese aumento es mayor o igual en $X$ que en $X'$, y nunca negativo. Para
+$A\subseteq A'$ y $j\notin A'$, se agregan los valores de $M_j$ uno por uno a $M(A)$ y a $M(A')$: en
+cada paso el primero sigue contenido en el segundo. Sumando, $F(A\cup\{j\})-F(A)\ge
+F(A'\cup\{j\})-F(A')\ge0$. Además $F(\emptyset)=0$, y vale el teorema de Nemhauser, Wolsey y Fisher.
+\end{proof}
+
+\paragraph{El voraz sobre $F$ y su función de eficiencia.} Hace, como el de la cobertura,
+$kN-k(k-1)/2$ evaluaciones de la ganancia. Cada una cuesta $O(\log B)$: agregar el nodo $j$ cambia las
+$r$ menores de las $B$ ganancias que usa el grupo, $s_1\le\dots\le s_B$, por las $r$ primeras de $j$; el
+término $g_j(m-1)-s_m$ no crece con $m$, así que el mejor $r$ es el último con término positivo y se
+halla por búsqueda binaria. Actualizar la lista ordenada cuesta $O(B\log B)$ por paso. En total,
+$O(Nk\log B+kB\log B)$; las pruebas automáticas comprueban que decide igual que recalcular $F$ desde
+cero.
+
+\begin{proposicion}\label{prop:F-dp}
+Con $F$, la selección se resuelve de forma exacta en $\Theta(NkB^2)$ por programación dinámica.
+\end{proposicion}
+\begin{proof}
+Sea $D_i[t][b]$ la mayor utilidad con los $i$ primeros nodos, $t$ de ellos elegidos y $b$ unidades
+usadas. El nodo $i$ no se elige, o se elige con $x$ unidades:
+\[
+  D_i[t][b]=\max\Big(D_{i-1}[t][b],\ \max_{0\le x\le\min(b,c_i)}D_{i-1}[t-1][b-x]+u_i(x)-u_i(0)\Big),
+  \qquad D_0[0][0]=0,
+\]
+y la respuesta es $\max_bD_N[k][b]$, con la misma subestructura óptima de la Sección~\ref{sec:dp}.
+Solo las celdas con $t\le i$ pueden tener valor: son $\sum_{i=1}^{N}\min(k,i)=kN-k(k-1)/2$ por cada
+$b$, y sin topes cada una prueba $b+1$ valores de $x$. Sumando sobre $b$,
+\[
+  T_{\mathrm{DP}F}(N,k,B)=\Big(kN-\frac{k(k-1)}{2}\Big)\frac{(B+1)(B+2)}{2}\ \in\ \Theta(NkB^2),
+\]
+porque $kN/2\le kN-k(k-1)/2\le kN$. Con topes, cada celda prueba a lo sumo esos valores. En el caso de
+la profesora son $65\cdot496=32\,240$ pasos, los que reporta el programa.
+\end{proof}
+
+\begin{observacion}[Por qué la cobertura sigue siendo el modelo principal]
+Con $F$ el problema se resuelve en tiempo polinomial en $N$, $k$ y el valor de $B$. Por eso, salvo que
+P$=$NP, ninguna reducción polinomial desde Cobertura Máxima produce instancias de este modelo con $B$
+acotado por un polinomio: la programación dinámica las resolvería en tiempo polinomial. Con $F$ el
+problema deja de ser el NP-difícil que pide el enunciado; la dificultad viene de que la utilidad conjunta
+pueda ser una cobertura cualquiera. Además, si todas las $u_i$ tienen la misma forma ($w_i\ln(1+x)$), los
+$k$ nodos de mayor coeficiente son un óptimo de $F$: cambiar un nodo por otro de mayor $w$ sube cada
+una de sus ganancias, y con ellas la suma de las $B$ mayores.
+\end{observacion}
+
+\paragraph{Caso de la profesora} (\texttt{resultados/entrada\_G2\_red\_15\_nodos/modelo\_coeficientes/}).
+El voraz sobre $F$ elige N10, N04, N12, N06 y N08, los cinco mayores coeficientes, y reparte 7-6-6-6-5
+con utilidad 112.6900. Es el óptimo: lo confirman la programación dinámica y la fuerza bruta sobre los
+3003 grupos.
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.22\linewidth}>{\raggedright}p{0.3\linewidth}>{\centering}p{0.14\linewidth}>{\centering\arraybackslash}p{0.14\linewidth}}
+\cabecera \cab{Utilidad conjunta} & \cab{Grupo elegido} & \cab{Categorías cubiertas} & \cab{Utilidad del reparto} \\
+Cobertura (este informe) & N04, N15, N14, N13, N06 & 20 de 20 & 99.5821 \\
+Solo coeficientes, $F$ & N10, N04, N12, N06, N08 & 15 de 20 & 112.6900 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Los dos modelos responden preguntas distintas. La cobertura busca datos distintos y deja fuera a N10,
+el nodo de mayor coeficiente, porque sus categorías ya están cubiertas; $F$ busca el mejor uso del
+presupuesto y deja sin cubrir 5 categorías. Ninguno domina al otro en los dos criterios.
+
 \subsection{Resumen de funciones de eficiencia}
 
 \begin{center}
@@ -132,6 +216,8 @@ Selección exacta con cupo (P2) & $\binom{N}{k}$ evaluaciones; $O\big(\binom{N}{
 Selección exacta sin cupo (P2) & $(\tau_f+c)2^N-c\in\Theta(2^N\tau_f)$ & Sí \\
 Selección voraz (P2) & $kN-\frac{k(k-1)}{2}=\Theta(Nk)$ evaluaciones; $\Theta(Nk\tau)$ tiempo & Sí \\
 Solución base completa & $\Theta(Nk\tau)+O(k+B\log k)$, más leer la entrada en $O(N+\sum_j|S_j|)$ & No \\
+Voraz sobre $F$ & $kN-\frac{k(k-1)}{2}$ evaluaciones de $O(\log B)$, más $O(kB\log B)$ & Sí \\
+Exacto con $F$ (DP) & $\Theta(NkB^2)$ pasos (Proposición~\ref{prop:F-dp}) & Sin topes \\
 \bottomrule
 \end{tabularx}
 \end{center}

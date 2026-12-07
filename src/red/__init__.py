@@ -1,7 +1,10 @@
 """Proyecto ADA 2026-2 · Red. Autor: Jacobo Uribe Montoya (código 36921).
 
 Selección de participantes (Parte 2, NP-difícil, voraz 1 - 1/e) y reparto del presupuesto de
-ruido (Parte 1, voraz exacto con montículo).
+ruido (Parte 1, voraz exacto con montículo), más las tres variantes obligatorias: costos de
+participación (costos.py), T rondas con fallas (rondas.py) y nodos relacionados (vecinos.py).
+conjunta.py agrega un segundo modelo de utilidad conjunta que usa solo los coeficientes (la mejor
+utilidad del reparto del grupo), para comparar con la cobertura.
 
 La versión se lee del archivo VERSION de la raíz del proyecto (fuente única), y se estampa en
 cada salida para que informe, código y resultados correspondan a la misma versión.

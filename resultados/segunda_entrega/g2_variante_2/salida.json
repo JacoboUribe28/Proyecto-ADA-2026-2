@@ -1,0 +1,872 @@
+{
+  "version": "3.0.0",
+  "archivo": "casos/segunda_entrega/g2/variante_2.json",
+  "tiempo_ms": 0.5171760000166614,
+  "chequeos": [
+    {
+      "chequeo": "uniforme: gastado + sin gastar = B",
+      "cumple": true
+    },
+    {
+      "chequeo": "uniforme: cada ronda reparte el óptimo con sus topes",
+      "cumple": true
+    },
+    {
+      "chequeo": "uniforme: nadie supera su presupuesto total",
+      "cumple": true
+    },
+    {
+      "chequeo": "uniforme: ningún caído participa",
+      "cumple": true
+    },
+    {
+      "chequeo": "concentrado: gastado + sin gastar = B",
+      "cumple": true
+    },
+    {
+      "chequeo": "concentrado: cada ronda reparte el óptimo con sus topes",
+      "cumple": true
+    },
+    {
+      "chequeo": "concentrado: nadie supera su presupuesto total",
+      "cumple": true
+    },
+    {
+      "chequeo": "concentrado: ningún caído participa",
+      "cumple": true
+    }
+  ],
+  "resultado": {
+    "variante": "rondas_con_fallas",
+    "T": 3,
+    "k": 4,
+    "B_total": 15,
+    "elementos": 51,
+    "caidos_por_ronda": [
+      [
+        "N09",
+        "N10"
+      ],
+      [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N10"
+      ],
+      [
+        "N01",
+        "N02",
+        "N03",
+        "N04"
+      ]
+    ],
+    "politicas": {
+      "uniforme": {
+        "plan": [
+          5,
+          5,
+          5
+        ],
+        "rondas": [
+          {
+            "ronda": 1,
+            "caidos": [
+              "N09",
+              "N10"
+            ],
+            "sin_presupuesto": [],
+            "elegibles": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "k_t": 4,
+            "seleccion": [
+              "N01",
+              "N02",
+              "N03",
+              "N04"
+            ],
+            "f": 30,
+            "traza_seleccion": [
+              {
+                "paso": 1,
+                "nodo": "N01",
+                "ganancia": 9,
+                "candidatos": {
+                  "N01": 9,
+                  "N02": 8,
+                  "N03": 7,
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              },
+              {
+                "paso": 2,
+                "nodo": "N02",
+                "ganancia": 8,
+                "candidatos": {
+                  "N02": 8,
+                  "N03": 7,
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              },
+              {
+                "paso": 3,
+                "nodo": "N03",
+                "ganancia": 7,
+                "candidatos": {
+                  "N03": 7,
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              },
+              {
+                "paso": 4,
+                "nodo": "N04",
+                "ganancia": 6,
+                "candidatos": {
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              }
+            ],
+            "tope": {
+              "N01": 1,
+              "N02": 1,
+              "N03": 1,
+              "N04": 1
+            },
+            "plan": 5,
+            "arrastre_entra": 0,
+            "disponible": 5,
+            "reparto": {
+              "N01": 1,
+              "N02": 1,
+              "N03": 1,
+              "N04": 1
+            },
+            "traza_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N01",
+                "ganancia": 9.0,
+                "x": 1
+              },
+              {
+                "unidad": 2,
+                "nodo": "N02",
+                "ganancia": 8.0,
+                "x": 1
+              },
+              {
+                "unidad": 3,
+                "nodo": "N03",
+                "ganancia": 7.0,
+                "x": 1
+              },
+              {
+                "unidad": 4,
+                "nodo": "N04",
+                "ganancia": 6.0,
+                "x": 1
+              }
+            ],
+            "gastado": 4,
+            "arrastre_sale": 1,
+            "utilidad": 30.0,
+            "utilidad_dp": 30.0
+          },
+          {
+            "ronda": 2,
+            "caidos": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N10"
+            ],
+            "sin_presupuesto": [],
+            "elegibles": [
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "k_t": 4,
+            "seleccion": [
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "f": 14,
+            "traza_seleccion": [
+              {
+                "paso": 1,
+                "nodo": "N05",
+                "ganancia": 5,
+                "candidatos": {
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 2,
+                "nodo": "N06",
+                "ganancia": 4,
+                "candidatos": {
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 3,
+                "nodo": "N07",
+                "ganancia": 3,
+                "candidatos": {
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 4,
+                "nodo": "N08",
+                "ganancia": 2,
+                "candidatos": {
+                  "N08": 2,
+                  "N09": 1
+                }
+              }
+            ],
+            "tope": {
+              "N05": 3,
+              "N06": 3,
+              "N07": 3,
+              "N08": 3
+            },
+            "plan": 5,
+            "arrastre_entra": 1,
+            "disponible": 6,
+            "reparto": {
+              "N05": 2,
+              "N06": 2,
+              "N07": 1,
+              "N08": 1
+            },
+            "traza_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N05",
+                "ganancia": 27.0,
+                "x": 1
+              },
+              {
+                "unidad": 2,
+                "nodo": "N06",
+                "ganancia": 26.0,
+                "x": 1
+              },
+              {
+                "unidad": 3,
+                "nodo": "N07",
+                "ganancia": 25.0,
+                "x": 1
+              },
+              {
+                "unidad": 4,
+                "nodo": "N08",
+                "ganancia": 24.0,
+                "x": 1
+              },
+              {
+                "unidad": 5,
+                "nodo": "N05",
+                "ganancia": 22.0,
+                "x": 2
+              },
+              {
+                "unidad": 6,
+                "nodo": "N06",
+                "ganancia": 19.0,
+                "x": 2
+              }
+            ],
+            "gastado": 6,
+            "arrastre_sale": 0,
+            "utilidad": 143.0,
+            "utilidad_dp": 143.0
+          },
+          {
+            "ronda": 3,
+            "caidos": [
+              "N01",
+              "N02",
+              "N03",
+              "N04"
+            ],
+            "sin_presupuesto": [],
+            "elegibles": [
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10"
+            ],
+            "k_t": 4,
+            "seleccion": [
+              "N10",
+              "N05",
+              "N06",
+              "N07"
+            ],
+            "f": 18,
+            "traza_seleccion": [
+              {
+                "paso": 1,
+                "nodo": "N10",
+                "ganancia": 6,
+                "candidatos": {
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1,
+                  "N10": 6
+                }
+              },
+              {
+                "paso": 2,
+                "nodo": "N05",
+                "ganancia": 5,
+                "candidatos": {
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 3,
+                "nodo": "N06",
+                "ganancia": 4,
+                "candidatos": {
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 4,
+                "nodo": "N07",
+                "ganancia": 3,
+                "candidatos": {
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              }
+            ],
+            "tope": {
+              "N10": 3,
+              "N05": 1,
+              "N06": 1,
+              "N07": 2
+            },
+            "plan": 5,
+            "arrastre_entra": 0,
+            "disponible": 5,
+            "reparto": {
+              "N10": 3,
+              "N05": 1,
+              "N06": 1
+            },
+            "traza_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N10",
+                "ganancia": 50.0,
+                "x": 1
+              },
+              {
+                "unidad": 2,
+                "nodo": "N10",
+                "ganancia": 40.0,
+                "x": 2
+              },
+              {
+                "unidad": 3,
+                "nodo": "N10",
+                "ganancia": 28.0,
+                "x": 3
+              },
+              {
+                "unidad": 4,
+                "nodo": "N05",
+                "ganancia": 27.0,
+                "x": 1
+              },
+              {
+                "unidad": 5,
+                "nodo": "N06",
+                "ganancia": 26.0,
+                "x": 1
+              }
+            ],
+            "gastado": 5,
+            "arrastre_sale": 0,
+            "utilidad": 171.0,
+            "utilidad_dp": 171.0
+          }
+        ],
+        "utilidad_total": 344.0,
+        "f_total": 62,
+        "gastado_total": 15,
+        "sin_gastar_final": 0,
+        "restante": {
+          "N01": 0,
+          "N02": 0,
+          "N03": 0,
+          "N04": 0,
+          "N05": 0,
+          "N06": 0,
+          "N07": 2,
+          "N08": 2,
+          "N09": 3,
+          "N10": 0
+        }
+      },
+      "concentrado": {
+        "plan": [
+          7,
+          5,
+          3
+        ],
+        "rondas": [
+          {
+            "ronda": 1,
+            "caidos": [
+              "N09",
+              "N10"
+            ],
+            "sin_presupuesto": [],
+            "elegibles": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "k_t": 4,
+            "seleccion": [
+              "N01",
+              "N02",
+              "N03",
+              "N04"
+            ],
+            "f": 30,
+            "traza_seleccion": [
+              {
+                "paso": 1,
+                "nodo": "N01",
+                "ganancia": 9,
+                "candidatos": {
+                  "N01": 9,
+                  "N02": 8,
+                  "N03": 7,
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              },
+              {
+                "paso": 2,
+                "nodo": "N02",
+                "ganancia": 8,
+                "candidatos": {
+                  "N02": 8,
+                  "N03": 7,
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              },
+              {
+                "paso": 3,
+                "nodo": "N03",
+                "ganancia": 7,
+                "candidatos": {
+                  "N03": 7,
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              },
+              {
+                "paso": 4,
+                "nodo": "N04",
+                "ganancia": 6,
+                "candidatos": {
+                  "N04": 6,
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2
+                }
+              }
+            ],
+            "tope": {
+              "N01": 1,
+              "N02": 1,
+              "N03": 1,
+              "N04": 1
+            },
+            "plan": 7,
+            "arrastre_entra": 0,
+            "disponible": 7,
+            "reparto": {
+              "N01": 1,
+              "N02": 1,
+              "N03": 1,
+              "N04": 1
+            },
+            "traza_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N01",
+                "ganancia": 9.0,
+                "x": 1
+              },
+              {
+                "unidad": 2,
+                "nodo": "N02",
+                "ganancia": 8.0,
+                "x": 1
+              },
+              {
+                "unidad": 3,
+                "nodo": "N03",
+                "ganancia": 7.0,
+                "x": 1
+              },
+              {
+                "unidad": 4,
+                "nodo": "N04",
+                "ganancia": 6.0,
+                "x": 1
+              }
+            ],
+            "gastado": 4,
+            "arrastre_sale": 3,
+            "utilidad": 30.0,
+            "utilidad_dp": 30.0
+          },
+          {
+            "ronda": 2,
+            "caidos": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N10"
+            ],
+            "sin_presupuesto": [],
+            "elegibles": [
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "k_t": 4,
+            "seleccion": [
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "f": 14,
+            "traza_seleccion": [
+              {
+                "paso": 1,
+                "nodo": "N05",
+                "ganancia": 5,
+                "candidatos": {
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 2,
+                "nodo": "N06",
+                "ganancia": 4,
+                "candidatos": {
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 3,
+                "nodo": "N07",
+                "ganancia": 3,
+                "candidatos": {
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 4,
+                "nodo": "N08",
+                "ganancia": 2,
+                "candidatos": {
+                  "N08": 2,
+                  "N09": 1
+                }
+              }
+            ],
+            "tope": {
+              "N05": 3,
+              "N06": 3,
+              "N07": 3,
+              "N08": 3
+            },
+            "plan": 5,
+            "arrastre_entra": 3,
+            "disponible": 8,
+            "reparto": {
+              "N05": 2,
+              "N06": 2,
+              "N07": 2,
+              "N08": 2
+            },
+            "traza_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N05",
+                "ganancia": 27.0,
+                "x": 1
+              },
+              {
+                "unidad": 2,
+                "nodo": "N06",
+                "ganancia": 26.0,
+                "x": 1
+              },
+              {
+                "unidad": 3,
+                "nodo": "N07",
+                "ganancia": 25.0,
+                "x": 1
+              },
+              {
+                "unidad": 4,
+                "nodo": "N08",
+                "ganancia": 24.0,
+                "x": 1
+              },
+              {
+                "unidad": 5,
+                "nodo": "N05",
+                "ganancia": 22.0,
+                "x": 2
+              },
+              {
+                "unidad": 6,
+                "nodo": "N06",
+                "ganancia": 19.0,
+                "x": 2
+              },
+              {
+                "unidad": 7,
+                "nodo": "N07",
+                "ganancia": 18.0,
+                "x": 2
+              },
+              {
+                "unidad": 8,
+                "nodo": "N08",
+                "ganancia": 17.0,
+                "x": 2
+              }
+            ],
+            "gastado": 8,
+            "arrastre_sale": 0,
+            "utilidad": 178.0,
+            "utilidad_dp": 178.0
+          },
+          {
+            "ronda": 3,
+            "caidos": [
+              "N01",
+              "N02",
+              "N03",
+              "N04"
+            ],
+            "sin_presupuesto": [],
+            "elegibles": [
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10"
+            ],
+            "k_t": 4,
+            "seleccion": [
+              "N10",
+              "N05",
+              "N06",
+              "N07"
+            ],
+            "f": 18,
+            "traza_seleccion": [
+              {
+                "paso": 1,
+                "nodo": "N10",
+                "ganancia": 6,
+                "candidatos": {
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1,
+                  "N10": 6
+                }
+              },
+              {
+                "paso": 2,
+                "nodo": "N05",
+                "ganancia": 5,
+                "candidatos": {
+                  "N05": 5,
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 3,
+                "nodo": "N06",
+                "ganancia": 4,
+                "candidatos": {
+                  "N06": 4,
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              },
+              {
+                "paso": 4,
+                "nodo": "N07",
+                "ganancia": 3,
+                "candidatos": {
+                  "N07": 3,
+                  "N08": 2,
+                  "N09": 1
+                }
+              }
+            ],
+            "tope": {
+              "N10": 3,
+              "N05": 1,
+              "N06": 1,
+              "N07": 1
+            },
+            "plan": 3,
+            "arrastre_entra": 0,
+            "disponible": 3,
+            "reparto": {
+              "N10": 3
+            },
+            "traza_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N10",
+                "ganancia": 50.0,
+                "x": 1
+              },
+              {
+                "unidad": 2,
+                "nodo": "N10",
+                "ganancia": 40.0,
+                "x": 2
+              },
+              {
+                "unidad": 3,
+                "nodo": "N10",
+                "ganancia": 28.0,
+                "x": 3
+              }
+            ],
+            "gastado": 3,
+            "arrastre_sale": 0,
+            "utilidad": 118.0,
+            "utilidad_dp": 118.0
+          }
+        ],
+        "utilidad_total": 326.0,
+        "f_total": 62,
+        "gastado_total": 15,
+        "sin_gastar_final": 0,
+        "restante": {
+          "N01": 0,
+          "N02": 0,
+          "N03": 0,
+          "N04": 0,
+          "N05": 1,
+          "N06": 1,
+          "N07": 1,
+          "N08": 1,
+          "N09": 3,
+          "N10": 0
+        }
+      }
+    },
+    "gana": "uniforme"
+  }
+}

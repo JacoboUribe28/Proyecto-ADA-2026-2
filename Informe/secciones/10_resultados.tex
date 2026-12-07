@@ -1,0 +1,178 @@
+\Needspace{14\baselineskip}
+\section{Resultados}\label{sec:resultados}
+
+\subsection{Caso de la profesora: solución base}
+
+Caso \texttt{casos/entrada\_G2\_red\_15\_nodos.json}, tal como se recibió: $N=15$, $k=5$, $B=30$ y
+$u_i(x)=w_i\ln(1+x)$, con $w_i$ el coeficiente de cada nodo dado por la profesora. La entrada trae
+solo los coeficientes, así que las categorías de datos son \textbf{sintéticas}: el programa las
+genera al leer el caso con semilla 36921, universo de 20 categorías y entre 3 y 7 por nodo, sin
+modificar el archivo. La salida lo declara en \texttt{origen\_categorias}, y
+\texttt{src/completar\_categorias.py} escribe esas mismas categorías en un archivo si se quieren ver.
+
+\begin{center}
+\begin{tabular}{>{\raggedright}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\cabecera \cab{Resultado} & \cab{Valor} \\
+Nodos elegidos (en orden) & N04, N15, N14, N13, N06 \\
+Ganancias marginales $\Delta$ de la selección & 7, 6, 4, 2, 1 \\
+Categorías cubiertas $f(A)$ & 20 de 20 \\
+Óptimo exacto & 20, con $\binom{15}{5}=3003$ evaluaciones; razón 1.0000 \\
+Reparto de $B=30$ & N04 $=7$, N15 $=5$, N14 $=6$, N13 $=5$, N06 $=7$ \\
+Utilidad total & 99.5821, igual al óptimo por programación dinámica para esos cinco nodos \\
+Tiempo (selección $+$ reparto) & 0.019 ms (mediana de 5; depende del equipo) \\
+Verificación & 12 de 12 chequeos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Traza de la selección} (\texttt{resultados/entrada\_G2\_red\_15\_nodos/traza.md}):
+
+\begin{center}
+\begin{tabular}{ccc>{\raggedright}p{0.42\linewidth}c}
+\cabecera \cab{Paso} & \cab{Elegido} & \cab{$\Delta$} & \cab{Categorías nuevas} & \cab{$f(A)$} \\
+1 & N04 & 7 & K01, K02, K06, K09, K12, K13, K14 & 7 \\
+2 & N15 & 6 & K03, K08, K10, K16, K17, K19 & 13 \\
+3 & N14 & 4 & K04, K07, K11, K15 & 17 \\
+4 & N13 & 2 & K05, K20 & 19 \\
+5 & N06 & 1 & K18 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Los empates se resuelven por el coeficiente: en el paso 1 empatan con 7 N04, N06, N13, N14 y N15,
+y gana N04 ($w=12.0$); en el paso 2 empatan N13 y N15 con 6, y gana N15 ($w=9.5$ frente a 8.3); en
+el paso 5 empatan N05, N06 y N11 con 1, y gana N06 ($w=11.1$). Las ganancias nunca suben, como
+predice la submodularidad.
+
+\paragraph{Efecto del desempate.} 33 grupos de cinco nodos cubren las 20 categorías; tras el
+reparto, su utilidad va de 91.06 a 107.04. La versión 1.0.0, que desempataba por posición en el
+archivo, entregaba N04, N13, N14, N03 y N05 con utilidad 92.58; desempatando por coeficiente, la
+cobertura es la misma y la utilidad sube a 99.58. La mejor de las 33 (107.04) no se alcanza porque
+selección y reparto se resuelven en secuencia (Sección~\ref{sec:formalizacion}).
+
+\paragraph{Traza del reparto.} La primera unidad va a N04 ($12.0\ln2=8.3178$), la segunda a N06
+($11.1\ln2=7.6939$), luego N14 (7.0008), N15 (6.5849) y N13 (5.7531). La sexta vuelve a N04
+($12.0(\ln3-\ln2)=4.8656$). Las 30 ganancias marginales aparecen en orden no creciente en
+\texttt{traza.md} y \texttt{traza\_reparto.csv}.
+
+\subsection{Caso de la profesora: variantes}
+
+Cada variante está en su subcarpeta de \texttt{resultados/entrada\_G2\_red\_15\_nodos/}, con
+\texttt{salida.json}, \texttt{traza.md}, \texttt{traza.json} y CSV. El análisis de cada una está en su
+sección; aquí, el resumen:
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.09\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright}p{0.28\linewidth}ccc}
+\cabecera \cab{Variante} & \cab{Decisión entregada} & \cab{Objetivo} & \cab{Utilidad} & \cab{ms} & \cab{Chequeos} \\
+Costos & Voraz modificado: N04, N09, N11, N03, N14, N15, N07 & $f=20$ ($f^*=20$); costo 16 de $L=16$ & 112.1765 & 0.039 & 15 de 15 \\
+Rondas & Uniforme 30 por ronda; concentrado 50-40-30-20-10 & Mismas fallas: 486.3461 contra 471.7843; nada sin gastar & 486.3461 & 0.171 & 43 de 43 \\
+Grafo & Aditivo: 8, 5, 6, 5, 6; competencia: 7, 5, 6, 5, 7 & $\gamma=0.1$; aditivo óptimo; competencia: voraz 89.4772, heurística $=$ óptimo & 92.0395 & 0.173 & 19 de 19 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El tiempo de costos es el del voraz modificado (0.028 ms) más el reparto; el de rondas, el de
+las cinco rondas de las dos políticas; el del grafo, la selección, el voraz aditivo y la heurística de la
+competencia. La utilidad del grafo es la de la competencia; la del caso aditivo es 104.3133.
+
+\subsection{Casos de control}\label{sec:controles}
+
+La guía pide, para cada caso de control, el resultado, el tiempo y la traza, con semilla fija, y el
+comando en el README. Están en \texttt{casos/control/} y su evidencia en \texttt{resultados/control/}
+(una carpeta por caso, con la solución base y la pieza que le corresponde). Cada archivo declara las
+piezas que le tocan (\texttt{"variantes"}) y los números que debe reproducir
+(\texttt{"control\_esperado"}); la verificación de cada pieza los compara y el programa termina con
+error si alguno no coincide. Se corren todos con
+
+\begin{center}
+\texttt{python src/ejecutar\_casos.py --casos casos/control --salida resultados/control}
+\end{center}
+
+\noindent o uno por uno, con \texttt{--casos casos/control/<archivo>.json} (los comandos están en el
+README).
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.2\linewidth}>{\raggedright}p{0.48\linewidth}cc}
+\cabecera \cab{Caso} & \cab{Resultado} & \cab{Tiempo} & \cab{Esperados} \\
+control\_costos & Voraz por razón $\{$N1, N3$\}$ con $f=3$; mejor individual N2 con $f=10$; se entrega $\{$N2$\}$, el óptimo (Sección~\ref{sec:control-costos}) & 0.009 ms & 11 de 11 \\
+control\_rondas & Semilla 36923, $q=0.3$: uniforme 80 contra concentrado 77, con arrastre de 4 y de 1 + 5 unidades; Monte Carlo: el concentrado rinde más desde $q=0.2$ (Sección~\ref{sec:control-rondas}) & 0.038 ms & 14 de 14 \\
+control\_vecinos (el de la guía) & Competencia: voraz (2, 0) con 7, óptimo (0, 2) con 9, heurística 9; aditivo (1, 1) con 13, óptimo & 0.023 ms & 9 de 9 \\
+control\_vecinos\_\allowbreak aditivo & Estrella: voraz con bonos C = 1, H1 = 2, H2 = 1, H3 = 1 con 26, el único óptimo; el reparto base vale 25 & 0.049 ms & 3 de 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Los tiempos son la mediana de 5 ejecuciones de la pieza (sin trazas). Las trazas están en
+\texttt{traza.md} (para leer) y en \texttt{traza.json} y CSV (para máquinas). La solución base corre en
+los cuatro casos y cumple sus 12 chequeos.
+
+\subsection{Datos de prueba de la segunda entrega}\label{sec:datos-prueba}
+
+Los archivos de prueba del grupo 2 (\texttt{variante\_1}, \texttt{variante\_2} y \texttt{variante\_3},
+con 10 nodos cada uno) vienen en otro formato y no traen el resultado. Están sin modificar en
+\texttt{casos/segunda\_entrega/g2/} y se ejecutan con \texttt{python src/segunda\_entrega.py}, que traduce
+la entrada y usa los mismos algoritmos; la traza queda en \texttt{resultados/segunda\_entrega/}. Ahí
+$f(A)$ es la cantidad de elementos distintos de \texttt{cubre}, las utilidades vienen como tabla de
+valores $u(0), u(1), \dots$ y las fallas de las rondas vienen fijadas. En el caso aditivo, cada unidad de
+$i$ le suma $\gamma\,h(x_i)$ a cada vecino, con $h$ cóncava y creciente dada en el archivo; entonces
+$v_i(x)=u_i(x)-u_i(0)+\gamma s_i\,(h(x)-h(0))$ sigue siendo cóncava y el Teorema~\ref{teo:aditivo} vale
+igual.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}}
+\cabecera \cab{Archivo} & \cab{Resultado} \\
+variante\_1 (costos, $W=12$) & El voraz por razón toma N01 y N08 (razón 1.5), N05 (0.8) y N02 (0.67): $f=12$ con costo 12, todos los elementos; el mejor individual (N05, $f=4$) no gana. Es el óptimo (exacto sobre 216 grupos factibles); 65 evaluaciones \\
+variante\_2 (rondas, $T=3$, $k=4$, $B=15$) & En la ronda 1 los elegidos N01--N04 solo pueden recibir 1 cada uno: el uniforme (5) arrastra 1 y el concentrado (7) arrastra 3. Uniforme: 30 + 143 + 171 = 344; concentrado: 30 + 178 + 118 = 326; gana el uniforme \\
+variante\_3, aditivo ($B=8$, $\gamma=1$) & Voraz con bonos: N05 = 2 y una unidad a N02, N03, N04, N07, N08 y N09, con 118, igual a la programación dinámica; ignorar el grafo da 116 \\
+variante\_3, competencia ($B=2$, $\gamma=1$) & El voraz da N10 = 2 con 16 (12 + 4); la heurística elige el conjunto independiente por potencial, N09 = 2 con 18, que es el óptimo (66 repartos) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Caso de la profesora: comparación con la utilidad de los coeficientes}
+
+En \texttt{resultados/entrada\_G2\_red\_15\_nodos/modelo\_coeficientes/} está el mismo caso resuelto
+con la utilidad conjunta $F$ de la Sección~\ref{sec:coeficientes}, que usa solo los coeficientes:
+el voraz elige N10, N04, N12, N06 y N08 y reparte 7-6-6-6-5 con utilidad 112.6900, igual al óptimo
+por programación dinámica y por fuerza bruta (6 de 6 chequeos, 0.089 ms). Ese grupo cubre 15 de
+las 20 categorías. La solución base cubre las 20 con utilidad 99.5821: cada modelo gana en su propio
+criterio, y el análisis de por qué el informe usa la cobertura está en la Sección~\ref{sec:coeficientes}.
+
+\subsection{Casos sintéticos de ejemplo}
+
+Casos de \texttt{casos/ejemplos/}, generados con semilla fija (\texttt{src/generar\_casos\_ejemplo.py}):
+
+\begin{center}
+\begin{tabular}{lrrrrlrr}
+\cabecera \cab{Caso} & \cab{$N$} & \cab{$k$} & \cab{$B$} & \cab{$f$} & \cab{Razón vs. óptimo} & \cab{Utilidad} & \cab{ms} \\
+ej00\_tres\_nodos & 3 & 2 & 6 & 5 & 0.8333 (5/6) & 14.0511 & 0.005 \\
+ej01\_pequeno & 8 & 3 & 20 & 11 & 1.0000 & 55.3778 & 0.009 \\
+ej02\_pequeno\_caps & 10 & 4 & 25 & 18 & 0.9474 (18/19) & 34.1613 & 0.011 \\
+ej03\_mediano & 14 & 5 & 40 & 39 & 1.0000 & 80.4221 & 0.020 \\
+ej04\_grande & 500 & 20 & 2000 & 400 & no se calcula & 1221.8066 & 1.653 \\
+ej05\_grande\_caps & 2000 & 40 & 10000 & 800 & no se calcula & 955.9874 & 10.117 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{l>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\cabecera \cab{Caso} & \cab{Costos: $f$ ($f^*$), costo de $L$} & \cab{Rondas: uniforme / concentrado (sin gastar)} & \cab{Grafo: aditivo; competencia voraz / heurística} \\
+ej00\_tres\_nodos & 6 (6), 7 de 8 & 45.53 / 42.13 (6 / 6) & 14.65; 13.23 / 13.23 \\
+ej01\_pequeno & 12 (12), 9 de 9 & 262.74 / 230.71 (0 / 0) & 56.68; 53.43 / 53.43 \\
+ej02\_pequeno\_caps & 17 (19), 9 de 11 & 181.57 / 181.57 (26 / 26) & 38.96; 26.69 / 28.86 \\
+ej03\_mediano & 41 (43), 13 de 15 & 455.23 / 416.95 (0 / 0) & 87.79; 74.21 / 74.21 \\
+ej04\_grande & 400, 61 de 61 & 5892.88 / 5739.50 (0 / 0) & 1221.81; 1221.81 / 1221.81 \\
+ej05\_grande\_caps & 800, 122 de 122 & 4953.51 / 4953.51 (47\,922 / 47\,922) & 960.49; 949.94 / 949.94 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Todos cumplen todos sus chequeos. En ej04 y ej05 los óptimos no se calculan (demasiado grandes), pero
+el voraz cubre todo el universo (400 y 800 categorías), así que ahí también es óptimo. En los casos con
+óptimo calculado, la menor razón de la selección base es 0.8333, muy por encima de 0.632, y la del
+voraz modificado con costos es $17/19=0.89$, por encima de 0.316. En las rondas gana el uniforme o
+empatan: en ej02 y ej05 el propio caso trae topes por nodo y por ronda (entre 5 y 15 unidades), que
+limitan igual a las dos políticas (en ej05, 40 nodos no pueden absorber $B=10\,000$ por ronda). En el
+grafo, el caso aditivo coincide con la programación dinámica cuando se puede calcular, y en ej02 la
+heurística de la competencia mejora al voraz (28.86 contra 26.69) y llega al óptimo exacto.
