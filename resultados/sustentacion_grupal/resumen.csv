@@ -1,0 +1,2 @@
+caso,N,k,B,f_voraz,f_optimo,razon_vs_optimo,utilidad_total,t_seleccion_s,t_reparto_s,t_total_s,restricciones_ok
+control_vecinos,2,2,2,2,2,1.0000,11.000000,0.000003,0.000004,0.000007,True

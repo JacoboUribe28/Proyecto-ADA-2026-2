@@ -1,0 +1,2 @@
+caso,variante,decision,objetivo,utilidad,t_total_s,restricciones_ok
+control_vecinos,vecinos,competencia: A=0 B=2,"gamma = 1; aditivo 13.0000 (óptimo 13.0000); competencia voraz (A=2, B=0) = 7.0000, heurística (A=0, B=2) = 9.0000, óptimo (A=0, B=2) = 9.0000",9.000000,0.000065,True

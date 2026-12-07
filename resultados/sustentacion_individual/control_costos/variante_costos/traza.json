@@ -1,0 +1,231 @@
+{
+  "version": "3.0.0",
+  "caso": "control_costos",
+  "variante": "costos",
+  "voraz_por_razon": [
+    {
+      "iteracion": 1,
+      "candidato": "N1",
+      "ganancia": 2,
+      "costo": 1,
+      "razon": 2.0,
+      "decision": "agregado",
+      "costo_acumulado": 1,
+      "f_acumulada": 2,
+      "categorias_nuevas": [
+        "K01",
+        "K02"
+      ],
+      "candidatos": {
+        "N1": {
+          "ganancia": 2,
+          "razon": 2.0
+        },
+        "N2": {
+          "ganancia": 10,
+          "razon": 1.0
+        },
+        "N3": {
+          "ganancia": 2,
+          "razon": 1.0
+        }
+      }
+    },
+    {
+      "iteracion": 2,
+      "candidato": "N2",
+      "ganancia": 10,
+      "costo": 10,
+      "razon": 1.0,
+      "decision": "descartado",
+      "costo_acumulado": 1,
+      "f_acumulada": 2,
+      "categorias_nuevas": [],
+      "candidatos": {
+        "N2": {
+          "ganancia": 10,
+          "razon": 1.0
+        },
+        "N3": {
+          "ganancia": 1,
+          "razon": 0.5
+        }
+      }
+    },
+    {
+      "iteracion": 3,
+      "candidato": "N3",
+      "ganancia": 1,
+      "costo": 2,
+      "razon": 0.5,
+      "decision": "agregado",
+      "costo_acumulado": 3,
+      "f_acumulada": 3,
+      "categorias_nuevas": [
+        "K13"
+      ],
+      "candidatos": {
+        "N3": {
+          "ganancia": 1,
+          "razon": 0.5
+        }
+      }
+    }
+  ],
+  "mejor_individual": {
+    "nodo": "N2",
+    "f": 10,
+    "costo": 10
+  },
+  "entregado": {
+    "seleccion": [
+      "N2"
+    ],
+    "f": 10,
+    "eleccion": "mejor individual"
+  },
+  "reparto": [
+    {
+      "unidad": 1,
+      "nodo": "N2",
+      "ganancia": 5.545177444479562,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 2,
+      "nodo": "N2",
+      "ganancia": 3.243720864865316,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 3,
+      "nodo": "N2",
+      "ganancia": 2.3014565796142463,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 4,
+      "nodo": "N2",
+      "ganancia": 1.7851484105136777,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 5,
+      "nodo": "N2",
+      "ganancia": 1.4585724543516374,
+      "unidades_del_nodo": 5
+    },
+    {
+      "unidad": 6,
+      "nodo": "N2",
+      "ganancia": 1.2332054386180662,
+      "unidades_del_nodo": 6
+    }
+  ],
+  "verificacion": {
+    "costo de A <= L": {
+      "cumple": true,
+      "detalle": "costo = 10, L = 10"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) reportada = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "10 vs 10"
+    },
+    "razones del voraz no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "entregado = mejor entre voraz por razón e individual": {
+      "cumple": true,
+      "detalle": "max(3, 10) = 10"
+    },
+    "evaluaciones = N'(N'+1)/2 + N'": {
+      "cumple": true,
+      "detalle": "9 con N' = 3"
+    },
+    "garantía f(entregado) >= (1/2)(1 - 1/e) f*": {
+      "cumple": true,
+      "detalle": "10 >= 3.1606"
+    },
+    "x_i entero >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "x_i = 0 si el nodo no participa": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "suma de x_i <= B": {
+      "cumple": true,
+      "detalle": "suma = 6, B = 6"
+    },
+    "utilidad recalculada coincide": {
+      "cumple": true,
+      "detalle": "15.567281 vs 15.567281"
+    },
+    "ganancias del reparto no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la concavidad"
+    },
+    "ninguna transferencia de una unidad mejora el reparto": {
+      "cumple": true,
+      "detalle": "mejor cambio = 0.00e+00"
+    },
+    "no sobra presupuesto que algún nodo aproveche": {
+      "cumple": true,
+      "detalle": "sobran 0 unidades"
+    },
+    "reparto voraz = programación dinámica": {
+      "cumple": true,
+      "detalle": "15.567281 vs 15.567281"
+    },
+    "control: voraz_por_razon.seleccion": {
+      "cumple": true,
+      "detalle": "esperado ['N1', 'N3'], obtenido ['N1', 'N3']"
+    },
+    "control: voraz_por_razon.f": {
+      "cumple": true,
+      "detalle": "esperado 3, obtenido 3"
+    },
+    "control: voraz_por_razon.costo": {
+      "cumple": true,
+      "detalle": "esperado 3, obtenido 3"
+    },
+    "control: mejor_individual.nodo": {
+      "cumple": true,
+      "detalle": "esperado N2, obtenido N2"
+    },
+    "control: mejor_individual.f": {
+      "cumple": true,
+      "detalle": "esperado 10, obtenido 10"
+    },
+    "control: mejor_individual.costo": {
+      "cumple": true,
+      "detalle": "esperado 10, obtenido 10"
+    },
+    "control: eleccion": {
+      "cumple": true,
+      "detalle": "esperado mejor individual, obtenido mejor individual"
+    },
+    "control: seleccion": {
+      "cumple": true,
+      "detalle": "esperado ['N2'], obtenido ['N2']"
+    },
+    "control: f": {
+      "cumple": true,
+      "detalle": "esperado 10, obtenido 10"
+    },
+    "control: costo": {
+      "cumple": true,
+      "detalle": "esperado 10, obtenido 10"
+    },
+    "control: f_optimo": {
+      "cumple": true,
+      "detalle": "esperado 10, obtenido 10"
+    }
+  }
+}

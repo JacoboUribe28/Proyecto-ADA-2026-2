@@ -1,0 +1,810 @@
+{
+  "version": "3.0.0",
+  "caso": "control_rondas",
+  "variante": "rondas",
+  "caidos_por_ronda": {
+    "1": [],
+    "2": [
+      "R3",
+      "R4"
+    ],
+    "3": [
+      "R1",
+      "R3",
+      "R4"
+    ],
+    "4": []
+  },
+  "politicas": {
+    "uniforme": [
+      {
+        "ronda": 1,
+        "caidos": [],
+        "elegibles": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "plan_b_t": 5,
+        "arrastre_entra": 0,
+        "disponible_a_t": 5,
+        "seleccion": [
+          {
+            "paso": 1,
+            "elegido": "R1",
+            "ganancia": 2,
+            "f_acumulada": 2,
+            "ganancias_candidatos": {
+              "R1": 2,
+              "R2": 2,
+              "R3": 2,
+              "R4": 2
+            }
+          },
+          {
+            "paso": 2,
+            "elegido": "R3",
+            "ganancia": 2,
+            "f_acumulada": 4,
+            "ganancias_candidatos": {
+              "R2": 1,
+              "R3": 2,
+              "R4": 1
+            }
+          }
+        ],
+        "reparto": [
+          {
+            "unidad": 1,
+            "nodo": "R1",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          },
+          {
+            "unidad": 2,
+            "nodo": "R1",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 2,
+            "tope": 5
+          },
+          {
+            "unidad": 3,
+            "nodo": "R1",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 3,
+            "tope": 5
+          },
+          {
+            "unidad": 4,
+            "nodo": "R1",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 4,
+            "tope": 5
+          },
+          {
+            "unidad": 5,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          }
+        ],
+        "gastado_s_t": 5,
+        "arrastre_sale": 0,
+        "utilidad": 22.0
+      },
+      {
+        "ronda": 2,
+        "caidos": [
+          "R3",
+          "R4"
+        ],
+        "elegibles": [
+          "R1",
+          "R2"
+        ],
+        "plan_b_t": 5,
+        "arrastre_entra": 0,
+        "disponible_a_t": 5,
+        "seleccion": [
+          {
+            "paso": 1,
+            "elegido": "R1",
+            "ganancia": 2,
+            "f_acumulada": 2,
+            "ganancias_candidatos": {
+              "R1": 2,
+              "R2": 2
+            }
+          },
+          {
+            "paso": 2,
+            "elegido": "R2",
+            "ganancia": 1,
+            "f_acumulada": 3,
+            "ganancias_candidatos": {
+              "R2": 1
+            }
+          }
+        ],
+        "reparto": [
+          {
+            "unidad": 1,
+            "nodo": "R1",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 1,
+            "tope": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "R2",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          },
+          {
+            "unidad": 3,
+            "nodo": "R2",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 2,
+            "tope": 5
+          },
+          {
+            "unidad": 4,
+            "nodo": "R2",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 3,
+            "tope": 5
+          },
+          {
+            "unidad": 5,
+            "nodo": "R2",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 4,
+            "tope": 5
+          }
+        ],
+        "gastado_s_t": 5,
+        "arrastre_sale": 0,
+        "utilidad": 21.0
+      },
+      {
+        "ronda": 3,
+        "caidos": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "elegibles": [
+          "R2"
+        ],
+        "plan_b_t": 5,
+        "arrastre_entra": 0,
+        "disponible_a_t": 5,
+        "seleccion": [
+          {
+            "paso": 1,
+            "elegido": "R2",
+            "ganancia": 2,
+            "f_acumulada": 2,
+            "ganancias_candidatos": {
+              "R2": 2
+            }
+          }
+        ],
+        "reparto": [
+          {
+            "unidad": 1,
+            "nodo": "R2",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 1,
+            "tope": 1
+          }
+        ],
+        "gastado_s_t": 1,
+        "arrastre_sale": 4,
+        "utilidad": 5.0
+      },
+      {
+        "ronda": 4,
+        "caidos": [],
+        "elegibles": [
+          "R3",
+          "R4"
+        ],
+        "plan_b_t": 5,
+        "arrastre_entra": 4,
+        "disponible_a_t": 9,
+        "seleccion": [
+          {
+            "paso": 1,
+            "elegido": "R3",
+            "ganancia": 2,
+            "f_acumulada": 2,
+            "ganancias_candidatos": {
+              "R3": 2,
+              "R4": 2
+            }
+          },
+          {
+            "paso": 2,
+            "elegido": "R4",
+            "ganancia": 1,
+            "f_acumulada": 3,
+            "ganancias_candidatos": {
+              "R4": 1
+            }
+          }
+        ],
+        "reparto": [
+          {
+            "unidad": 1,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 1,
+            "tope": 4
+          },
+          {
+            "unidad": 2,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 2,
+            "tope": 4
+          },
+          {
+            "unidad": 3,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 3,
+            "tope": 4
+          },
+          {
+            "unidad": 4,
+            "nodo": "R4",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          },
+          {
+            "unidad": 5,
+            "nodo": "R4",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 2,
+            "tope": 5
+          },
+          {
+            "unidad": 6,
+            "nodo": "R3",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 4,
+            "tope": 4
+          },
+          {
+            "unidad": 7,
+            "nodo": "R4",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 3,
+            "tope": 5
+          },
+          {
+            "unidad": 8,
+            "nodo": "R4",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 4,
+            "tope": 5
+          },
+          {
+            "unidad": 9,
+            "nodo": "R4",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 5,
+            "tope": 5
+          }
+        ],
+        "gastado_s_t": 9,
+        "arrastre_sale": 0,
+        "utilidad": 32.0
+      }
+    ],
+    "concentrado": [
+      {
+        "ronda": 1,
+        "caidos": [],
+        "elegibles": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "plan_b_t": 8,
+        "arrastre_entra": 0,
+        "disponible_a_t": 8,
+        "seleccion": [
+          {
+            "paso": 1,
+            "elegido": "R1",
+            "ganancia": 2,
+            "f_acumulada": 2,
+            "ganancias_candidatos": {
+              "R1": 2,
+              "R2": 2,
+              "R3": 2,
+              "R4": 2
+            }
+          },
+          {
+            "paso": 2,
+            "elegido": "R3",
+            "ganancia": 2,
+            "f_acumulada": 4,
+            "ganancias_candidatos": {
+              "R2": 1,
+              "R3": 2,
+              "R4": 1
+            }
+          }
+        ],
+        "reparto": [
+          {
+            "unidad": 1,
+            "nodo": "R1",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          },
+          {
+            "unidad": 2,
+            "nodo": "R1",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 2,
+            "tope": 5
+          },
+          {
+            "unidad": 3,
+            "nodo": "R1",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 3,
+            "tope": 5
+          },
+          {
+            "unidad": 4,
+            "nodo": "R1",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 4,
+            "tope": 5
+          },
+          {
+            "unidad": 5,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          },
+          {
+            "unidad": 6,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 2,
+            "tope": 5
+          },
+          {
+            "unidad": 7,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 3,
+            "tope": 5
+          },
+          {
+            "unidad": 8,
+            "nodo": "R1",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 5,
+            "tope": 5
+          }
+        ],
+        "gastado_s_t": 8,
+        "arrastre_sale": 0,
+        "utilidad": 33.0
+      },
+      {
+        "ronda": 2,
+        "caidos": [
+          "R3",
+          "R4"
+        ],
+        "elegibles": [
+          "R2"
+        ],
+        "plan_b_t": 6,
+        "arrastre_entra": 0,
+        "disponible_a_t": 6,
+        "seleccion": [
+          {
+            "paso": 1,
+            "elegido": "R2",
+            "ganancia": 2,
+            "f_acumulada": 2,
+            "ganancias_candidatos": {
+              "R2": 2
+            }
+          }
+        ],
+        "reparto": [
+          {
+            "unidad": 1,
+            "nodo": "R2",
+            "ganancia": 5.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          },
+          {
+            "unidad": 2,
+            "nodo": "R2",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 2,
+            "tope": 5
+          },
+          {
+            "unidad": 3,
+            "nodo": "R2",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 3,
+            "tope": 5
+          },
+          {
+            "unidad": 4,
+            "nodo": "R2",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 4,
+            "tope": 5
+          },
+          {
+            "unidad": 5,
+            "nodo": "R2",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 5,
+            "tope": 5
+          }
+        ],
+        "gastado_s_t": 5,
+        "arrastre_sale": 1,
+        "utilidad": 19.0
+      },
+      {
+        "ronda": 3,
+        "caidos": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "elegibles": [],
+        "plan_b_t": 4,
+        "arrastre_entra": 1,
+        "disponible_a_t": 5,
+        "seleccion": [],
+        "reparto": [],
+        "gastado_s_t": 0,
+        "arrastre_sale": 5,
+        "utilidad": 0.0
+      },
+      {
+        "ronda": 4,
+        "caidos": [],
+        "elegibles": [
+          "R3",
+          "R4"
+        ],
+        "plan_b_t": 2,
+        "arrastre_entra": 5,
+        "disponible_a_t": 7,
+        "seleccion": [
+          {
+            "paso": 1,
+            "elegido": "R3",
+            "ganancia": 2,
+            "f_acumulada": 2,
+            "ganancias_candidatos": {
+              "R3": 2,
+              "R4": 2
+            }
+          },
+          {
+            "paso": 2,
+            "elegido": "R4",
+            "ganancia": 1,
+            "f_acumulada": 3,
+            "ganancias_candidatos": {
+              "R4": 1
+            }
+          }
+        ],
+        "reparto": [
+          {
+            "unidad": 1,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 1,
+            "tope": 2
+          },
+          {
+            "unidad": 2,
+            "nodo": "R3",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 2,
+            "tope": 2
+          },
+          {
+            "unidad": 3,
+            "nodo": "R4",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 1,
+            "tope": 5
+          },
+          {
+            "unidad": 4,
+            "nodo": "R4",
+            "ganancia": 4.0,
+            "unidades_del_nodo": 2,
+            "tope": 5
+          },
+          {
+            "unidad": 5,
+            "nodo": "R4",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 3,
+            "tope": 5
+          },
+          {
+            "unidad": 6,
+            "nodo": "R4",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 4,
+            "tope": 5
+          },
+          {
+            "unidad": 7,
+            "nodo": "R4",
+            "ganancia": 3.0,
+            "unidades_del_nodo": 5,
+            "tope": 5
+          }
+        ],
+        "gastado_s_t": 7,
+        "arrastre_sale": 0,
+        "utilidad": 25.0
+      }
+    ]
+  },
+  "verificacion": {
+    "[uniforme] |A| = k (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] nodos de A válidos, sin repetir y elegibles (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] f(A) de la traza = f(A) recalculada (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ganancias de la selección no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] garantía f(voraz) >= (1 - 1/e) f(óptimo) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] k_t = min(k, |E_t|) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] x_i entero >= 0 (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] x_i = 0 si el nodo no participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] suma de x_i <= B (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] x_i <= tope de la ronda (presupuesto restante R_i(t)) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] utilidad recalculada coincide (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ganancias del reparto no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ninguna transferencia de una unidad mejora el reparto (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] no sobra presupuesto que algún nodo aproveche (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] reparto voraz = programación dinámica (con topes) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ningún caído participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] plan de gasto según la política y con suma B": {
+      "cumple": true,
+      "detalle": "plan = [5, 5, 5, 5], B = 20"
+    },
+    "[uniforme] arrastre: a_t = b_t + c_(t-1) y c_t = a_t - s_t >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[uniforme] gastado + sin gastar al final = B": {
+      "cumple": true,
+      "detalle": "20 + 0 = 20"
+    },
+    "[uniforme] ningún nodo gasta más que su presupuesto total": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[uniforme] presupuesto restante = total - gastado, y >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] |A| = k (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] nodos de A válidos, sin repetir y elegibles (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] f(A) de la traza = f(A) recalculada (en cada ronda)": {
+      "cumple": true,
+      "detalle": "3 de 3 rondas"
+    },
+    "[concentrado] ganancias de la selección no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "3 de 3 rondas"
+    },
+    "[concentrado] garantía f(voraz) >= (1 - 1/e) f(óptimo) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] k_t = min(k, |E_t|) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] x_i entero >= 0 (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] x_i = 0 si el nodo no participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] suma de x_i <= B (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] x_i <= tope de la ronda (presupuesto restante R_i(t)) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] utilidad recalculada coincide (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] ganancias del reparto no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "3 de 3 rondas"
+    },
+    "[concentrado] ninguna transferencia de una unidad mejora el reparto (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] no sobra presupuesto que algún nodo aproveche (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] reparto voraz = programación dinámica (con topes) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] ningún caído participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] plan de gasto según la política y con suma B": {
+      "cumple": true,
+      "detalle": "plan = [8, 6, 4, 2], B = 20"
+    },
+    "[concentrado] arrastre: a_t = b_t + c_(t-1) y c_t = a_t - s_t >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] gastado + sin gastar al final = B": {
+      "cumple": true,
+      "detalle": "20 + 0 = 20"
+    },
+    "[concentrado] ningún nodo gasta más que su presupuesto total": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] presupuesto restante = total - gastado, y >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "las fallas salen de la semilla (mismas en las dos políticas)": {
+      "cumple": true,
+      "detalle": "semilla 36923"
+    },
+    "control: caidos_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado {'1': [], '2': ['R3', 'R4'], '3': ['R1', 'R3', 'R4'], '4': []}, obtenido {'1': [], '2': ['R3', 'R4'], '3': ['R1', 'R3', 'R4'], '4': []}"
+    },
+    "control: uniforme.plan": {
+      "cumple": true,
+      "detalle": "esperado [5, 5, 5, 5], obtenido [5, 5, 5, 5]"
+    },
+    "control: uniforme.gastado_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [5, 5, 1, 9], obtenido [5, 5, 1, 9]"
+    },
+    "control: uniforme.arrastre_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [0, 0, 4, 0], obtenido [0, 0, 4, 0]"
+    },
+    "control: uniforme.utilidad_total": {
+      "cumple": true,
+      "detalle": "esperado 80, obtenido 80.0"
+    },
+    "control: uniforme.gastado_total": {
+      "cumple": true,
+      "detalle": "esperado 20, obtenido 20"
+    },
+    "control: uniforme.sin_gastar_final": {
+      "cumple": true,
+      "detalle": "esperado 0, obtenido 0"
+    },
+    "control: concentrado.plan": {
+      "cumple": true,
+      "detalle": "esperado [8, 6, 4, 2], obtenido [8, 6, 4, 2]"
+    },
+    "control: concentrado.gastado_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [8, 5, 0, 7], obtenido [8, 5, 0, 7]"
+    },
+    "control: concentrado.arrastre_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [0, 1, 5, 0], obtenido [0, 1, 5, 0]"
+    },
+    "control: concentrado.utilidad_total": {
+      "cumple": true,
+      "detalle": "esperado 77, obtenido 77.0"
+    },
+    "control: concentrado.gastado_total": {
+      "cumple": true,
+      "detalle": "esperado 20, obtenido 20"
+    },
+    "control: concentrado.sin_gastar_final": {
+      "cumple": true,
+      "detalle": "esperado 0, obtenido 0"
+    },
+    "control: gana": {
+      "cumple": true,
+      "detalle": "esperado uniforme, obtenido uniforme"
+    }
+  }
+}

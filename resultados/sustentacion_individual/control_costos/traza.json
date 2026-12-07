@@ -1,0 +1,117 @@
+{
+  "version": "3.0.0",
+  "caso": "control_costos",
+  "seleccion": [
+    {
+      "paso": 1,
+      "elegido": "N2",
+      "ganancia": 10,
+      "categorias_nuevas": [
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12"
+      ],
+      "f_acumulada": 10,
+      "ganancias_candidatos": {
+        "N1": 2,
+        "N2": 10,
+        "N3": 2
+      }
+    }
+  ],
+  "reparto": [
+    {
+      "unidad": 1,
+      "nodo": "N2",
+      "ganancia": 5.545177444479562,
+      "unidades_del_nodo": 1
+    },
+    {
+      "unidad": 2,
+      "nodo": "N2",
+      "ganancia": 3.243720864865316,
+      "unidades_del_nodo": 2
+    },
+    {
+      "unidad": 3,
+      "nodo": "N2",
+      "ganancia": 2.3014565796142463,
+      "unidades_del_nodo": 3
+    },
+    {
+      "unidad": 4,
+      "nodo": "N2",
+      "ganancia": 1.7851484105136777,
+      "unidades_del_nodo": 4
+    },
+    {
+      "unidad": 5,
+      "nodo": "N2",
+      "ganancia": 1.4585724543516374,
+      "unidades_del_nodo": 5
+    },
+    {
+      "unidad": 6,
+      "nodo": "N2",
+      "ganancia": 1.2332054386180662,
+      "unidades_del_nodo": 6
+    }
+  ],
+  "verificacion": {
+    "|A| = k": {
+      "cumple": true,
+      "detalle": "|A| = 1, k = 1"
+    },
+    "nodos de A válidos y sin repetir": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "f(A) de la traza = f(A) recalculada": {
+      "cumple": true,
+      "detalle": "10 vs 10"
+    },
+    "ganancias de la selección no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la submodularidad"
+    },
+    "garantía f(voraz) >= (1 - 1/e) f(óptimo)": {
+      "cumple": true,
+      "detalle": "10 >= 6.3212"
+    },
+    "x_i entero >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "x_i = 0 si el nodo no participa": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "suma de x_i <= B": {
+      "cumple": true,
+      "detalle": "suma = 6, B = 6"
+    },
+    "utilidad recalculada coincide": {
+      "cumple": true,
+      "detalle": "15.567281 vs 15.567281"
+    },
+    "ganancias del reparto no crecientes": {
+      "cumple": true,
+      "detalle": "consecuencia de la concavidad"
+    },
+    "ninguna transferencia de una unidad mejora el reparto": {
+      "cumple": true,
+      "detalle": "mejor cambio = 0.00e+00"
+    },
+    "no sobra presupuesto que algún nodo aproveche": {
+      "cumple": true,
+      "detalle": "sobran 0 unidades"
+    }
+  }
+}

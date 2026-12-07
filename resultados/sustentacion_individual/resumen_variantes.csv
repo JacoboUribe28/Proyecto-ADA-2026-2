@@ -1,0 +1,2 @@
+caso,variante,decision,objetivo,utilidad,t_total_s,restricciones_ok
+control_costos,costos,N2,"voraz por razón {N1, N3} f = 3; mejor individual {N2} f = 10; se devuelve {N2} (mejor individual) f = 10 (óptimo 10); costo 10 de L = 10",15.567281,0.000032,True

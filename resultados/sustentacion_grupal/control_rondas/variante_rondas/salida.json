@@ -1,0 +1,740 @@
+{
+  "version_codigo": "3.0.0",
+  "variante": "T rondas con fallas de probabilidad q",
+  "nombre": "control_rondas",
+  "N": 4,
+  "k": 2,
+  "T": 4,
+  "q": 0.3,
+  "B_total": 20,
+  "B_por_ronda_del_caso": 5,
+  "semilla_fallas": 36923,
+  "origen_T_y_q": "dado en el archivo de entrada",
+  "origen_B_total": "dado en el archivo de entrada (presupuesto_total_rondas_B)",
+  "origen_presupuesto_total": "dado en el archivo de entrada (presupuesto_ruido_total_por_nodo), igual para todos los nodos",
+  "origen_fallas": "simuladas: en cada ronda cada nodo está caído con probabilidad q = 0.3, independiente de las demás rondas (semilla 36923)",
+  "presupuesto_total_por_nodo": {
+    "R1": 5,
+    "R2": 5,
+    "R3": 5,
+    "R4": 5
+  },
+  "utilidad_individual": "propia de cada nodo",
+  "origen_categorias": "dadas en el archivo de entrada (campo cobertura)",
+  "reglas": {
+    "uniforme": "b_t = floor(B/T) para t < T",
+    "concentrado": "b_t = floor(B (T - t + 1) / S), S = T(T+1)/2, para t < T",
+    "ultima_ronda": "b_T = B - (b_1 + ... + b_(T-1))",
+    "arrastre": "a_t = b_t + c_(t-1); c_t = a_t - s_t pasa a la ronda siguiente; c_T queda sin gastar"
+  },
+  "caidos_por_ronda": {
+    "1": [],
+    "2": [
+      "R3",
+      "R4"
+    ],
+    "3": [
+      "R1",
+      "R3",
+      "R4"
+    ],
+    "4": []
+  },
+  "politicas": {
+    "uniforme": {
+      "plan": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "rondas": [
+        {
+          "ronda": 1,
+          "caidos": [],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 4,
+          "k_t": 2,
+          "seleccion": [
+            "R1",
+            "R3"
+          ],
+          "f": 4,
+          "f_opt": 4,
+          "plan_b_t": 5,
+          "arrastre_entra": 0,
+          "disponible_a_t": 5,
+          "reparto": {
+            "R1": 4,
+            "R3": 1
+          },
+          "tope_de_la_ronda": {
+            "R1": 5,
+            "R3": 5
+          },
+          "gastado_s_t": 5,
+          "arrastre_sale": 0,
+          "utilidad": 22.0,
+          "cumple": true
+        },
+        {
+          "ronda": 2,
+          "caidos": [
+            "R3",
+            "R4"
+          ],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 2,
+          "k_t": 2,
+          "seleccion": [
+            "R1",
+            "R2"
+          ],
+          "f": 3,
+          "f_opt": 3,
+          "plan_b_t": 5,
+          "arrastre_entra": 0,
+          "disponible_a_t": 5,
+          "reparto": {
+            "R1": 1,
+            "R2": 4
+          },
+          "tope_de_la_ronda": {
+            "R1": 1,
+            "R2": 5
+          },
+          "gastado_s_t": 5,
+          "arrastre_sale": 0,
+          "utilidad": 21.0,
+          "cumple": true
+        },
+        {
+          "ronda": 3,
+          "caidos": [
+            "R1",
+            "R3",
+            "R4"
+          ],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 1,
+          "k_t": 1,
+          "seleccion": [
+            "R2"
+          ],
+          "f": 2,
+          "f_opt": 2,
+          "plan_b_t": 5,
+          "arrastre_entra": 0,
+          "disponible_a_t": 5,
+          "reparto": {
+            "R2": 1
+          },
+          "tope_de_la_ronda": {
+            "R2": 1
+          },
+          "gastado_s_t": 1,
+          "arrastre_sale": 4,
+          "utilidad": 5.0,
+          "cumple": true
+        },
+        {
+          "ronda": 4,
+          "caidos": [],
+          "vivos_sin_presupuesto": [
+            "R1",
+            "R2"
+          ],
+          "elegibles": 2,
+          "k_t": 2,
+          "seleccion": [
+            "R3",
+            "R4"
+          ],
+          "f": 3,
+          "f_opt": 3,
+          "plan_b_t": 5,
+          "arrastre_entra": 4,
+          "disponible_a_t": 9,
+          "reparto": {
+            "R3": 4,
+            "R4": 5
+          },
+          "tope_de_la_ronda": {
+            "R3": 4,
+            "R4": 5
+          },
+          "gastado_s_t": 9,
+          "arrastre_sale": 0,
+          "utilidad": 32.0,
+          "cumple": true
+        }
+      ],
+      "totales": {
+        "utilidad": 80.0,
+        "f_suma": 12,
+        "f_suma_optima": 12,
+        "gastado": 20,
+        "sin_gastar_al_final": 0,
+        "restante_final": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0
+        }
+      },
+      "tiempo_s": 0.00013559999933931977,
+      "restricciones_ok": true
+    },
+    "concentrado": {
+      "plan": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "rondas": [
+        {
+          "ronda": 1,
+          "caidos": [],
+          "vivos_sin_presupuesto": [],
+          "elegibles": 4,
+          "k_t": 2,
+          "seleccion": [
+            "R1",
+            "R3"
+          ],
+          "f": 4,
+          "f_opt": 4,
+          "plan_b_t": 8,
+          "arrastre_entra": 0,
+          "disponible_a_t": 8,
+          "reparto": {
+            "R1": 5,
+            "R3": 3
+          },
+          "tope_de_la_ronda": {
+            "R1": 5,
+            "R3": 5
+          },
+          "gastado_s_t": 8,
+          "arrastre_sale": 0,
+          "utilidad": 33.0,
+          "cumple": true
+        },
+        {
+          "ronda": 2,
+          "caidos": [
+            "R3",
+            "R4"
+          ],
+          "vivos_sin_presupuesto": [
+            "R1"
+          ],
+          "elegibles": 1,
+          "k_t": 1,
+          "seleccion": [
+            "R2"
+          ],
+          "f": 2,
+          "f_opt": 2,
+          "plan_b_t": 6,
+          "arrastre_entra": 0,
+          "disponible_a_t": 6,
+          "reparto": {
+            "R2": 5
+          },
+          "tope_de_la_ronda": {
+            "R2": 5
+          },
+          "gastado_s_t": 5,
+          "arrastre_sale": 1,
+          "utilidad": 19.0,
+          "cumple": true
+        },
+        {
+          "ronda": 3,
+          "caidos": [
+            "R1",
+            "R3",
+            "R4"
+          ],
+          "vivos_sin_presupuesto": [
+            "R2"
+          ],
+          "elegibles": 0,
+          "k_t": 0,
+          "seleccion": [],
+          "f": 0,
+          "f_opt": 0,
+          "plan_b_t": 4,
+          "arrastre_entra": 1,
+          "disponible_a_t": 5,
+          "reparto": {},
+          "tope_de_la_ronda": {},
+          "gastado_s_t": 0,
+          "arrastre_sale": 5,
+          "utilidad": 0.0,
+          "cumple": true
+        },
+        {
+          "ronda": 4,
+          "caidos": [],
+          "vivos_sin_presupuesto": [
+            "R1",
+            "R2"
+          ],
+          "elegibles": 2,
+          "k_t": 2,
+          "seleccion": [
+            "R3",
+            "R4"
+          ],
+          "f": 3,
+          "f_opt": 3,
+          "plan_b_t": 2,
+          "arrastre_entra": 5,
+          "disponible_a_t": 7,
+          "reparto": {
+            "R3": 2,
+            "R4": 5
+          },
+          "tope_de_la_ronda": {
+            "R3": 2,
+            "R4": 5
+          },
+          "gastado_s_t": 7,
+          "arrastre_sale": 0,
+          "utilidad": 25.0,
+          "cumple": true
+        }
+      ],
+      "totales": {
+        "utilidad": 77.0,
+        "f_suma": 9,
+        "f_suma_optima": 9,
+        "gastado": 20,
+        "sin_gastar_al_final": 0,
+        "restante_final": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0
+        }
+      },
+      "tiempo_s": 5.269999383017421e-05,
+      "restricciones_ok": true
+    }
+  },
+  "comparacion": {
+    "mismas_fallas": {
+      "utilidad_uniforme": 80.0,
+      "utilidad_concentrado": 77.0,
+      "diferencia_uniforme_menos_concentrado": 3.0,
+      "gana": "uniforme",
+      "sin_gastar_uniforme": 0,
+      "sin_gastar_concentrado": 0
+    },
+    "montecarlo": [
+      {
+        "q": 0.0,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 83.0,
+          "f_media": 16.0,
+          "sin_gastar_medio": 0.0
+        },
+        "concentrado": {
+          "utilidad_media": 81.0,
+          "f_media": 14.0,
+          "sin_gastar_medio": 0.0
+        },
+        "gana_uniforme": 200,
+        "gana_concentrado": 0,
+        "empates": 0
+      },
+      {
+        "q": 0.1,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 80.26,
+          "f_media": 14.72,
+          "sin_gastar_medio": 0.465
+        },
+        "concentrado": {
+          "utilidad_media": 80.3,
+          "f_media": 13.28,
+          "sin_gastar_medio": 0.13
+        },
+        "gana_uniforme": 125,
+        "gana_concentrado": 58,
+        "empates": 17
+      },
+      {
+        "q": 0.2,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 77.665,
+          "f_media": 13.94,
+          "sin_gastar_medio": 1.095
+        },
+        "concentrado": {
+          "utilidad_media": 78.565,
+          "f_media": 12.425,
+          "sin_gastar_medio": 0.515
+        },
+        "gana_uniforme": 96,
+        "gana_concentrado": 90,
+        "empates": 14
+      },
+      {
+        "q": 0.3,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 75.65,
+          "f_media": 12.95,
+          "sin_gastar_medio": 1.53
+        },
+        "concentrado": {
+          "utilidad_media": 76.75,
+          "f_media": 11.43,
+          "sin_gastar_medio": 0.795
+        },
+        "gana_uniforme": 92,
+        "gana_concentrado": 91,
+        "empates": 17
+      },
+      {
+        "q": 0.4,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 71.225,
+          "f_media": 11.615,
+          "sin_gastar_medio": 2.525
+        },
+        "concentrado": {
+          "utilidad_media": 73.555,
+          "f_media": 10.23,
+          "sin_gastar_medio": 1.425
+        },
+        "gana_uniforme": 76,
+        "gana_concentrado": 101,
+        "empates": 23
+      },
+      {
+        "q": 0.5,
+        "repeticiones": 200,
+        "uniforme": {
+          "utilidad_media": 66.725,
+          "f_media": 10.11,
+          "sin_gastar_medio": 3.425
+        },
+        "concentrado": {
+          "utilidad_media": 69.405,
+          "f_media": 8.925,
+          "sin_gastar_medio": 2.26
+        },
+        "gana_uniforme": 58,
+        "gana_concentrado": 95,
+        "empates": 47
+      }
+    ],
+    "montecarlo_semillas": "37923 a 38122",
+    "montecarlo_tiempo_s": 0.20217429999320302,
+    "montecarlo_nota": null
+  },
+  "tiempo_total_s": 0.00018829999316949397,
+  "repeticiones": 5,
+  "control_esperado": {
+    "caidos_por_ronda": {
+      "1": [],
+      "2": [
+        "R3",
+        "R4"
+      ],
+      "3": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "4": []
+    },
+    "uniforme": {
+      "plan": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "gastado_por_ronda": [
+        5,
+        5,
+        1,
+        9
+      ],
+      "arrastre_por_ronda": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "utilidad_total": 80,
+      "gastado_total": 20,
+      "sin_gastar_final": 0
+    },
+    "concentrado": {
+      "plan": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "gastado_por_ronda": [
+        8,
+        5,
+        0,
+        7
+      ],
+      "arrastre_por_ronda": [
+        0,
+        1,
+        5,
+        0
+      ],
+      "utilidad_total": 77,
+      "gastado_total": 20,
+      "sin_gastar_final": 0
+    },
+    "gana": "uniforme"
+  },
+  "verificacion": {
+    "[uniforme] |A| = k (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] nodos de A válidos, sin repetir y elegibles (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] f(A) de la traza = f(A) recalculada (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ganancias de la selección no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] garantía f(voraz) >= (1 - 1/e) f(óptimo) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] k_t = min(k, |E_t|) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] x_i entero >= 0 (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] x_i = 0 si el nodo no participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] suma de x_i <= B (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] x_i <= tope de la ronda (presupuesto restante R_i(t)) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] utilidad recalculada coincide (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ganancias del reparto no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ninguna transferencia de una unidad mejora el reparto (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] no sobra presupuesto que algún nodo aproveche (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] reparto voraz = programación dinámica (con topes) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] ningún caído participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[uniforme] plan de gasto según la política y con suma B": {
+      "cumple": true,
+      "detalle": "plan = [5, 5, 5, 5], B = 20"
+    },
+    "[uniforme] arrastre: a_t = b_t + c_(t-1) y c_t = a_t - s_t >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[uniforme] gastado + sin gastar al final = B": {
+      "cumple": true,
+      "detalle": "20 + 0 = 20"
+    },
+    "[uniforme] ningún nodo gasta más que su presupuesto total": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[uniforme] presupuesto restante = total - gastado, y >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] |A| = k (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] nodos de A válidos, sin repetir y elegibles (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] f(A) de la traza = f(A) recalculada (en cada ronda)": {
+      "cumple": true,
+      "detalle": "3 de 3 rondas"
+    },
+    "[concentrado] ganancias de la selección no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "3 de 3 rondas"
+    },
+    "[concentrado] garantía f(voraz) >= (1 - 1/e) f(óptimo) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] k_t = min(k, |E_t|) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] x_i entero >= 0 (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] x_i = 0 si el nodo no participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] suma de x_i <= B (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] x_i <= tope de la ronda (presupuesto restante R_i(t)) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] utilidad recalculada coincide (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] ganancias del reparto no crecientes (en cada ronda)": {
+      "cumple": true,
+      "detalle": "3 de 3 rondas"
+    },
+    "[concentrado] ninguna transferencia de una unidad mejora el reparto (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] no sobra presupuesto que algún nodo aproveche (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] reparto voraz = programación dinámica (con topes) (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] ningún caído participa (en cada ronda)": {
+      "cumple": true,
+      "detalle": "4 de 4 rondas"
+    },
+    "[concentrado] plan de gasto según la política y con suma B": {
+      "cumple": true,
+      "detalle": "plan = [8, 6, 4, 2], B = 20"
+    },
+    "[concentrado] arrastre: a_t = b_t + c_(t-1) y c_t = a_t - s_t >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] gastado + sin gastar al final = B": {
+      "cumple": true,
+      "detalle": "20 + 0 = 20"
+    },
+    "[concentrado] ningún nodo gasta más que su presupuesto total": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "[concentrado] presupuesto restante = total - gastado, y >= 0": {
+      "cumple": true,
+      "detalle": ""
+    },
+    "las fallas salen de la semilla (mismas en las dos políticas)": {
+      "cumple": true,
+      "detalle": "semilla 36923"
+    },
+    "control: caidos_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado {'1': [], '2': ['R3', 'R4'], '3': ['R1', 'R3', 'R4'], '4': []}, obtenido {'1': [], '2': ['R3', 'R4'], '3': ['R1', 'R3', 'R4'], '4': []}"
+    },
+    "control: uniforme.plan": {
+      "cumple": true,
+      "detalle": "esperado [5, 5, 5, 5], obtenido [5, 5, 5, 5]"
+    },
+    "control: uniforme.gastado_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [5, 5, 1, 9], obtenido [5, 5, 1, 9]"
+    },
+    "control: uniforme.arrastre_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [0, 0, 4, 0], obtenido [0, 0, 4, 0]"
+    },
+    "control: uniforme.utilidad_total": {
+      "cumple": true,
+      "detalle": "esperado 80, obtenido 80.0"
+    },
+    "control: uniforme.gastado_total": {
+      "cumple": true,
+      "detalle": "esperado 20, obtenido 20"
+    },
+    "control: uniforme.sin_gastar_final": {
+      "cumple": true,
+      "detalle": "esperado 0, obtenido 0"
+    },
+    "control: concentrado.plan": {
+      "cumple": true,
+      "detalle": "esperado [8, 6, 4, 2], obtenido [8, 6, 4, 2]"
+    },
+    "control: concentrado.gastado_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [8, 5, 0, 7], obtenido [8, 5, 0, 7]"
+    },
+    "control: concentrado.arrastre_por_ronda": {
+      "cumple": true,
+      "detalle": "esperado [0, 1, 5, 0], obtenido [0, 1, 5, 0]"
+    },
+    "control: concentrado.utilidad_total": {
+      "cumple": true,
+      "detalle": "esperado 77, obtenido 77.0"
+    },
+    "control: concentrado.gastado_total": {
+      "cumple": true,
+      "detalle": "esperado 20, obtenido 20"
+    },
+    "control: concentrado.sin_gastar_final": {
+      "cumple": true,
+      "detalle": "esperado 0, obtenido 0"
+    },
+    "control: gana": {
+      "cumple": true,
+      "detalle": "esperado uniforme, obtenido uniforme"
+    }
+  },
+  "restricciones_ok": true
+}
